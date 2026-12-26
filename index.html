@@ -1040,6 +1040,28 @@ html,body{background-color:#f2f6ea !important}
 .sync-pill.busy{background:var(--gold-soft);color:var(--gold);border-color:rgba(160,124,36,.4)}
 .sync-pill.off{background:var(--red-soft);color:var(--red);border-color:rgba(179,64,46,.4)}
 .acct-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+/* customers page: sticky header with Add Customer at the top-right,
+   so a long customer list never has to be scrolled to add someone */
+.custs-head{position:sticky;top:40px;z-index:60;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.58));backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.8)}
+.custs-title{flex:1 1 auto;min-width:0}
+.custs-title-row{display:flex;align-items:center;gap:9px;min-width:0}
+.custs-title-row .count-badge{min-width:38px;height:38px;padding:0 10px;font-size:16px;margin-top:0}
+.cust-add-top{flex:none;margin-inline-start:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:13px 20px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:16.5px;line-height:1.15;white-space:nowrap;border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(23,53,43,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.cust-add-top:active{transform:scale(.97)}
+.cust-add-top:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:430px){
+.custs-head{top:38px;padding:10px 12px;border-radius:21px;gap:9px}
+.custs-head h2{font-size:24px}
+.custs-head .biz{font-size:13.5px}
+.custs-title-row{gap:7px}
+.custs-title-row .count-badge{min-width:32px;height:32px;font-size:14.5px;padding:0 8px}
+.cust-add-top{min-height:48px;padding:11px 13px;font-size:14.5px}
+}
+@media(max-width:340px){
+.custs-head h2{font-size:22px}
+.cust-add-top{padding:10px 11px;font-size:13.5px;min-height:46px}
+}
+@media print{.custs-head{position:static;box-shadow:none}.cust-add-top{display:none}}
 </style>
 </head>
 <body data-theme="cream" style="background-color:#f2f6ea;color-scheme:only light">
@@ -2298,9 +2320,10 @@ function customersView(){
     if(custFilter==="category"&&custCategory)match=match&&String(c.category||"")===custCategory;
     return match;
   }).sort(function(a,b){return (b.bookmarked?1:0)-(a.bookmarked?1:0)||custTotals(b.id).balance-custTotals(a.id).balance;});
-  var html='<div class="custs-head"><div><h2>'+esc(L.customers)+'</h2>'
+  var html='<div class="custs-head"><div class="custs-title"><div class="custs-title-row"><h2>'+esc(L.customers)+'</h2>'
+    +'<span class="count-badge">'+S.customers.length+'</span></div>'
     +'<div class="biz">'+esc(bizName())+'</div></div>'
-    +'<span class="count-badge">'+S.customers.length+'</span></div>';
+    +'<button class="cust-add-top" id="cust-add-top" aria-label="'+esc(L.addCustomer)+'">＋ '+esc(L.addCustomer)+'</button></div>';
   html+='<div class="search-wrap"><span class="sicon">'+ic("search",21)+'</span>'
     +'<input id="cust-search" placeholder="'+esc(L.searchCustomerPh)+'" value="'+esc(custSearch)+'"></div>';
   html+='<div class="cust-filters">'
@@ -4244,6 +4267,7 @@ function bindView(){
   on("backup-json",exportBackup);
   on("backup-restore-file",pickRestore);
   on("cust-add",function(){customerForm(null);});
+  on("cust-add-top",function(){customerForm(null);});
   on("custs-cash",function(){cashSellForm("");});
   on("sum-cash",function(){cashSellForm("");});
   on("cust-restore",pickRestore);
