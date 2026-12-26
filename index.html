@@ -6,7 +6,30 @@
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="only light">
 <meta name="theme-color" content="#f2f7ee">
-<link rel="icon" href="data:,">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Due Account">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+/* PWA install: capture the browser install prompt early so the
+   "Add to home screen" button can open it directly. */
+window.__deferredInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  window.__deferredInstallPrompt=e;
+});
+window.addEventListener("appinstalled",function(){
+  window.__deferredInstallPrompt=null;
+});
+if(location.protocol==="https:"&&"serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
+  });
+}
+</script>
 <title>Due Account — Bakalah al hilaly</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1205,9 +1228,11 @@ daysSinceLastPayment:"⏳ Days since last payment",neverPaidYet:"never paid yet"
 paidToday:"paid today",paidDaysAgo:function(n){return "paid "+n+" day"+(n===1?"":"s")+" ago";},
 nothingAuto:"Nothing is ever sent automatically. WhatsApp/share only opens a draft — you press send yourself.",
 recentEntries:"Recent entries",paymentLbl:"Payment",creditLbl:"Credit",overview:"Overview",
-addToHomeScreen:"📱 Add to home screen",
-addHomeTitle:"Add Due Account to home screen",
-addHomeBody:"In Chrome: tap the ⋮ menu at the top, then “Add to Home screen”. On iPhone Safari: tap Share, then “Add to Home Screen”. After that Due Account opens from your home screen like an app.",
+addToHomeScreen:"📱 Add to home screen / desktop",
+addHomeTitle:"Add Due Account to home screen / desktop",
+addHomeBody:"📱 Mobile (Chrome): tap the ⋮ menu at the top → “Install app” (or “Add to Home screen”) → Install.\n\n💻 Computer (Chrome): click the install icon at the right end of the address bar, or ⋮ → “Save and share” → “Install Due Account…”.\n\n🍎 iPhone (Safari): tap Share → “Add to Home Screen”.\n\nAfter that, Due Account opens from your home screen / desktop like an app.",
+installNow:"⬇ Install Due Account",
+installDone:"Installed ✓ Due Account is now on your home screen / desktop",
 gmailTitle:"☁ Add Gmail account for backup",
 gmailHint:"Add your Gmail once and tap Add Gmail — the backup file downloads to this phone. Save that file in that Gmail account's Google Drive, and your accounts stay safe even if the phone is lost.",
 addGmail:"Add Gmail",restoreYourData:"↪ Restore your data",
@@ -1318,9 +1343,11 @@ daysSinceLastPayment:"⏳ أيام منذ آخر دفعة",neverPaidYet:"لم ي
 paidToday:"دفع اليوم",paidDaysAgo:function(n){return "دفع قبل "+n+" يوم";},
 nothingAuto:"لا يُرسل شيء تلقائياً أبداً. واتساب/المشاركة يفتح مسودة فقط — أنت تضغط إرسال بنفسك.",
 recentEntries:"أحدث القيود",paymentLbl:"دفعة",creditLbl:"آجل",overview:"نظرة عامة",
-addToHomeScreen:"📱 إضافة إلى الشاشة الرئيسية",
-addHomeTitle:"إضافة حساب الآجل إلى الشاشة الرئيسية",
-addHomeBody:"في Chrome: اضغط قائمة ⋮ في الأعلى ثم «إضافة إلى الشاشة الرئيسية». في Safari على iPhone: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",
+addToHomeScreen:"📱 إضافة إلى الشاشة الرئيسية / سطح المكتب",
+addHomeTitle:"إضافة حساب الآجل إلى الشاشة الرئيسية / سطح المكتب",
+addHomeBody:"📱 الجوال (Chrome): اضغط قائمة ⋮ في الأعلى ← «Install app» (أو «Add to Home screen») ← Install.\n\n💻 الكمبيوتر (Chrome): اضغط أيقونة التثبيت في طرف شريط العنوان، أو ⋮ ← «Save and share» ← «Install Due Account…».\n\n🍎 iPhone (Safari): اضغط مشاركة ثم «Add to Home Screen».\n\nبعدها يفتح حساب الآجل من الشاشة الرئيسية / سطح المكتب مثل التطبيق.",
+installNow:"⬇ تثبيت حساب الآجل",
+installDone:"تم التثبيت ✓ حساب الآجل الآن على الشاشة الرئيسية / سطح المكتب",
 gmailTitle:"☁ إضافة حساب Gmail للنسخ الاحتياطي",
 gmailHint:"أضف Gmail مرة واحدة واضغط إضافة Gmail — سينزل ملف النسخة على هذا الهاتف. احفظه في Google Drive لذلك الحساب لتبقى حساباتك آمنة.",
 addGmail:"إضافة Gmail",restoreYourData:"↪ استعادة بياناتك",
@@ -1431,9 +1458,11 @@ daysSinceLastPayment:"⏳ শেষ জমার পর কতদিন",neverPa
 paidToday:"আজ জমা দিয়েছেন",paidDaysAgo:function(n){return n+" দিন আগে জমা দিয়েছেন";},
 nothingAuto:"কিছুই কখনো নিজে নিজে পাঠানো হয় না। WhatsApp/শেয়ার শুধু খসড়া খোলে — পাঠানোর বাটন আপনিই চাপবেন।",
 recentEntries:"সাম্প্রতিক লেনদেন",paymentLbl:"জমা",creditLbl:"বাকি",overview:"সারসংক্ষেপ",
-addToHomeScreen:"📱 হোম স্ক্রিনে যোগ করুন",
-addHomeTitle:"বাকির হিসাব হোম স্ক্রিনে যোগ করুন",
-addHomeBody:"Chrome-এ: উপরের ⋮ মেনুতে চাপ দিয়ে “Add to Home screen” বেছে নিন। iPhone Safari-তে: Share চেপে “Add to Home Screen” বেছে নিন। তারপর হোম স্ক্রিন থেকেই অ্যাপের মতো খুলবে।",
+addToHomeScreen:"📱 হোম স্ক্রিন / ডেস্কটপে যোগ করুন",
+addHomeTitle:"বাকির হিসাব হোম স্ক্রিন / ডেস্কটপে যোগ করুন",
+addHomeBody:"📱 মোবাইল (Chrome): উপরের ⋮ মেনুতে চাপ দিন → “Install app” (অথবা “Add to Home screen”) → Install।\n\n💻 কম্পিউটার (Chrome): address bar-এর ডানদিকের install আইকনে ক্লিক করুন, অথবা ⋮ → “Save and share” → “Install Due Account…”।\n\n🍎 iPhone (Safari): Share চেপে “Add to Home Screen” বেছে নিন।\n\nতারপর হোম স্ক্রিন / ডেস্কটপ থেকেই অ্যাপের মতো খুলবে।",
+installNow:"⬇ Due Account ইনস্টল করুন",
+installDone:"ইনস্টল হয়েছে ✓ Due Account এখন হোম স্ক্রিন / ডেস্কটপে আছে",
 gmailTitle:"☁ ব্যাকআপের জন্য Gmail অ্যাকাউন্ট যোগ করুন",
 gmailHint:"একবার Gmail যোগ করে বাটনটি চাপুন — ব্যাকআপ ফাইলটা এই মোবাইলে ডাউনলোড হবে। ফাইলটা ওই Gmail-এর Google Drive-এ রেখে দিন, মোবাইল হারালেও হিসাব নিরাপদ থাকবে।",
 addGmail:"Gmail যোগ করুন",restoreYourData:"↪ আপনার ডেটা ফিরিয়ে আনুন",
@@ -1705,9 +1734,36 @@ function exportCsv(){
 }
 function addHomeSheet(){
   var L=t();
-  openSheet('<h3>'+esc(L.addHomeTitle)+'</h3><p class="sub">'+esc(L.addHomeBody)+'</p>'
-    +'<button class="btn primary block" id="sheet-cancel">'+esc(L.close)+'</button>');
+  var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+  if(standalone){
+    openSheet('<h3>'+esc(L.addHomeTitle)+'</h3><p class="sub">'+esc(L.installDone)+'</p>'
+      +'<button class="btn primary block" id="sheet-cancel">'+esc(L.close)+'</button>');
+    document.getElementById("sheet-cancel").onclick=closeSheet;
+    return;
+  }
+  var canInstall=!!window.__deferredInstallPrompt;
+  openSheet('<h3>'+esc(L.addHomeTitle)+'</h3>'
+    +(canInstall?'<button class="btn primary block" id="install-now" style="margin:14px 0 16px">'+esc(L.installNow)+'</button>':'')
+    +'<p class="sub" style="white-space:pre-line;line-height:1.65">'+esc(L.addHomeBody)+'</p>'
+    +'<button class="btn '+(canInstall?'':'primary ')+'block" id="sheet-cancel">'+esc(L.close)+'</button>');
   document.getElementById("sheet-cancel").onclick=closeSheet;
+  if(canInstall){
+    document.getElementById("install-now").onclick=function(){
+      var promptEvent=window.__deferredInstallPrompt;
+      if(!promptEvent){addHomeSheet();return;}
+      window.__deferredInstallPrompt=null;
+      try{
+        /* BeforeInstallPromptEvent's own install dialog (not window.prompt) */
+        promptEvent["prompt"]();
+        if(promptEvent.userChoice&&promptEvent.userChoice.then){
+          promptEvent.userChoice.then(function(choice){
+            if(choice&&choice.outcome==="accepted"){closeSheet();toast(L.installDone);}
+            else{addHomeSheet();}
+          }).catch(function(){addHomeSheet();});
+        }
+      }catch(e){addHomeSheet();}
+    };
+  }
 }
 </script>
 <script>
