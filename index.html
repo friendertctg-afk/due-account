@@ -34,6 +34,9 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Tiro+Bangla&family=Baloo+Da+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Anek+Bangla:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root{color-scheme:only light;--bg:#eef3ec;--bg2:#f7f3e7;--card:rgba(255,255,255,.82);--card-solid:#fffdf7;--ink:#17352b;--dim:#6d7d72;--line:rgba(23,53,43,.09);--green:#1d6b4f;--green-soft:#e2f0e6;--red:#b3402e;--red-soft:#f9e8e2;--blue:#2c5f8a;--blue-soft:#e4eef6;--gold:#a07c24;--gold-soft:#f4ecd4;--shadow:0 10px 30px rgba(23,53,43,.08);--radius:24px}
 body[data-theme="gold"]{--bg:#f6efdd;--bg2:#fbf6e9;--ink:#3a2f14;--dim:#857650;--green:#8a6d1f;--green-soft:#f4ecd4;--line:rgba(58,47,20,.1)}
@@ -1015,6 +1018,28 @@ body[data-theme="sapphire"] .banner::after{background:radial-gradient(circle,rgb
 html,body{background-color:#f2f6ea !important}
 .card,.tile,.bottomnav,.cust-sticky,.sheet{background-color:var(--card-bg,#fffdf4) !important}
 }
+/* account login + cloud sync card */
+.acct-card{border-color:rgba(29,107,79,.35)}
+.acct-head{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+.acct-ic{width:50px;height:50px;border-radius:16px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none;overflow:hidden;font-weight:800;font-size:20px}
+.acct-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.acct-head h3{margin:0;font-size:19px;line-height:1.25}
+.acct-head .acct-sub{color:var(--dim);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#1f2a24;border:1.5px solid var(--line);border-radius:17px;padding:15px 18px;font-weight:800;font-size:16.5px;min-height:56px;box-shadow:0 5px 16px rgba(23,53,43,.08)}
+.google-btn:active{transform:scale(.98)}
+.acct-or{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13.5px;font-weight:700;margin:16px 0}
+.acct-or::before,.acct-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.acct-input{width:100%;padding:15px 17px;border-radius:17px;border:1px solid var(--line);background:var(--card);font-size:16px;outline:none;margin-bottom:11px}
+.acct-input:focus{border-color:var(--green)}
+.acct-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acct-forgot{display:block;margin:13px auto 0;color:var(--green);font-weight:700;font-size:15px;padding:6px 10px;text-decoration:underline;text-underline-offset:3px}
+.acct-msg{display:none;border-radius:15px;padding:13px 15px;font-size:14.5px;line-height:1.55;margin-top:14px;font-weight:600}
+.acct-msg.err{display:block;background:var(--red-soft);color:var(--red)}
+.acct-msg.ok{display:block;background:var(--green-soft);color:var(--green)}
+.sync-pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:8px 15px;font-weight:800;font-size:14px;background:var(--green-soft);color:var(--green);border:1px solid rgba(29,107,79,.35)}
+.sync-pill.busy{background:var(--gold-soft);color:var(--gold);border-color:rgba(160,124,36,.4)}
+.sync-pill.off{background:var(--red-soft);color:var(--red);border-color:rgba(179,64,46,.4)}
+.acct-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
 </style>
 </head>
 <body data-theme="cream" style="background-color:#f2f6ea;color-scheme:only light">
@@ -1032,7 +1057,8 @@ var S=load();
 function load(){try{var raw=localStorage.getItem(LS_KEY);if(!raw)return emptyState();var d=JSON.parse(raw);var st=emptyState();
 ["customers","entries","cashSales","invoices","stock"].forEach(function(k){if(Array.isArray(d[k]))st[k]=d[k];});
 if(d.settings)st.settings=Object.assign({},DEFAULT_SETTINGS,d.settings);return st;}catch(e){return emptyState();}}
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast(t().storageFull);}}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast(t().storageFull);}
+  if(typeof scheduleCloudSync==="function")scheduleCloudSync();}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 function r2(n){return Math.round((Number(n)||0)*100)/100;}
 function fmt(n){return r2(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -1288,10 +1314,10 @@ aboutFeatures:["Customer ledger — every customer's due, credit limit, previous
 "Password lock — lock the ledger with your own password and security questions, so only you can open it.",
 "3 languages, themes & fonts — English, Arabic and Bangla, with glass themes including HIDAYAH Gold and 6 fonts."],
 privacyTitle:"Privacy Policy",
-privacyBody:["Your ledger data — customers, entries, stock and settings — is stored only in this browser, on your own device. It is not sent to any server.",
+privacyBody:["Your ledger data — customers, entries, stock and settings — is stored in this browser on your own device. If you login with your Gmail/account, it also syncs to your own account (Firebase) so the same ledger appears on your other mobiles and computer. Without login, nothing is sent anywhere.",
 "Your data is never sold or shared with anyone. This app has no ads and no tracking.",
 "WhatsApp messages, statements, invoices and shared files are sent only when you tap the button yourself. The app never sends anything to a customer on its own.",
-"Backup files (CSV/JSON) and any Gmail backup are created only by you. Keep your backup file safe — if the device is lost or the browser is cleared, that backup file is how your ledger comes back. Keeping it safe is your responsibility.",
+"Backup files (CSV/JSON) are created only by you. If you are logged in, your ledger also stays in your account; otherwise keep your backup file safe — if the device is lost or the browser is cleared, that backup file is how your ledger comes back.",
 "The password lock protects the ledger on this device. Keep your password and security answers private."],
 developerLbl:"Developer",dangerZone:"Danger zone",
 deleteWarnBody:function(c,e,st){return "This will permanently delete "+c+" customers, "+e+" entries and "+st+" stock products from this browser — the whole ledger. This cannot be undone. Download a backup first if there is any chance you will need this data again.";},
@@ -1403,10 +1429,10 @@ aboutFeatures:["دفتر العملاء — آجل كل عميل وحده الا
 "قفل كلمة السر — اقفل الدفتر بكلمة سرك وأسئلة الأمان، فلا يفتحه إلا أنت.",
 "٣ لغات ومظاهر وخطوط — الإنجليزية والعربية والبنغالية، مع مظاهر زجاجية منها هداية الذهبي و٦ خطوط."],
 privacyTitle:"سياسة الخصوصية",
-privacyBody:["بيانات دفترك — العملاء والقيود والمخزون والإعدادات — محفوظة فقط في هذا المتصفح على جهازك أنت. لا تُرسل إلى أي خادم.",
+privacyBody:["بيانات دفترك — العملاء والقيود والمخزون والإعدادات — محفوظة في هذا المتصفح على جهازك. وإذا سجّلت الدخول بـ Gmail/حسابك، تتزامن أيضاً مع حسابك أنت (Firebase) ليظهر نفس الدفتر على هواتفك وكمبيوترك. وبدون تسجيل دخول لا يُرسل شيء إلى أي مكان.",
 "بياناتك لا تُباع ولا تُشارك مع أي أحد أبداً. لا إعلانات ولا تتبّع في هذا التطبيق.",
 "رسائل واتساب والكشوف والفواتير والملفات المشتركة تُرسل فقط عندما تضغط الزر بنفسك. التطبيق لا يرسل أي شيء إلى عميل من تلقاء نفسه.",
-"ملفات النسخ الاحتياطي (CSV/JSON) وأي نسخة Gmail تنشئها أنت فقط. حافظ على ملف النسخة الاحتياطية — إذا ضاع الجهاز أو مُسح المتصفح، فبهذا الملف يعود دفترك. الحفاظ عليه مسؤوليتك.",
+"ملفات النسخ الاحتياطي (CSV/JSON) تنشئها أنت فقط. وإذا كنت مسجّلاً الدخول، يبقى دفترك أيضاً في حسابك؛ وإلا حافظ على ملف النسخة — إذا ضاع الجهاز أو مُسح المتصفح، فبهذا الملف يعود دفترك.",
 "قفل كلمة السر يحمي الدفتر على هذا الجهاز. حافظ على سرية كلمة سرك وإجابات أسئلة الأمان."],
 developerLbl:"المطوّر",dangerZone:"منطقة الخطر",
 deleteWarnBody:function(c,e,st){return "سيحذف هذا نهائياً "+c+" عميل و"+e+" قيد و"+st+" منتج مخزون من هذا المتصفح — الدفتر كاملاً. لا يمكن التراجع. نزّل نسخة احتياطية أولاً إذا كان هناك أي احتمال أن تحتاج هذه البيانات مجدداً.";},
@@ -1518,10 +1544,10 @@ aboutFeatures:["কাস্টমার খাতা — প্রতিটি 
 "পাসওয়ার্ড লক — নিজের পাসওয়ার্ড ও নিরাপত্তা প্রশ্ন দিয়ে খাতা লক করা যায়, যাতে শুধু আপনিই খুলতে পারেন।",
 "৩ ভাষা, থিম ও ফন্ট — ইংরেজি, আরবি ও বাংলা; হিদায়াহ গোল্ডসহ গ্লাস থিম আর ৬টি ফন্ট।"],
 privacyTitle:"প্রাইভেসি পলিসি",
-privacyBody:["আপনার খাতার ডেটা — কাস্টমার, হিসাব, স্টক ও সেটিংস — শুধু এই ব্রাউজারে, আপনার নিজের ডিভাইসেই থাকে। কোনো সার্ভারে পাঠানো হয় না।",
+privacyBody:["আপনার খাতার ডেটা — কাস্টমার, হিসাব, স্টক ও সেটিংস — এই ব্রাউজারে আপনার নিজের ডিভাইসে থাকে। Gmail/অ্যাকাউন্ট দিয়ে লগইন করলে তা আপনার নিজের অ্যাকাউন্টেও (Firebase) sync হয়, যাতে অন্য মোবাইল ও কম্পিউটারে একই খাতা পান। লগইন ছাড়া কোথাও কিছু পাঠানো হয় না।",
 "আপনার ডেটা কাউকে বিক্রি বা শেয়ার করা হয় না। এই অ্যাপে কোনো বিজ্ঞাপন নেই, কোনো ট্র্যাকিং নেই।",
 "WhatsApp মেসেজ, স্টেটমেন্ট, ইনভয়েস ও শেয়ার করা ফাইল শুধু আপনি নিজে বাটনে চাপ দিলেই যায়। অ্যাপ নিজে থেকে কাস্টমারকে কিছু পাঠায় না।",
-"ব্যাকআপ ফাইল (CSV/JSON) ও Gmail ব্যাকআপ শুধু আপনিই তৈরি করেন। ব্যাকআপ ফাইলটি যত্নে রাখুন — ডিভাইস হারালে বা ব্রাউজার মুছে গেলে ওই ফাইল দিয়েই খাতা ফিরে আসবে। এটি নিরাপদে রাখা আপনার নিজের দায়িত্ব।",
+"ব্যাকআপ ফাইল (CSV/JSON) শুধু আপনিই তৈরি করেন। লগইন করা থাকলে খাতা আপনার অ্যাকাউন্টেও থাকে; না থাকলে ব্যাকআপ ফাইলটি যত্নে রাখুন — ডিভাইস হারালে বা ব্রাউজার মুছে গেলে ওই ফাইল দিয়েই খাতা ফিরে আসবে।",
 "পাসওয়ার্ড লক এই ডিভাইসে খাতাটি রক্ষা করে। পাসওয়ার্ড ও নিরাপত্তা প্রশ্নের উত্তর গোপন রাখুন।"],
 developerLbl:"ডেভেলপার",dangerZone:"বিপজ্জনক অংশ",
 deleteWarnBody:function(c,e,st){return "এতে এই ব্রাউজার থেকে "+c+" জন কাস্টমার, "+e+"টি লেনদেন আর "+st+"টি স্টক প্রোডাক্ট — পুরো খাতাটাই — স্থায়ীভাবে মুছে যাবে। এটা আর ফেরত আনা যাবে না। এই ডেটা আবার লাগতে পারে এমন সম্ভাবনা থাকলে আগে ব্যাকআপ ডাউনলোড করে রাখুন।";},
@@ -1693,22 +1719,334 @@ function todaysReportHtml(){
     +'<div class="report-row"><span class="r-lbl">'+esc(L.cashSellToday)+' '+esc(L.times(tr.nCash))+'</span><span class="r-val">'+fmt(tr.cash)+' '+esc(L.sar)+'</span></div>'
     +'<div class="report-row total"><span class="r-lbl">'+esc(L.totalDue)+'</span><span class="r-val">'+fmt(Math.max(0,all.balance))+' '+esc(L.sar)+'</span></div></section>';
 }
-function gmailCardHtml(){
-  var L=t(),em=S.settings.backupEmail||"";
-  return '<section class="card section"><h3>'+esc(L.gmailTitle)+'</h3>'
-    +'<p class="hint">'+esc(L.gmailHint)+'</p>'
-    +'<div class="gmail-row"><input id="gmail-email" type="email" inputmode="email" placeholder="yourname@gmail.com" value="'+esc(em)+'">'
-    +'<button class="btn" id="gmail-add" style="color:var(--green);border-color:var(--green)">'+esc(L.addGmail)+'</button></div>'
-    +'<div class="ov-sep" style="margin:18px 0"></div>'
-    +'<h3>'+esc(L.restoreYourData)+'</h3><p class="hint">'+esc(L.restoreGmailHint)+'</p>'
-    +'<input class="gmail-full" id="gmail-restore-email" type="email" inputmode="email" placeholder="yourname@gmail.com" value="'+esc(em)+'">'
-    +'<button class="btn block" id="gmail-restore" style="color:var(--green);border-color:var(--green)">'+esc(L.restoreYourData.replace(/^↪\s*/,""))+'</button>'
-    +'<details class="backup-more"><summary>'+esc(L.backupCsvJson)+'</summary>'
+/* ============ account login + cloud sync (Firebase) ============ */
+var FIREBASE_CONFIG={apiKey:"AIzaSyAfm6xw_s8--4PqiQU12q7ELpKgfCE4WdY",authDomain:"due-account.firebaseapp.com",projectId:"due-account",storageBucket:"due-account.firebasestorage.app",messagingSenderId:"210246334010",appId:"1:210246334010:web:4daf52f23cc9fb4adfa703"};
+var AUTH_STR={
+en:{title:"☁ Login with Gmail / Account",hint:"Login with your Gmail account — your full ledger (customers, entries, stock, settings) syncs automatically to every mobile and computer where you login with the same account. No backup/restore needed. Without login, the ledger still works on this device only.",
+google:"Continue with Google",or:"or with email & password",email:"Email address",password:"Password",
+login:"Login",create:"Create new account",forgot:"Forgot password?",
+loggedInAs:"Logged in",logout:"Logout",syncNow:"Sync now",
+synced:"Synced ✓",syncing:"Syncing…",offline:"Offline — will sync when online",syncError:"Sync problem — tap Sync now",
+actionNeeded:"Choose which data to keep",chooseBtn:"⚠ Choose data",
+welcome:function(n){return "Welcome, "+n+" ✓ Your ledger is syncing.";},
+created:"Account created ✓ Your ledger is syncing.",
+resetSent:"Password reset email sent ✓ Check your inbox (and spam).",
+loggedOut:"Logged out. Your ledger stays on this device.",
+needEmailPass:"Write your email and password.",needEmail:"Write your email first, then tap Forgot password.",
+unavailable:"Login is unavailable right now (no connection to the login service). Your ledger still works on this device — try again when online.",
+conflictTitle:"Which data do you want to keep?",
+conflictBody:function(lc,le,cc,ce){return "This device has "+lc+" customers and "+le+" entries. Your account (cloud) has "+cc+" customers and "+ce+" entries. Keep one — the other will be replaced everywhere.";},
+keepCloud:"☁ Keep account (cloud) data",keepDevice:"📱 Keep this device's data",
+cloudKept:"Account data loaded ✓",deviceKept:"This device's data saved to your account ✓",
+errInvalid:"Email or password is wrong. Check and try again.",
+errEmailInUse:"This email already has an account — tap Login instead.",
+errWeak:"Password is too weak — use at least 6 characters.",
+errBadEmail:"Write a correct email address (example: yourname@gmail.com).",
+errNetwork:"No internet connection. Check your connection and try again.",
+errTooMany:"Too many tries. Wait a few minutes and try again.",
+errPopup:"The Google login window was closed or blocked. Try again, or login with email & password below.",
+errDomain:"Login is not allowed from this website address yet. Tell the developer to add this domain in Firebase Authentication settings.",
+errGeneric:"Login failed. Try again."},
+ar:{title:"☁ تسجيل الدخول بـ Gmail / الحساب",hint:"سجّل الدخول بحساب Gmail — دفترك كاملاً (العملاء، القيود، المخزون، الإعدادات) يتزامن تلقائياً على كل هاتف وكمبيوتر تسجّل فيه بنفس الحساب. بدون نسخ احتياطي أو استعادة. وبدون تسجيل دخول يعمل الدفتر على هذا الجهاز فقط.",
+google:"المتابعة مع Google",or:"أو بالبريد وكلمة السر",email:"البريد الإلكتروني",password:"كلمة السر",
+login:"تسجيل الدخول",create:"إنشاء حساب جديد",forgot:"نسيت كلمة السر؟",
+loggedInAs:"مسجّل الدخول",logout:"تسجيل الخروج",syncNow:"زامن الآن",
+synced:"تمت المزامنة ✓",syncing:"جارٍ المزامنة…",offline:"غير متصل — ستتم المزامنة عند الاتصال",syncError:"مشكلة في المزامنة — اضغط زامن الآن",
+actionNeeded:"اختر البيانات التي تريد الاحتفاظ بها",chooseBtn:"⚠ اختر البيانات",
+welcome:function(n){return "أهلاً "+n+" ✓ دفترك يتزامن الآن.";},
+created:"تم إنشاء الحساب ✓ دفترك يتزامن الآن.",
+resetSent:"أُرسل بريد إعادة تعيين كلمة السر ✓ تحقق من بريدك (والبريد المزعج).",
+loggedOut:"تم تسجيل الخروج. دفترك باقٍ على هذا الجهاز.",
+needEmailPass:"اكتب بريدك وكلمة السر.",needEmail:"اكتب بريدك أولاً ثم اضغط نسيت كلمة السر.",
+unavailable:"تسجيل الدخول غير متاح الآن (لا اتصال بخدمة الدخول). دفترك يعمل على هذا الجهاز — حاول مجدداً عند الاتصال.",
+conflictTitle:"أي بيانات تريد الاحتفاظ بها؟",
+conflictBody:function(lc,le,cc,ce){return "هذا الجهاز فيه "+lc+" عميل و"+le+" قيد. وحسابك (السحابة) فيه "+cc+" عميل و"+ce+" قيد. احتفظ بواحدة — وستُستبدل الأخرى في كل مكان.";},
+keepCloud:"☁ الاحتفاظ ببيانات الحساب (السحابة)",keepDevice:"📱 الاحتفاظ ببيانات هذا الجهاز",
+cloudKept:"تم تحميل بيانات الحساب ✓",deviceKept:"حُفظت بيانات هذا الجهاز في حسابك ✓",
+errInvalid:"البريد أو كلمة السر خطأ. تحقق وحاول مجدداً.",
+errEmailInUse:"هذا البريد عنده حساب من قبل — اضغط تسجيل الدخول.",
+errWeak:"كلمة السر ضعيفة — استخدم 6 أحرف على الأقل.",
+errBadEmail:"اكتب بريداً صحيحاً (مثال: yourname@gmail.com).",
+errNetwork:"لا يوجد اتصال بالإنترنت. تحقق وحاول مجدداً.",
+errTooMany:"محاولات كثيرة. انتظر بضع دقائق وحاول مجدداً.",
+errPopup:"أُغلقت نافذة دخول Google أو حُجبت. حاول مجدداً، أو سجّل بالبريد وكلمة السر بالأسفل.",
+errDomain:"تسجيل الدخول غير مسموح من عنوان هذا الموقع بعد. أخبر المطوّر بإضافة هذا النطاق في إعدادات Firebase Authentication.",
+errGeneric:"فشل تسجيل الدخول. حاول مجدداً."},
+bn:{title:"☁ Gmail / অ্যাকাউন্ট দিয়ে লগইন",hint:"আপনার Gmail অ্যাকাউন্ট দিয়ে লগইন করুন — পুরো খাতা (কাস্টমার, হিসাব, স্টক, সেটিংস) অটোমেটিক সব মোবাইল ও কম্পিউটারে sync হয়ে যাবে যেখানে একই অ্যাকাউন্টে লগইন করবেন। ব্যাকআপ/রিস্টোরের ঝামেলা নেই। লগইন ছাড়াও খাতা শুধু এই ডিভাইসে চলবে।",
+google:"Google দিয়ে চালিয়ে যান",or:"অথবা ইমেইল ও পাসওয়ার্ড দিয়ে",email:"ইমেইল ঠিকানা",password:"পাসওয়ার্ড",
+login:"লগইন",create:"নতুন অ্যাকাউন্ট খুলুন",forgot:"পাসওয়ার্ড ভুলে গেছেন?",
+loggedInAs:"লগইন করা আছে",logout:"লগআউট",syncNow:"এখনই Sync করুন",
+synced:"Synced ✓",syncing:"Sync হচ্ছে…",offline:"Offline — অনলাইন হলে sync হবে",syncError:"Sync-এ সমস্যা — Sync বাটনে চাপ দিন",
+actionNeeded:"কোন ডাটা রাখবেন বেছে নিন",chooseBtn:"⚠ ডাটা বেছে নিন",
+welcome:function(n){return "স্বাগতম, "+n+" ✓ আপনার খাতা sync হচ্ছে।";},
+created:"অ্যাকাউন্ট তৈরি হয়েছে ✓ আপনার খাতা sync হচ্ছে।",
+resetSent:"পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে ✓ ইনবক্স (ও স্প্যাম) দেখুন।",
+loggedOut:"লগআউট হয়েছে। খাতা এই ডিভাইসেই আছে।",
+needEmailPass:"ইমেইল ও পাসওয়ার্ড লিখুন।",needEmail:"আগে ইমেইল লিখুন, তারপর পাসওয়ার্ড ভুলে গেছেন-এ চাপ দিন।",
+unavailable:"এখন লগইন করা যাচ্ছে না (লগইন সার্ভিসে সংযোগ নেই)। খাতা এই ডিভাইসে চলছে — অনলাইন হলে আবার চেষ্টা করুন।",
+conflictTitle:"কোন ডাটা রাখতে চান?",
+conflictBody:function(lc,le,cc,ce){return "এই ডিভাইসে আছে "+lc+" জন কাস্টমার ও "+le+"টি হিসাব। আপনার অ্যাকাউন্টে (cloud) আছে "+cc+" জন কাস্টমার ও "+ce+"টি হিসাব। যেকোনো একটা রাখুন — অন্যটা সব জায়গায় বদলে যাবে।";},
+keepCloud:"☁ অ্যাকাউন্টের (cloud) ডাটা রাখুন",keepDevice:"📱 এই ডিভাইসের ডাটা রাখুন",
+cloudKept:"অ্যাকাউন্টের ডাটা এসেছে ✓",deviceKept:"এই ডিভাইসের ডাটা অ্যাকাউন্টে সেভ হয়েছে ✓",
+errInvalid:"ইমেইল বা পাসওয়ার্ড ভুল। দেখে আবার চেষ্টা করুন।",
+errEmailInUse:"এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন বাটনে চাপ দিন।",
+errWeak:"পাসওয়ার্ড দুর্বল — কমপক্ষে ৬ অক্ষর দিন।",
+errBadEmail:"সঠিক ইমেইল লিখুন (যেমন: yourname@gmail.com)।",
+errNetwork:"ইন্টারনেট সংযোগ নেই। সংযোগ দেখে আবার চেষ্টা করুন।",
+errTooMany:"অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
+errPopup:"Google লগইনের উইন্ডো বন্ধ বা ব্লক হয়ে গেছে। আবার চেষ্টা করুন, অথবা নিচে ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।",
+errDomain:"এই ওয়েবসাইটের ঠিকানা থেকে লগইন এখনো অনুমোদিত নয়। ডেভেলপারকে Firebase Authentication সেটিংসে এই ডোমেইন যোগ করতে বলুন।",
+errGeneric:"লগইন হয়নি। আবার চেষ্টা করুন।"}};
+function at(){var l=S.settings.lang||"en";return AUTH_STR[l]||AUTH_STR.en;}
+var fbAuth=null,fbDb=null,authUser=null,authReady=false;
+var cloudUnsub=null,cloudReady=false,cloudFirstSnap=false,pendingCloudJson=null;
+var lastWrittenJson="",syncTimer=null,syncStatus="off",authJustLoggedIn=false;
+function authAvailable(){return typeof firebase!=="undefined"&&!!fbAuth;}
+function syncStatusText(){
+  var A=at();
+  if(pendingCloudJson)return A.actionNeeded;
+  if(syncStatus==="syncing")return A.syncing;
+  if(syncStatus==="offline")return A.offline;
+  if(syncStatus==="error")return A.syncError;
+  return A.synced;
+}
+function setSyncStatus(s){
+  syncStatus=s;
+  var txt=syncStatusText();
+  document.querySelectorAll(".sync-pill").forEach(function(el){
+    el.textContent=txt;
+    el.className="sync-pill"+((s==="syncing"||pendingCloudJson)?" busy":((s==="offline"||s==="error")?" off":""));
+  });
+}
+function stateHasData(st){
+  return !!(st&&((st.customers&&st.customers.length)||(st.entries&&st.entries.length)
+    ||(st.cashSales&&st.cashSales.length)||(st.invoices&&st.invoices.length)||(st.stock&&st.stock.length)));
+}
+function normalizeState(d){
+  var st=emptyState();
+  if(!d||typeof d!=="object")return st;
+  ["customers","entries","cashSales","invoices","stock"].forEach(function(k){if(Array.isArray(d[k]))st[k]=d[k];});
+  if(d.settings)st.settings=Object.assign({},DEFAULT_SETTINGS,d.settings);
+  return st;
+}
+function applyCloudJson(json){
+  var d;try{d=JSON.parse(json);}catch(e){return false;}
+  S=normalizeState(d);
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
+  lastWrittenJson=JSON.stringify(S);
+  if(typeof render==="function")render();
+  return true;
+}
+function cloudDocRef(){
+  return fbDb.collection("users").doc(authUser.uid).collection("data").doc("main");
+}
+function pushCloud(){
+  if(!authUser||!fbDb||!cloudReady||pendingCloudJson)return;
+  if(!navigator.onLine){setSyncStatus("offline");return;}
+  var json=JSON.stringify(S);
+  setSyncStatus("syncing");
+  cloudDocRef().set({json:json,updatedAt:Date.now(),email:authUser.email||""})
+    .then(function(){lastWrittenJson=json;setSyncStatus(navigator.onLine?"synced":"offline");})
+    .catch(function(){setSyncStatus(navigator.onLine?"error":"offline");});
+}
+function scheduleCloudSync(){
+  if(!authUser||!cloudReady||pendingCloudJson)return;
+  setSyncStatus(navigator.onLine?"syncing":"offline");
+  if(syncTimer)clearTimeout(syncTimer);
+  syncTimer=setTimeout(pushCloud,800);
+}
+function conflictSheet(){
+  if(!pendingCloudJson)return;
+  var A=at(),cloud=normalizeState(JSON.parse(pendingCloudJson));
+  openSheet('<h3>'+esc(A.conflictTitle)+'</h3>'
+    +'<p class="sub" style="line-height:1.65">'+esc(A.conflictBody(
+        S.customers.length,S.entries.length,cloud.customers.length,cloud.entries.length))+'</p>'
+    +'<button class="btn primary block" id="conflict-cloud">'+esc(A.keepCloud)+'</button>'
+    +'<div style="height:10px"></div>'
+    +'<button class="btn block" id="conflict-device">'+esc(A.keepDevice)+'</button>',"nc-sheet");
+  document.getElementById("conflict-cloud").onclick=function(){
+    var json=pendingCloudJson;pendingCloudJson=null;cloudReady=true;
+    closeSheet();applyCloudJson(json);setSyncStatus("synced");toast(at().cloudKept);
+  };
+  document.getElementById("conflict-device").onclick=function(){
+    pendingCloudJson=null;cloudReady=true;closeSheet();pushCloud();toast(at().deviceKept);
+  };
+}
+function startCloudSync(user){
+  stopCloudSync();
+  cloudReady=false;cloudFirstSnap=true;pendingCloudJson=null;lastWrittenJson="";
+  setSyncStatus(navigator.onLine?"syncing":"offline");
+  cloudUnsub=cloudDocRef().onSnapshot(function(snap){
+    if(!authUser||authUser.uid!==user.uid)return;
+    var data=snap.exists?snap.data():null;
+    var cloudJson=data&&typeof data.json==="string"?data.json:null;
+    if(cloudFirstSnap){
+      cloudFirstSnap=false;
+      if(!cloudJson){cloudReady=true;pushCloud();return;}
+      var cloudState=null;try{cloudState=normalizeState(JSON.parse(cloudJson));}catch(e){}
+      var localJson=JSON.stringify(S);
+      if(cloudJson===localJson){cloudReady=true;lastWrittenJson=cloudJson;setSyncStatus("synced");return;}
+      if(stateHasData(cloudState)&&!stateHasData(S)){
+        cloudReady=true;applyCloudJson(cloudJson);setSyncStatus("synced");return;
+      }
+      if(stateHasData(cloudState)&&stateHasData(S)){
+        pendingCloudJson=cloudJson;setSyncStatus("syncing");
+        if(typeof render==="function")render();
+        if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked()))conflictSheet();
+        return;
+      }
+      cloudReady=true;pushCloud();return;
+    }
+    if(pendingCloudJson){if(cloudJson)pendingCloudJson=cloudJson;return;}
+    if(!cloudJson)return;
+    if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+    if(cloudJson!==JSON.stringify(S)&&cloudJson!==lastWrittenJson){
+      applyCloudJson(cloudJson);
+    }
+    setSyncStatus(navigator.onLine?"synced":"offline");
+  },function(){setSyncStatus(navigator.onLine?"error":"offline");});
+}
+function stopCloudSync(){
+  if(cloudUnsub){try{cloudUnsub();}catch(e){}cloudUnsub=null;}
+  if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}
+  cloudReady=false;pendingCloudJson=null;
+}
+function authErrText(err){
+  var A=at(),code=(err&&err.code)||"";
+  if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found")return A.errInvalid;
+  if(code==="auth/email-already-in-use")return A.errEmailInUse;
+  if(code==="auth/weak-password")return A.errWeak;
+  if(code==="auth/invalid-email")return A.errBadEmail;
+  if(code==="auth/network-request-failed")return A.errNetwork;
+  if(code==="auth/too-many-requests")return A.errTooMany;
+  if(code==="auth/popup-closed-by-user"||code==="auth/popup-blocked"||code==="auth/cancelled-popup-request")return A.errPopup;
+  if(code==="auth/unauthorized-domain")return A.errDomain;
+  return A.errGeneric+(code?" ("+code+")":"");
+}
+function authMsg(text,ok){
+  var el=document.getElementById("auth-msg");
+  if(el){el.textContent=text;el.className="acct-msg "+(ok?"ok":"err");}
+  else toast(text);
+}
+function googleGlyph(){
+  return '<svg width="21" height="21" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+}
+function accountCardHtml(){
+  var L=t(),A=at();
+  var html='<section class="card section acct-card">';
+  if(authUser){
+    var name=authUser.displayName||authUser.email||"";
+    var initial=String(name||"?").trim().charAt(0).toUpperCase()||"?";
+    html+='<div class="acct-head"><span class="acct-ic">'
+      +(authUser.photoURL?'<img src="'+esc(authUser.photoURL)+'" alt="">':esc(initial))+'</span>'
+      +'<div style="flex:1;min-width:0"><h3>'+esc(name)+'</h3>'
+      +'<div class="acct-sub">'+esc(A.loggedInAs)+(authUser.email&&authUser.displayName?" · "+esc(authUser.email):"")+'</div></div></div>'
+      +'<div class="acct-row"><span class="sync-pill'+((syncStatus==="syncing"||pendingCloudJson)?" busy":((syncStatus==="offline"||syncStatus==="error")?" off":""))+'">'+esc(syncStatusText())+'</span>'
+      +(pendingCloudJson?'<button class="btn" id="auth-conflict" style="color:var(--gold);border-color:var(--gold)">'+esc(A.chooseBtn)+'</button>'
+        :'<button class="btn" id="auth-sync-now" style="color:var(--green);border-color:var(--green)">'+esc(A.syncNow)+'</button>')
+      +'</div>'
+      +'<button class="btn block" id="auth-logout">'+esc(A.logout)+'</button>';
+  }else{
+    html+='<div class="acct-head"><span class="acct-ic">'+ic("users",26)+'</span>'
+      +'<div style="flex:1;min-width:0"><h3>'+esc(A.title)+'</h3></div></div>'
+      +'<p class="hint" style="line-height:1.6">'+esc(A.hint)+'</p>';
+    if(!authAvailable()&&authReady){
+      html+='<div class="acct-msg err" style="display:block">'+esc(A.unavailable)+'</div>';
+    }else{
+      html+='<button class="google-btn" id="auth-google">'+googleGlyph()+esc(A.google)+'</button>'
+        +'<div class="acct-or">'+esc(A.or)+'</div>'
+        +'<input class="acct-input" id="auth-email" type="email" inputmode="email" autocomplete="email" placeholder="'+esc(A.email)+' (yourname@gmail.com)" value="'+esc(S.settings.backupEmail||"")+'">'
+        +'<input class="acct-input" id="auth-password" type="password" autocomplete="current-password" placeholder="'+esc(A.password)+'">'
+        +'<div class="acct-two"><button class="btn primary" id="auth-login">'+esc(A.login)+'</button>'
+        +'<button class="btn" id="auth-create" style="color:var(--green);border-color:var(--green)">'+esc(A.create)+'</button></div>'
+        +'<button class="acct-forgot" id="auth-forgot">'+esc(A.forgot)+'</button>';
+    }
+    html+='<div class="acct-msg" id="auth-msg" role="alert"></div>';
+  }
+  html+='<details class="backup-more"><summary>'+esc(L.backupCsvJson)+'</summary>'
     +'<div style="display:grid;gap:10px;margin-top:8px">'
     +'<button class="btn block" id="backup-csv">'+ic("download",18)+esc(L.exportCsv)+'</button>'
     +'<button class="btn block" id="backup-json">'+ic("download",18)+esc(L.exportJson)+'</button>'
     +'<button class="btn gold block" id="backup-restore-file">'+ic("upload",18)+esc(L.restoreFromFile)+'</button>'
     +'</div></details></section>';
+  return html;
+}
+function gmailCardHtml(){return accountCardHtml();}
+function bindAccountCard(){
+  function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
+  on("auth-google",function(){
+    if(!authAvailable()){authMsg(at().unavailable);return;}
+    authJustLoggedIn=true;
+    var provider=new firebase.auth.GoogleAuthProvider();
+    fbAuth.signInWithPopup(provider).catch(function(err){
+      if(err&&(err.code==="auth/popup-blocked")){
+        fbAuth.signInWithRedirect(provider).catch(function(e2){authMsg(authErrText(e2));});
+      }else authMsg(authErrText(err));
+    });
+  });
+  on("auth-login",function(){
+    if(!authAvailable()){authMsg(at().unavailable);return;}
+    var em=val("auth-email"),pw=document.getElementById("auth-password").value;
+    if(!em||!pw){authMsg(at().needEmailPass);return;}
+    authJustLoggedIn=true;
+    fbAuth.signInWithEmailAndPassword(em,pw).catch(function(err){authMsg(authErrText(err));});
+  });
+  on("auth-create",function(){
+    if(!authAvailable()){authMsg(at().unavailable);return;}
+    var em=val("auth-email"),pw=document.getElementById("auth-password").value;
+    if(!em||!pw){authMsg(at().needEmailPass);return;}
+    authJustLoggedIn=true;
+    fbAuth.createUserWithEmailAndPassword(em,pw)
+      .then(function(){toast(at().created);})
+      .catch(function(err){authMsg(authErrText(err));});
+  });
+  on("auth-forgot",function(){
+    if(!authAvailable()){authMsg(at().unavailable);return;}
+    var em=val("auth-email");
+    if(!em){authMsg(at().needEmail);return;}
+    fbAuth.sendPasswordResetEmail(em)
+      .then(function(){authMsg(at().resetSent,true);})
+      .catch(function(err){authMsg(authErrText(err));});
+  });
+  var pwEl=document.getElementById("auth-password");
+  if(pwEl)pwEl.addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"){var b=document.getElementById("auth-login");if(b)b.click();}
+  });
+  on("auth-logout",function(){
+    if(!fbAuth)return;
+    fbAuth.signOut().then(function(){toast(at().loggedOut);}).catch(function(){});
+  });
+  on("auth-sync-now",function(){pushCloud();});
+  on("auth-conflict",function(){conflictSheet();});
+}
+function initAccountSync(){
+  authReady=true;
+  if(typeof firebase==="undefined")return;
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth=firebase.auth();fbDb=firebase.firestore();
+  }catch(e){fbAuth=null;fbDb=null;return;}
+  try{fbAuth.getRedirectResult().catch(function(err){
+    if(err&&err.code)authMsg(authErrText(err));
+  });}catch(e){}
+  fbAuth.onAuthStateChanged(function(user){
+    var wasLoggedIn=!!authUser;
+    authUser=user||null;
+    if(authUser){
+      if(authUser.email)S.settings.backupEmail=authUser.email;
+      startCloudSync(authUser);
+      if(authJustLoggedIn){authJustLoggedIn=false;toast(at().welcome(authUser.displayName||authUser.email||""));}
+    }else{
+      stopCloudSync();setSyncStatus("off");
+    }
+    if(typeof render==="function")render();
+  });
+  window.addEventListener("online",function(){
+    if(authUser){setSyncStatus("syncing");pushCloud();}
+  });
+  window.addEventListener("offline",function(){
+    if(authUser)setSyncStatus("offline");
+  });
 }
 function exportCsv(){
   var L=t();
@@ -3901,19 +4239,7 @@ function bindView(){
   on("home-dues",function(){custFilter="due";go({name:"customers"});});
   on("home-restore",pickRestore);
   on("home-add-screen",addHomeSheet);
-  on("gmail-add",function(){
-    var L=t(), em=val("gmail-email");
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast(L.gmailInvalid);return;}
-    S.settings.backupEmail=em; save();
-    var re=document.getElementById("gmail-restore-email"); if(re)re.value=em;
-    exportBackup(); toast(L.gmailBackupDone);
-  });
-  on("gmail-restore",function(){
-    var L=t(), em=val("gmail-restore-email");
-    if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast(L.gmailInvalid);return;}
-    if(em){S.settings.backupEmail=em;save();}
-    pickRestore();
-  });
+  bindAccountCard();
   on("backup-csv",exportCsv);
   on("backup-json",exportBackup);
   on("backup-restore-file",pickRestore);
@@ -4113,6 +4439,7 @@ document.getElementById("restore-file").addEventListener("change",function(ev){
   ev.target.value="";
 });
 render();
+initAccountSync();
 </script>
 </body>
 </html>
