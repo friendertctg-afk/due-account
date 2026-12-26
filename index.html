@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="color-scheme:only light;background-color:#f2f6ea">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="only light">
 <meta name="theme-color" content="#f2f7ee">
 <link rel="icon" href="data:,">
 <title>Due Account — Bakalah al hilaly</title>
@@ -945,9 +946,55 @@ body[data-theme="dark"] .banner .pill{background:linear-gradient(180deg,rgba(255
 body[data-theme="dark"] .banner .ar,body[data-theme="dark"] .shop-card .shop-ar,body[data-theme="dark"] .ar-name{background:linear-gradient(180deg,#b98a1e,#7c5a0e);-webkit-background-clip:text;background-clip:text}
 body[data-theme="dark"] .sheet.more-sheet,body[data-theme="dark"] .sheet.nc-sheet,body[data-theme="dark"] .sheet.ni-sheet{background:var(--card-solid)}
 body[data-theme="dark"] .toast{background:var(--ink);color:var(--bg2)}
+/* ===== LIGHT ONLY, forced hard: Samsung/Chrome forced-dark must not darken this page.
+   Every theme is light liquid glass; every surface sits on an explicit opaque light
+   background colour (never transparency alone), so there is nothing to invert. ===== */
+:root{color-scheme:only light !important;forced-color-adjust:none}
+html{background-color:#f2f6ea !important;color-scheme:only light}
+body{background-color:#f2f6ea;forced-color-adjust:none}
+*,*::before,*::after{forced-color-adjust:none}
+input,select,textarea,button{color-scheme:only light}
+body[data-theme="cream"]{--card-bg:#fffdf4}
+body[data-theme="emerald"]{--card-bg:#f4fff6}
+body[data-theme="mint"]{--card-bg:#f2fffb}
+body[data-theme="sapphire"]{--card-bg:#f5f9ff}
+body[data-theme="sand"]{--card-bg:#fffaf0}
+body[data-theme="hidayah"]{--card-bg:#fffdf6}
+body[data-theme="dark"],body[data-theme="warm"],body[data-theme="gold"],body[data-theme="rose"]{--card-bg:#fffdf4;--bg:#edf2e9;--bg2:#fdfaf0;--card-solid:#fffef9;--ink:#17352b;--dim:#64766a;--green:#17684c;--green-soft:#dff0e4;background-color:#f2f6ea}
+.card,.tile,.bottomnav,.cust-sticky,.sheet,.set-row,.more-row,.hist-row,.font-pick,
+.search,.search-wrap input,.gmail-row input,.gmail-full,.keypad,.keypad-display,.keypad-grid button,
+.ef-big-btn,.ef-date-box,.amt-wrap input,.calc-box,.cust-footer,.cust-avatar,.wa-circle,
+.icon-btn,.avatar-btn,.logo-badge,.back-btn,.cust-back,.count-badge,.add-cust-btn,
+.cust-summary .cs-btn,.cust-summary .cs-total,.field input,.field select,.field textarea,
+.nc-field input,.pill,.statement{background-color:var(--card-bg,#fffdf4) !important}
+.chip:not(.on),.fpill:not(.on),.swatch:not(.on),.seg button:not(.on),
+.lang-pills button:not(.on),.type-toggle button:not(.on),
+.btn:not(.primary):not(.gold):not(.danger){background-color:var(--card-bg,#fffdf4) !important}
+body:not([data-theme="hidayah"]) .card:not(.banner),body:not([data-theme="hidayah"]) .tile,
+body:not([data-theme="hidayah"]) .bottomnav,body:not([data-theme="hidayah"]) .cust-sticky{
+background-image:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.25) 42%,rgba(255,255,255,0) 72%)}
+.sheet.more-sheet,.sheet.nc-sheet,.sheet.ni-sheet{background-color:#f8fbf7 !important}
+/* 6 distinct light liquid-glass designs: Cream / Clear / Green / Mint / Blue / HIDAYAH Gold */
+body[data-theme="clear"]{--bg:#e3f0f4;--bg2:#fbfdfe;--card:rgba(255,255,255,.94);--card-solid:#ffffff;--card-bg:#f7fbfd;--ink:#14313d;--dim:#55707c;--green:#0e7490;--green-soft:#d9f0f6;--gold:#8a6410;--gold-soft:#f6ecd2;--line:rgba(14,116,144,.22);
+background:radial-gradient(720px 460px at 85% -5%,rgba(165,220,240,.55),transparent 60%),radial-gradient(620px 420px at -10% 35%,rgba(255,255,255,.9),transparent 60%),linear-gradient(160deg,var(--bg2),var(--bg));background-attachment:fixed;background-color:#eef6f8}
+body[data-theme="clear"] .btn.primary{background:linear-gradient(180deg,#0891b2,#0e7490)}
+body[data-theme="cream"]{--card-bg:#fffdf4;
+background:radial-gradient(720px 460px at 85% -5%,rgba(246,222,170,.65),transparent 60%),radial-gradient(620px 420px at -10% 35%,rgba(190,228,198,.5),transparent 60%),linear-gradient(160deg,#fdfaf0,#f3ecd9);background-attachment:fixed;background-color:#f7f1de}
+body[data-theme="cream"] .banner{border-color:rgba(201,154,46,.5)}
+body[data-theme="clear"] .banner{border-color:rgba(125,200,225,.65)}
+body[data-theme="clear"] .banner::after{background:radial-gradient(circle,rgba(140,210,235,.45),transparent 65%)}
+body[data-theme="emerald"] .banner{border-color:rgba(90,190,135,.55)}
+body[data-theme="mint"] .banner{border-color:rgba(94,225,205,.6)}
+body[data-theme="sapphire"] .banner{border-color:rgba(140,190,250,.65)}
+body[data-theme="sapphire"] .banner::after{background:radial-gradient(circle,rgba(150,195,250,.45),transparent 65%)}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:only light !important}
+html,body{background-color:#f2f6ea !important}
+.card,.tile,.bottomnav,.cust-sticky,.sheet{background-color:var(--card-bg,#fffdf4) !important}
+}
 </style>
 </head>
-<body data-theme="cream">
+<body data-theme="cream" style="background-color:#f2f6ea;color-scheme:only light">
 <div class="ticker" role="marquee" aria-label="ঘোষণা — Announcement — إعلان"><span class="t-label">ঘোষণা</span><div class="t-view"><div class="t-track"><span class="t-group"><span lang="bn">বাকালাহ আল হিলালী — আপনার সুপারশপ বা গ্রোসারি স্টোরের ডিজিটাল বাকির হিসাব Due Account। এই অ্যাপটি ডেভেলপ করেছেন Mohammad Touhidul Islam (মোহাম্মদ তৌহিদুল ইসলাম)। © 2026 Mohammad Touhidul Islam — সর্বস্বত্ব সংরক্ষিত; অনুমতি ছাড়া কেউ এই অ্যাপ কপি, নকল বা পুনঃপ্রকাশ করতে পারবে না। অ্যাপের সুবিধা: কাস্টমার বাকির হিসাব ও লিমিট সতর্কতা, বাকি বিক্রি · টাকা গ্রহণ · নগদ বিক্রি, এক ট্যাপে WhatsApp স্টেটমেন্ট ও ইনভয়েস, প্রিন্ট, স্টক ও লো-স্টক সতর্কতা, সামারি রিপোর্ট, ব্যাকআপ ও রিস্টোর, পাসওয়ার্ড লক — বাংলা, English ও العربية ভাষায়।</span><span class="t-sep">✦</span><span lang="en">Bakalah al hilaly — Due Account, the digital credit ledger for your grocery shop. This app was developed by Mohammad Touhidul Islam. © 2026 Mohammad Touhidul Islam — All rights reserved; no one may copy, imitate or republish this app without permission. Features: customer dues with limit warnings, Due Sell · Receive · Cash Sell, one-tap WhatsApp statement & invoice, printing, stock with low-stock warnings, summary reports, backup & restore, password lock — in Bangla, English and Arabic.</span><span class="t-sep">✦</span><span class="t-ar" dir="rtl" lang="ar">بقالة الهلالي — Due Account، دفتر الآجل الرقمي لبقالتك. طوّر هذا التطبيق محمد توحيد الإسلام (Mohammad Touhidul Islam). © 2026 Mohammad Touhidul Islam — جميع الحقوق محفوظة؛ لا يجوز لأي شخص نسخ هذا التطبيق أو تقليده أو إعادة نشره دون إذن. المزايا: حساب آجل العملاء مع تنبيه الحد، البيع الآجل · الاستلام · البيع النقدي، كشف حساب وفاتورة عبر واتساب بلمسة واحدة، الطباعة، المخزون مع تنبيه انخفاض المخزون، تقارير ملخصة، النسخ الاحتياطي والاستعادة، قفل بكلمة سر — بالبنغالية والإنجليزية والعربية.</span><span class="t-sep">✦</span></span><span class="t-group" aria-hidden="true"><span lang="bn">বাকালাহ আল হিলালী — আপনার সুপারশপ বা গ্রোসারি স্টোরের ডিজিটাল বাকির হিসাব Due Account। এই অ্যাপটি ডেভেলপ করেছেন Mohammad Touhidul Islam (মোহাম্মদ তৌহিদুল ইসলাম)। © 2026 Mohammad Touhidul Islam — সর্বস্বত্ব সংরক্ষিত; অনুমতি ছাড়া কেউ এই অ্যাপ কপি, নকল বা পুনঃপ্রকাশ করতে পারবে না। অ্যাপের সুবিধা: কাস্টমার বাকির হিসাব ও লিমিট সতর্কতা, বাকি বিক্রি · টাকা গ্রহণ · নগদ বিক্রি, এক ট্যাপে WhatsApp স্টেটমেন্ট ও ইনভয়েস, প্রিন্ট, স্টক ও লো-স্টক সতর্কতা, সামারি রিপোর্ট, ব্যাকআপ ও রিস্টোর, পাসওয়ার্ড লক — বাংলা, English ও العربية ভাষায়।</span><span class="t-sep">✦</span><span lang="en">Bakalah al hilaly — Due Account, the digital credit ledger for your grocery shop. This app was developed by Mohammad Touhidul Islam. © 2026 Mohammad Touhidul Islam — All rights reserved; no one may copy, imitate or republish this app without permission. Features: customer dues with limit warnings, Due Sell · Receive · Cash Sell, one-tap WhatsApp statement & invoice, printing, stock with low-stock warnings, summary reports, backup & restore, password lock — in Bangla, English and Arabic.</span><span class="t-sep">✦</span><span class="t-ar" dir="rtl" lang="ar">بقالة الهلالي — Due Account، دفتر الآجل الرقمي لبقالتك. طوّر هذا التطبيق محمد توحيد الإسلام (Mohammad Touhidul Islam). © 2026 Mohammad Touhidul Islam — جميع الحقوق محفوظة؛ لا يجوز لأي شخص نسخ هذا التطبيق أو تقليده أو إعادة نشره دون إذن. المزايا: حساب آجل العملاء مع تنبيه الحد، البيع الآجل · الاستلام · البيع النقدي، كشف حساب وفاتورة عبر واتساب بلمسة واحدة، الطباعة، المخزون مع تنبيه انخفاض المخزون، تقارير ملخصة، النسخ الاحتياطي والاستعادة، قفل بكلمة سر — بالبنغالية والإنجليزية والعربية.</span><span class="t-sep">✦</span></span></div></div></div>
 <div class="wrap" id="app"></div>
 <nav class="bottomnav" id="bottomnav"></nav>
@@ -1138,7 +1185,7 @@ customerPhoto:"Customer photo",takePhoto:"📷 Camera",fromGallery:"Gallery",rem
 saveImage:"Save statement as image (PNG)",savePdf:"Save statement as PDF",shareFile:"Share statement file",
 imageSaved:"Image saved ✓",pdfSaved:"PDF saved ✓",calculator:"Calculator",calcUse:"Use result",calcBad:"That calculation is not valid",
 itemsDetail:"Items detail (optional)",fillAmount:"Use items total as amount",previous:"Previous balance",
-themeCream:"Clear Glass",themeEmerald:"Emerald Gold",themeSapphire:"Sapphire Glass",themeSand:"Desert Sand",
+themeCream:"Cream Glass",themeClear:"Clear Glass",themeEmerald:"Emerald Gold",themeSapphire:"Sapphire Glass",themeSand:"Desert Sand",
 extraPhones:"More business numbers (one per line)",purchasePrice:"Purchase price (SAR)",weight:"Weight / size (e.g. 500g)",
 unitType:"Unit type",piecesPerUnit:"Pieces per carton/dozen",perPiece:"per piece",carton:"Carton",dozen:"Dozen",piece:"Piece",
 highBalance:"High balance",overLbl:"over",about:"About",aboutBody:"Due Account — Grocery Credit Ledger for Bakalah al hilaly. Customers, due sell, receive, cash sell, stock, summary and backup in one place.",newItem:"New item",editItem:"Edit item",totalStockValue:"Total Stock Value",fastMoving:"Fast Moving",noItemsYet:"No items yet. Add your first Product",
@@ -1251,7 +1298,7 @@ customerPhoto:"صورة العميل",takePhoto:"📷 الكاميرا",fromGall
 saveImage:"حفظ الكشف كصورة (PNG)",savePdf:"حفظ الكشف كـ PDF",shareFile:"مشاركة ملف الكشف",
 imageSaved:"تم حفظ الصورة ✓",pdfSaved:"تم حفظ PDF ✓",calculator:"الحاسبة",calcUse:"استخدم النتيجة",calcBad:"هذه العملية غير صحيحة",
 itemsDetail:"تفاصيل الأصناف (اختياري)",fillAmount:"استخدم مجموع الأصناف كمبلغ",previous:"الرصيد السابق",
-themeCream:"زجاج شفاف",themeEmerald:"زمردي ذهبي",themeSapphire:"زجاج أزرق",themeSand:"رمال الصحراء",
+themeCream:"زجاج كريمي",themeClear:"زجاج شفاف",themeEmerald:"زمردي ذهبي",themeSapphire:"زجاج أزرق",themeSand:"رمال الصحراء",
 extraPhones:"أرقام محل إضافية (رقم في كل سطر)",purchasePrice:"سعر الشراء (ريال)",weight:"الوزن / الحجم (مثل ٥٠٠غ)",
 unitType:"نوع الوحدة",piecesPerUnit:"عدد الحبات في الكرتون/الدستة",perPiece:"للحبة",carton:"كرتون",dozen:"دستة",piece:"حبة",
 highBalance:"رصيد مرتفع",overLbl:"زيادة",about:"حول التطبيق",aboutBody:"حساب الآجل — دفتر آجل البقالة لبقالة الهلالي. العملاء والبيع الآجل والاستلام والبيع النقدي والمخزون والملخص والنسخ الاحتياطي في مكان واحد.",newItem:"صنف جديد",editItem:"تعديل الصنف",totalStockValue:"إجمالي قيمة المخزون",fastMoving:"الأسرع بيعاً",noItemsYet:"لا توجد أصناف بعد. أضف أول منتج",
@@ -1364,7 +1411,7 @@ customerPhoto:"কাস্টমারের ছবি",takePhoto:"📷 ক্�
 saveImage:"হিসাব ছবি হিসেবে সেভ (PNG)",savePdf:"হিসাব PDF হিসেবে সেভ",shareFile:"হিসাবের ফাইল শেয়ার",
 imageSaved:"ছবি সেভ হয়েছে ✓",pdfSaved:"PDF সেভ হয়েছে ✓",calculator:"ক্যালকুলেটর",calcUse:"ফলাফল বসান",calcBad:"এই হিসাবটা ঠিক নয়",
 itemsDetail:"পণ্যের বিবরণ (ঐচ্ছিক)",fillAmount:"পণ্যের মোট পরিমাণ হিসেবে বসান",previous:"আগের বাকি",
-themeCream:"স্বচ্ছ গ্লাস",themeEmerald:"এমারাল্ড গোল্ড",themeSapphire:"নীল গ্লাস",themeSand:"মরু বালি",
+themeCream:"ক্রিম গ্লাস",themeClear:"স্বচ্ছ গ্লাস",themeEmerald:"এমারাল্ড গোল্ড",themeSapphire:"নীল গ্লাস",themeSand:"মরু বালি",
 extraPhones:"আরো ব্যবসার নম্বর (প্রতি লাইনে একটি)",purchasePrice:"ক্রয় মূল্য (রিয়াল)",weight:"ওজন / সাইজ (যেমন 500g)",
 unitType:"এককের ধরন",piecesPerUnit:"কার্টন/ডজনে কয়টি পিস",perPiece:"প্রতি পিস",carton:"কার্টন",dozen:"ডজন",piece:"পিস",
 highBalance:"বেশি বাকি",overLbl:"বেশি",about:"সম্পর্কে",aboutBody:"বাকির হিসাব — বাকালা আল হিলালি সুপারশপ / গ্রোসারি স্টোরের বাকির হিসাব। কাস্টমার, বাকি বিক্রি, জমা, নগদ বিক্রি, স্টক, সারাংশ ও ব্যাকআপ এক জায়গায়।",newItem:"নতুন পণ্য",editItem:"পণ্য সম্পাদনা",totalStockValue:"মোট স্টকের মূল্য",fastMoving:"দ্রুত বিক্রি হয়",noItemsYet:"এখনো কোনো পণ্য নেই। প্রথম পণ্যটি যোগ করুন",
@@ -1674,8 +1721,11 @@ function toast(msg){
   document.body.appendChild(el);
   setTimeout(function(){el.remove();},2800);
 }
-var LIGHT_THEMES=["cream","emerald","mint","sapphire","sand","hidayah"];
+var LIGHT_THEMES=["cream","clear","emerald","mint","sapphire","hidayah"];
+/* old saved themes (incl. Dark/Warm from older versions) always land on a light glass theme */
+var THEME_ALIASES={dark:"cream",warm:"cream",sand:"cream",green:"emerald",blue:"sapphire",gold:"hidayah",rose:"cream",light:"cream"};
 function applyPrefs(){
+  if(THEME_ALIASES[S.settings.theme])S.settings.theme=THEME_ALIASES[S.settings.theme];
   if(LIGHT_THEMES.indexOf(S.settings.theme)<0)S.settings.theme="cream";
   document.body.setAttribute("data-theme",S.settings.theme);
   document.body.setAttribute("data-font",currentFont().id);
@@ -2321,11 +2371,11 @@ function invoiceDetailView(id){
 }
 function settingsView(){
   var L=t(), st=S.settings;
-  var themes=[["cream",L.themeCream,"linear-gradient(135deg,#ffffff,#f4eedb 55%,#d9e8dd)"],
+  var themes=[["cream",L.themeCream,"linear-gradient(135deg,#fffdf2,#f7ead0 55%,#ecd9ac)"],
+              ["clear",L.themeClear,"linear-gradient(135deg,#ffffff,#e8f4f8 55%,#c3e2ee)"],
               ["emerald",L.themeGreen,"linear-gradient(135deg,#eafff1,#b7ecc9 55%,#7fd6a4)"],
               ["mint",L.themeMintGlass,"linear-gradient(135deg,#eafffb,#b8f1e2 55%,#7fe0cd)"],
               ["sapphire",L.themeBlue,"linear-gradient(135deg,#eef6ff,#c3ddff 55%,#93bdf5)"],
-              ["sand",L.themeWarm,"linear-gradient(135deg,#fff8e6,#ffe3a3 55%,#f5c86e)"],
               ["hidayah",L.themeHidayah,"conic-gradient(from 210deg,#fff6df,#d9f2e2 18%,#d9e9fb 38%,#e9e0fb 56%,#fde6d4 74%,#fbdee4 88%,#fff6df)"]];
   var notifOn=st.notifications!==false;
   var html='<div class="set-head"><button class="back-btn" data-go="home" aria-label="'+esc(L.back)+'"><span class="flip-arrow">←</span></button>'
