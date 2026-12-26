@@ -36,7 +36,7 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     /* Prime the offline cache from the page itself too, so the full page
        (with the ledger in localStorage) opens with no internet at all. */
     if(window.caches&&caches.open){
-      caches.open("due-account-v26").then(function(cache){
+      caches.open("due-account-v27").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -912,21 +912,21 @@ button.sum-mini:active{transform:scale(.97)}
 .dt-head .dt-ic{width:42px;height:42px;border-radius:14px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none}
 .dt-head h3{margin:0;font-size:19px;line-height:1.3}
 .dt-head .dt-head-ar{color:var(--gold);font-weight:700;font-size:16px}
-.dt-en{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;direction:ltr}
-.dt-en .dt-weekday{font-size:27px;font-weight:800;color:var(--green);line-height:1.15}
-.dt-en .dt-date{font-size:16.5px;font-weight:600;margin-top:2px}
-.dt-en .dt-time{font-size:31px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dt-en .dt-time small{font-size:16px;font-weight:700;color:var(--dim)}
-.dt-div{border-top:1px dashed var(--line);margin:16px 0 14px}
-.dt-ar{direction:rtl;text-align:right}
-.dt-ar .dt-weekday{font-size:26px;font-weight:800;color:var(--green);line-height:1.35}
-.dt-ar .dt-date{font-size:16.5px;font-weight:600;margin-top:2px;line-height:1.7}
-.dt-ar .dt-hijri{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:15.5px;line-height:1.7}
-.dt-ar .dt-time{font-size:17px;font-weight:700;color:var(--dim);margin-top:8px;font-variant-numeric:tabular-nums}
+.dt-cols{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;direction:ltr}
+.dt-en{direction:ltr;text-align:left;border-right:1px dashed var(--line);padding-right:16px;min-width:0}
+.dt-en .dt-weekday{font-size:25px;font-weight:800;color:var(--green);line-height:1.2;overflow-wrap:anywhere}
+.dt-en .dt-date{font-size:15.5px;font-weight:600;margin-top:3px;line-height:1.45}
+.dt-en .dt-time{font-size:26px;font-weight:800;line-height:1.15;margin-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dt-en .dt-time small{font-size:14px;font-weight:700;color:var(--dim)}
+.dt-ar{direction:rtl;text-align:right;padding-left:16px;min-width:0}
+.dt-ar .dt-weekday{font-size:25px;font-weight:800;color:var(--green);line-height:1.35}
+.dt-ar .dt-date{font-size:15.5px;font-weight:600;margin-top:3px;line-height:1.65}
+.dt-ar .dt-hijri{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:14.5px;line-height:1.7;white-space:nowrap}
+.dt-ar .dt-time{font-size:16px;font-weight:700;color:var(--dim);margin-top:8px;font-variant-numeric:tabular-nums}
 .snap-dt-en{font-weight:700;line-height:1.45;direction:ltr;unicode-bidi:isolate;text-align:left}
 .snap-dt-ar{color:var(--dim);font-size:13px;line-height:1.65;direction:rtl;unicode-bidi:isolate;text-align:left;margin-top:1px}
 [dir="rtl"] .snap-dt-en,[dir="rtl"] .snap-dt-ar{text-align:right}
-@media(max-width:430px){.dt-en .dt-weekday{font-size:24px}.dt-en .dt-time{font-size:27px}.dt-ar .dt-weekday{font-size:23px}}
+@media(max-width:430px){.dt-card{padding:18px 16px}.dt-en{padding-right:12px}.dt-ar{padding-left:12px}.dt-en .dt-weekday,.dt-ar .dt-weekday{font-size:22px}.dt-en .dt-time{font-size:23px}.dt-en .dt-date,.dt-ar .dt-date{font-size:14.5px}.dt-ar .dt-hijri{font-size:13.5px;padding:3px 10px}}
 @media(max-width:380px){.sum-head h2{font-size:28px}.sum-trio{gap:8px}.sum-mini{padding:11px 9px}.sum-pill{padding:8px 13px;font-size:13.5px}}
 @media print{body{background:#fff}.bottomnav,.cust-sticky,.no-print{display:none!important}.wrap{padding:0;max-width:none}.statement{border:0;border-radius:0}}
 /* crystal liquid-glass shop banner */
@@ -1856,14 +1856,13 @@ function dateCardHtml(){
   return '<section class="card dt-card" aria-label="Date and time — التاريخ والوقت">'
     +'<div class="dt-head"><span class="dt-ic">'+ic("clock",24)+'</span>'
     +'<h3>Date &amp; time <span class="dt-head-ar" dir="rtl" lang="ar">· التاريخ والوقت</span></h3></div>'
-    +'<div class="dt-en" lang="en"><div><div class="dt-weekday" id="dt-en-weekday">'+esc(p.enWeekday)+'</div>'
-    +'<div class="dt-date" id="dt-en-date">'+esc(p.enDate)+'</div></div>'
+    +'<div class="dt-cols"><div class="dt-en" lang="en"><div class="dt-weekday" id="dt-en-weekday">'+esc(p.enWeekday)+'</div>'
+    +'<div class="dt-date" id="dt-en-date">'+esc(p.enDate)+'</div>'
     +'<div class="dt-time" id="dt-en-time">'+(m?esc(m[1])+" <small>"+esc(m[2])+"</small>":esc(p.enTimeSec))+'</div></div>'
-    +'<div class="dt-div"></div>'
     +'<div class="dt-ar" dir="rtl" lang="ar"><div class="dt-weekday" id="dt-ar-weekday">'+esc(p.arWeekday)+'</div>'
     +'<div class="dt-date" id="dt-ar-date">'+esc(p.arDate+" ميلادي")+'</div>'
     +'<span class="dt-hijri" id="dt-ar-hijri">'+esc(p.arHijri)+'</span>'
-    +'<div class="dt-time" id="dt-ar-time">'+esc("الساعة "+p.arTime)+'</div></div>'
+    +'<div class="dt-time" id="dt-ar-time">'+esc("الساعة "+p.arTime)+'</div></div></div>'
     +'</section>';
 }
 function initials(name){var parts=String(name||"?").trim().split(/\s+/);return ((parts[0]||"?")[0]+(parts[1]?parts[1][0]:"")).toUpperCase();}
