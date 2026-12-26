@@ -26,7 +26,11 @@ window.addEventListener("appinstalled",function(){
 });
 if(location.protocol==="https:"&&"serviceWorker" in navigator){
   window.addEventListener("load",function(){
-    try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
+    /* sw.js beside this page caches the whole app so it opens offline with
+       the local ledger; data:application/javascript;base64,LyogRHVlIEFjY291bnQgc2VydmljZSB3b3JrZXIuCiAgIFBsYWNlIHRoaXMgZmlsZSBiZXNpZGUgaW5kZXguaHRtbCBhcyAic3cuanMiIG9uIHRoZSB3ZWJzaXRlIHNvIGl0cyBzY29wZQogICBjb3ZlcnMgdGhlIHdob2xlIGFwcC4gSXQgY2FjaGVzIHRoZSBmdWxsIHBhZ2UgKGFuZCBpdHMgZm9udHMgLyBGaXJlYmFzZQogICBzY3JpcHRzKSBzbyB0aGUgbGVkZ2VyIG9wZW5zIG9mZmxpbmU7IHRoZSBhY2NvdW50cyB0aGVtc2VsdmVzIGxpdmUgaW4KICAgbG9jYWxTdG9yYWdlIG9uIHRoZSBkZXZpY2UgYW5kIHN5bmMgYWdhaW4gd2hlbiB0aGUgY29ubmVjdGlvbiByZXR1cm5zLgogICBCYWNrdXBzIGluIEZpcmVzdG9yZSBhcmUgbmV2ZXIgdG91Y2hlZCBieSB0aGlzIHdvcmtlci4gKi8KdmFyIENBQ0hFID0gImR1ZS1hY2NvdW50LXYyMSI7CnZhciBDT1JFID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC5qc29uIiwgIi4vaWNvbi0xOTIucG5nIiwgIi4vaWNvbi01MTIucG5nIl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCBmaWxlcyBtYXkgbm90IGV4aXN0ICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpmdW5jdGlvbiBpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkgewogIGlmIChyZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybiBmYWxzZTsKICBpZiAodXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybiB0cnVlOwogIC8qIEZvbnRzIGFuZCB0aGUgRmlyZWJhc2UgU0RLIHNjcmlwdHMsIHNvIHRoZSBwYWdlIHJlbmRlcnMgZnVsbHkgb2ZmbGluZS4KICAgICBGaXJlc3RvcmUvQXV0aCBBUEkgdHJhZmZpYyBpcyBuZXZlciBjYWNoZWQuICovCiAgcmV0dXJuIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdvb2dsZWFwaXMuY29tIgogICAgfHwgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iCiAgICB8fCAodXJsLmhvc3RuYW1lID09PSAid3d3LmdzdGF0aWMuY29tIiAmJiB1cmwucGF0aG5hbWUuaW5kZXhPZigiZmlyZWJhc2UiKSA+IC0xKTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXF1ZXN0ID0gZXZlbnQucmVxdWVzdDsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxdWVzdC51cmwpOyB9IGNhdGNoIChlKSB7IHJldHVybjsgfQoKICBpZiAocmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlIGl0c2VsZjogZnJlc2ggY29weSB3aGVuIG9ubGluZSAoc28gdXBkYXRlcyBhcnJpdmUpLCBjYWNoZWQgY29weQogICAgICAgd2hlbiBvZmZsaW5lIG9yIHRoZSBuZXR3b3JrIGlzIHRvbyBzbG93IOKAlCB0aGUgbGVkZ2VyIGFsd2F5cyBvcGVucy4gKi8KICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgICBpZiAocmVzcG9uc2UgJiYgcmVzcG9uc2Uub2spIGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgcmVzcG9uc2UuY2xvbmUoKSk7CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSk7CiAgICAgICAgdmFyIHRpbWVvdXQgPSBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgICAgICAgc2V0VGltZW91dChmdW5jdGlvbiAoKSB7IHJlc29sdmUobnVsbCk7IH0sIDQwMDApOwogICAgICAgIH0pOwogICAgICAgIHJldHVybiBQcm9taXNlLnJhY2UoW25ldHdvcmssIHRpbWVvdXRdKS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgICAgaWYgKHJlc3BvbnNlKSByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgICByZXR1cm4gY2FjaGUubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICAgICAgICB9KTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGUubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlLm1hdGNoKCIuLyIpOwogICAgICAgICAgfSk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgaWYgKCFpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkpIHJldHVybjsKCiAgLyogU3RhdGljIGFzc2V0czogY2FjaGUgZmlyc3QsIHJlZnJlc2ggaW4gdGhlIGJhY2tncm91bmQuICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIGNhY2hlLm1hdGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgICAgICAgIGlmIChyZXNwb25zZSAmJiAocmVzcG9uc2Uub2sgfHwgcmVzcG9uc2UudHlwZSA9PT0gIm9wYXF1ZSIpKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChyZXF1ZXN0LCByZXNwb25zZS5jbG9uZSgpKTsKICAgICAgICAgIH0KICAgICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgICAgfSk7CiAgICB9KQogICk7Cn0pOwo= is the fallback copy in the artifact. */
+    navigator.serviceWorker.register("sw.js").catch(function(){
+      return navigator.serviceWorker.register("data:application/javascript;base64,LyogRHVlIEFjY291bnQgc2VydmljZSB3b3JrZXIuCiAgIFBsYWNlIHRoaXMgZmlsZSBiZXNpZGUgaW5kZXguaHRtbCBhcyAic3cuanMiIG9uIHRoZSB3ZWJzaXRlIHNvIGl0cyBzY29wZQogICBjb3ZlcnMgdGhlIHdob2xlIGFwcC4gSXQgY2FjaGVzIHRoZSBmdWxsIHBhZ2UgKGFuZCBpdHMgZm9udHMgLyBGaXJlYmFzZQogICBzY3JpcHRzKSBzbyB0aGUgbGVkZ2VyIG9wZW5zIG9mZmxpbmU7IHRoZSBhY2NvdW50cyB0aGVtc2VsdmVzIGxpdmUgaW4KICAgbG9jYWxTdG9yYWdlIG9uIHRoZSBkZXZpY2UgYW5kIHN5bmMgYWdhaW4gd2hlbiB0aGUgY29ubmVjdGlvbiByZXR1cm5zLgogICBCYWNrdXBzIGluIEZpcmVzdG9yZSBhcmUgbmV2ZXIgdG91Y2hlZCBieSB0aGlzIHdvcmtlci4gKi8KdmFyIENBQ0hFID0gImR1ZS1hY2NvdW50LXYyMSI7CnZhciBDT1JFID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC5qc29uIiwgIi4vaWNvbi0xOTIucG5nIiwgIi4vaWNvbi01MTIucG5nIl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCBmaWxlcyBtYXkgbm90IGV4aXN0ICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpmdW5jdGlvbiBpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkgewogIGlmIChyZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybiBmYWxzZTsKICBpZiAodXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybiB0cnVlOwogIC8qIEZvbnRzIGFuZCB0aGUgRmlyZWJhc2UgU0RLIHNjcmlwdHMsIHNvIHRoZSBwYWdlIHJlbmRlcnMgZnVsbHkgb2ZmbGluZS4KICAgICBGaXJlc3RvcmUvQXV0aCBBUEkgdHJhZmZpYyBpcyBuZXZlciBjYWNoZWQuICovCiAgcmV0dXJuIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdvb2dsZWFwaXMuY29tIgogICAgfHwgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iCiAgICB8fCAodXJsLmhvc3RuYW1lID09PSAid3d3LmdzdGF0aWMuY29tIiAmJiB1cmwucGF0aG5hbWUuaW5kZXhPZigiZmlyZWJhc2UiKSA+IC0xKTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXF1ZXN0ID0gZXZlbnQucmVxdWVzdDsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxdWVzdC51cmwpOyB9IGNhdGNoIChlKSB7IHJldHVybjsgfQoKICBpZiAocmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlIGl0c2VsZjogZnJlc2ggY29weSB3aGVuIG9ubGluZSAoc28gdXBkYXRlcyBhcnJpdmUpLCBjYWNoZWQgY29weQogICAgICAgd2hlbiBvZmZsaW5lIG9yIHRoZSBuZXR3b3JrIGlzIHRvbyBzbG93IOKAlCB0aGUgbGVkZ2VyIGFsd2F5cyBvcGVucy4gKi8KICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgICBpZiAocmVzcG9uc2UgJiYgcmVzcG9uc2Uub2spIGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgcmVzcG9uc2UuY2xvbmUoKSk7CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSk7CiAgICAgICAgdmFyIHRpbWVvdXQgPSBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgICAgICAgc2V0VGltZW91dChmdW5jdGlvbiAoKSB7IHJlc29sdmUobnVsbCk7IH0sIDQwMDApOwogICAgICAgIH0pOwogICAgICAgIHJldHVybiBQcm9taXNlLnJhY2UoW25ldHdvcmssIHRpbWVvdXRdKS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgICAgaWYgKHJlc3BvbnNlKSByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgICByZXR1cm4gY2FjaGUubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICAgICAgICB9KTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGUubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlLm1hdGNoKCIuLyIpOwogICAgICAgICAgfSk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgaWYgKCFpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkpIHJldHVybjsKCiAgLyogU3RhdGljIGFzc2V0czogY2FjaGUgZmlyc3QsIHJlZnJlc2ggaW4gdGhlIGJhY2tncm91bmQuICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIGNhY2hlLm1hdGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgICAgICAgIGlmIChyZXNwb25zZSAmJiAocmVzcG9uc2Uub2sgfHwgcmVzcG9uc2UudHlwZSA9PT0gIm9wYXF1ZSIpKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChyZXF1ZXN0LCByZXNwb25zZS5jbG9uZSgpKTsKICAgICAgICAgIH0KICAgICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgICAgfSk7CiAgICB9KQogICk7Cn0pOwo=");
+    }).catch(function(){});
   });
 }
 </script>
@@ -1080,6 +1084,7 @@ function load(){try{var raw=localStorage.getItem(LS_KEY);if(!raw)return emptySta
 ["customers","entries","cashSales","invoices","stock"].forEach(function(k){if(Array.isArray(d[k]))st[k]=d[k];});
 if(d.settings)st.settings=Object.assign({},DEFAULT_SETTINGS,d.settings);return st;}catch(e){return emptyState();}}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast(t().storageFull);}
+  if(typeof autoSnapshot==="function")autoSnapshot();
   if(typeof scheduleCloudSync==="function")scheduleCloudSync();}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 function r2(n){return Math.round((Number(n)||0)*100)/100;}
@@ -1089,7 +1094,7 @@ function parseAmt(v){var n=parseFloat(String(v==null?"":v).replace(/,/g,""));ret
 
 var STR={
 en:{dir:"ltr",ledger:"Grocery Credit Ledger",tagline:"Clarity in every credit",open:"Open",closed:"Closed",
-totalDue:"Total Due",todaysDue:"Today's Due",customersWithDues:function(n){return n+" customer"+(n===1?"":"s")+" with dues";},
+totalDue:"Total Due",todaysDue:"Today's Due",customersWithDues:function(n){return n+" customer"+(n===1?"":"s")+" with dues";},totalWithDues:function(t,w){return t+" customers total · "+w+" with dues";},
 duesToday:function(n){return n+" due"+(n===1?"":"s")+" today";},paymentsToday:"Payments received today:",collected:"Collected",
 transactions:"Transactions",cashSell:"Cash Sell",addCustomer:"Add Customer",invoice:"Invoice",
 home:"Home",customers:"Customers",stock:"Stock",summary:"Summary",settings:"Settings",
@@ -1135,7 +1140,7 @@ qtyInvalid:"Enter a valid quantity",productSaved:"Product saved ✓",productDele
 invoiceSaved:"Invoice saved ✓",invoiceDeleted:"Invoice deleted",deleteProductTitle:"Delete product?",deleteInvoiceTitle:"Delete invoice?",
 searchTransactions:"Search name or item…",noTransactions:"No transactions yet",stockCount:function(n){return n+" products";},sar:"SAR"},
 ar:{dir:"rtl",ledger:"دفتر ائتمان البقالة",tagline:"وضوح في كل ائتمان",open:"مفتوح",closed:"مغلق",
-totalDue:"إجمالي المستحق",todaysDue:"مستحق اليوم",customersWithDues:function(n){return n+" عميل لديه مستحق";},
+totalDue:"إجمالي المستحق",todaysDue:"مستحق اليوم",customersWithDues:function(n){return n+" عميل لديه مستحق";},totalWithDues:function(t,w){return "إجمالي العملاء "+t+" · "+w+" لديهم مستحق";},
 duesToday:function(n){return n+" مستحق اليوم";},paymentsToday:"المدفوعات المستلمة اليوم:",collected:"تم التحصيل",
 transactions:"المعاملات",cashSell:"بيع نقدي",addCustomer:"إضافة عميل",invoice:"فاتورة",
 home:"الرئيسية",customers:"العملاء",stock:"المخزون",summary:"الملخص",settings:"الإعدادات",
@@ -1181,7 +1186,7 @@ qtyInvalid:"أدخل كمية صحيحة",productSaved:"تم حفظ المنتج
 invoiceSaved:"تم حفظ الفاتورة ✓",invoiceDeleted:"تم حذف الفاتورة",deleteProductTitle:"حذف المنتج؟",deleteInvoiceTitle:"حذف الفاتورة؟",
 searchTransactions:"ابحث بالاسم أو الصنف…",noTransactions:"لا توجد معاملات بعد",stockCount:function(n){return n+" منتج";},sar:"ريال"},
 bn:{dir:"ltr",ledger:"সুপারশপ / গ্রোসারি স্টোরের বাকির হিসাব",tagline:"প্রতিটি বাকিতে স্পষ্ট হিসাব",open:"খোলা",closed:"বন্ধ",
-totalDue:"মোট বাকি",todaysDue:"আজকের বাকি",customersWithDues:function(n){return n+" জন কাস্টমারের বাকি আছে";},
+totalDue:"মোট বাকি",todaysDue:"আজকের বাকি",customersWithDues:function(n){return n+" জন কাস্টমারের বাকি আছে";},totalWithDues:function(t,w){return "মোট "+t+" জন কাস্টমার · "+w+" জনের বাকি আছে";},
 duesToday:function(n){return "আজ "+n+"টি বাকি";},paymentsToday:"আজ জমা পেয়েছেন:",collected:"আদায় হয়েছে",
 transactions:"লেনদেন",cashSell:"নগদ বিক্রি",addCustomer:"কাস্টমার যোগ",invoice:"ইনভয়েস",
 home:"হোম",customers:"কাস্টমার",stock:"স্টক",summary:"সারাংশ",settings:"সেটিংস",
@@ -1756,10 +1761,28 @@ resetSent:"Password reset email sent ✓ Check your inbox (and spam).",
 loggedOut:"Logged out. Your ledger stays on this device.",
 needEmailPass:"Write your email and password.",needEmail:"Write your email first, then tap Forgot password.",
 unavailable:"Login is unavailable right now (no connection to the login service). Your ledger still works on this device — try again when online.",
-conflictTitle:"Which data do you want to keep?",
-conflictBody:function(lc,le,cc,ce){return "This device has "+lc+" customers and "+le+" entries. Your account (cloud) has "+cc+" customers and "+ce+" entries. Keep one — the other will be replaced everywhere.";},
+conflictTitle:"⚠ Two different ledgers — nothing is deleted yet",
+conflictBody:function(){return "This device and your account (cloud) have different data, so sync stopped instead of overwriting. Compare below, then Merge to keep everyone, or keep only one side.";},
 keepCloud:"☁ Keep account (cloud) data",keepDevice:"📱 Keep this device's data",
 cloudKept:"Account data loaded ✓",deviceKept:"This device's data saved to your account ✓",
+mergeBtn:"🔀 Merge both — keep every customer & entry (recommended)",
+mergeHint:"Merge joins both sides by name + mobile number. Nobody is deleted.",
+deviceLbl:"📱 This device",cloudLbl:"☁ Account (cloud)",
+custWord:"customers",entryWord:"entries",dueWord:"total due",
+mergedToast:function(n,m){return "Merged ✓ "+n+" customers · "+m+" SAR total due. Nothing was deleted.";},
+pushWarnTitle:"⚠ Wait — the account data will shrink",
+pushWarnBody:function(lc,lm,cc,cm){return "This device now has "+lc+" customers · "+lm+" SAR due, but your account (cloud) has "+cc+" customers · "+cm+" SAR due. Sending this device's data will replace the account data everywhere. Merge instead to keep everyone, or send anyway only if you deleted on purpose.";},
+pushAnyway:"Send this device's data anyway",laterBtn:"Later — do not send yet",
+snapTitle:"🛡 Safety snapshots",snapHint:"Every transaction auto-backs up with date & time — on this device and, when logged in, in your cloud backup history below. Old backups are never deleted.",
+snapEmpty:"No snapshot yet. One is saved automatically before sync replaces anything.",
+snapRestore:"Restore",snapRestored:"Snapshot restored ✓",
+snapConfirm:function(c,e,m){return "This snapshot has "+c+" customers, "+e+" entries and "+m+" SAR total due. Restoring replaces the current ledger on this device (and in your account if logged in). A snapshot of the current ledger is saved first.";},
+snapBeforeCloud:"Before cloud data replaced this device",snapBeforeMerge:"Before merging",snapBeforeRestore:"Before restoring",snapBeforePush:"Account (cloud) data before it was replaced",snapBeforeBackup:"Before backup file restore",snapBeforeClear:"Before deleting everything",
+snapAuto:"Auto backup",deviceSnapLbl:"📱 On this device",
+cloudSnapTitle:"☁ Cloud backup history",cloudSnapHint:"Every transaction is backed up here with date & time. Old backups are never deleted — restore any of them.",
+cloudSnapLoading:"Loading backup history…",cloudSnapEmpty:"No cloud backup yet. Backups appear here automatically after each transaction.",
+cloudSnapErr:"Could not load cloud backups. Check your connection and reopen Settings.",
+cloudSnapLogin:"Login with your Gmail account above — then every transaction is backed up to the cloud history and never deleted.",
 errInvalid:"Email or password is wrong. Check and try again.",
 errEmailInUse:"This email already has an account — tap Login instead.",
 errWeak:"Password is too weak — use at least 6 characters.",
@@ -1781,10 +1804,28 @@ resetSent:"أُرسل بريد إعادة تعيين كلمة السر ✓ تح�
 loggedOut:"تم تسجيل الخروج. دفترك باقٍ على هذا الجهاز.",
 needEmailPass:"اكتب بريدك وكلمة السر.",needEmail:"اكتب بريدك أولاً ثم اضغط نسيت كلمة السر.",
 unavailable:"تسجيل الدخول غير متاح الآن (لا اتصال بخدمة الدخول). دفترك يعمل على هذا الجهاز — حاول مجدداً عند الاتصال.",
-conflictTitle:"أي بيانات تريد الاحتفاظ بها؟",
-conflictBody:function(lc,le,cc,ce){return "هذا الجهاز فيه "+lc+" عميل و"+le+" قيد. وحسابك (السحابة) فيه "+cc+" عميل و"+ce+" قيد. احتفظ بواحدة — وستُستبدل الأخرى في كل مكان.";},
+conflictTitle:"⚠ دفتران مختلفان — لم يُحذف شيء بعد",
+conflictBody:function(){return "هذا الجهاز وحسابك (السحابة) فيهما بيانات مختلفة، فتوقفت المزامنة بدل الاستبدال. قارن بالأسفل، ثم ادمج للاحتفاظ بالجميع، أو احتفظ بطرف واحد فقط.";},
 keepCloud:"☁ الاحتفاظ ببيانات الحساب (السحابة)",keepDevice:"📱 الاحتفاظ ببيانات هذا الجهاز",
 cloudKept:"تم تحميل بيانات الحساب ✓",deviceKept:"حُفظت بيانات هذا الجهاز في حسابك ✓",
+mergeBtn:"🔀 دمج الاثنين — الاحتفاظ بكل عميل وقيد (موصى به)",
+mergeHint:"الدمج يجمع الطرفين بالاسم + رقم الجوال. لا يُحذف أحد.",
+deviceLbl:"📱 هذا الجهاز",cloudLbl:"☁ الحساب (السحابة)",
+custWord:"عميل",entryWord:"قيد",dueWord:"إجمالي المستحق",
+mergedToast:function(n,m){return "تم الدمج ✓ "+n+" عميل · "+m+" ريال إجمالي المستحق. لم يُحذف شيء.";},
+pushWarnTitle:"⚠ انتبه — بيانات الحساب ستنقص",
+pushWarnBody:function(lc,lm,cc,cm){return "هذا الجهاز فيه الآن "+lc+" عميل · "+lm+" ريال مستحق، لكن حسابك (السحابة) فيه "+cc+" عميل · "+cm+" ريال. إرسال بيانات هذا الجهاز سيستبدل بيانات الحساب في كل مكان. ادمج بدلاً من ذلك للاحتفاظ بالجميع، أو أرسل على أي حال فقط إذا حذفت قصداً.";},
+pushAnyway:"إرسال بيانات هذا الجهاز على أي حال",laterBtn:"لاحقاً — لا ترسل بعد",
+snapTitle:"🛡 نسخ الأمان",snapHint:"كل عملية تُنسخ تلقائياً بالتاريخ والوقت — على هذا الجهاز، وعند تسجيل الدخول في سجل النسخ السحابية بالأسفل. النسخ القديمة لا تُحذف أبداً.",
+snapEmpty:"لا نسخ بعد. تُحفظ واحدة تلقائياً قبل أن تستبدل المزامنة أي شيء.",
+snapRestore:"استعادة",snapRestored:"تمت استعادة النسخة ✓",
+snapConfirm:function(c,e,m){return "هذه النسخة فيها "+c+" عميل و"+e+" قيد و"+m+" ريال إجمالي المستحق. الاستعادة تستبدل الدفتر الحالي على هذا الجهاز (وفي حسابك إذا كنت مسجلاً). تُحفظ نسخة من الدفتر الحالي أولاً.";},
+snapBeforeCloud:"قبل أن تستبدل بيانات السحابة هذا الجهاز",snapBeforeMerge:"قبل الدمج",snapBeforeRestore:"قبل الاستعادة",snapBeforePush:"بيانات الحساب (السحابة) قبل استبدالها",snapBeforeBackup:"قبل استعادة ملف النسخة",snapBeforeClear:"قبل حذف كل شيء",
+snapAuto:"نسخة تلقائية",deviceSnapLbl:"📱 على هذا الجهاز",
+cloudSnapTitle:"☁ سجل النسخ السحابية",cloudSnapHint:"كل عملية تُنسخ هنا بالتاريخ والوقت. النسخ القديمة لا تُحذف أبداً — استعد أياً منها.",
+cloudSnapLoading:"جارٍ تحميل سجل النسخ…",cloudSnapEmpty:"لا نسخ سحابية بعد. تظهر النسخ هنا تلقائياً بعد كل عملية.",
+cloudSnapErr:"تعذّر تحميل النسخ السحابية. تحقق من الاتصال وأعد فتح الإعدادات.",
+cloudSnapLogin:"سجّل الدخول بحساب Gmail بالأعلى — عندها تُنسخ كل عملية إلى السجل السحابي ولا تُحذف أبداً.",
 errInvalid:"البريد أو كلمة السر خطأ. تحقق وحاول مجدداً.",
 errEmailInUse:"هذا البريد عنده حساب من قبل — اضغط تسجيل الدخول.",
 errWeak:"كلمة السر ضعيفة — استخدم 6 أحرف على الأقل.",
@@ -1806,10 +1847,28 @@ resetSent:"পাসওয়ার্ড রিসেটের ইমেইল 
 loggedOut:"লগআউট হয়েছে। খাতা এই ডিভাইসেই আছে।",
 needEmailPass:"ইমেইল ও পাসওয়ার্ড লিখুন।",needEmail:"আগে ইমেইল লিখুন, তারপর পাসওয়ার্ড ভুলে গেছেন-এ চাপ দিন।",
 unavailable:"এখন লগইন করা যাচ্ছে না (লগইন সার্ভিসে সংযোগ নেই)। খাতা এই ডিভাইসে চলছে — অনলাইন হলে আবার চেষ্টা করুন।",
-conflictTitle:"কোন ডাটা রাখতে চান?",
-conflictBody:function(lc,le,cc,ce){return "এই ডিভাইসে আছে "+lc+" জন কাস্টমার ও "+le+"টি হিসাব। আপনার অ্যাকাউন্টে (cloud) আছে "+cc+" জন কাস্টমার ও "+ce+"টি হিসাব। যেকোনো একটা রাখুন — অন্যটা সব জায়গায় বদলে যাবে।";},
+conflictTitle:"⚠ দুই জায়গায় দুই রকম হিসাব — এখনো কিছু মোছেনি",
+conflictBody:function(){return "এই ডিভাইস আর আপনার অ্যাকাউন্টে (cloud) হিসাব আলাদা, তাই একটার উপর আরেকটা না বসিয়ে sync থামিয়ে দেওয়া হয়েছে। নিচে মিলিয়ে দেখুন — সবাইকে রাখতে Merge করুন, অথবা যেকোনো এক পক্ষ রাখুন।";},
 keepCloud:"☁ অ্যাকাউন্টের (cloud) ডাটা রাখুন",keepDevice:"📱 এই ডিভাইসের ডাটা রাখুন",
 cloudKept:"অ্যাকাউন্টের ডাটা এসেছে ✓",deviceKept:"এই ডিভাইসের ডাটা অ্যাকাউন্টে সেভ হয়েছে ✓",
+mergeBtn:"🔀 দুটোই Merge করুন — সব কাস্টমার ও হিসাব থাকবে (সবচেয়ে নিরাপদ)",
+mergeHint:"Merge করলে নাম + মোবাইল নম্বর মিলিয়ে দুই পক্ষের সবাই এক হয়ে যাবে। কেউ মুছবে না।",
+deviceLbl:"📱 এই ডিভাইস",cloudLbl:"☁ অ্যাকাউন্ট (cloud)",
+custWord:"জন কাস্টমার",entryWord:"টি হিসাব",dueWord:"মোট বাকি",
+mergedToast:function(n,m){return "Merge হয়েছে ✓ "+n+" জন কাস্টমার · মোট বাকি "+m+" SAR। কিছুই মোছেনি।";},
+pushWarnTitle:"⚠ থামুন — অ্যাকাউন্টের হিসাব কমে যাবে",
+pushWarnBody:function(lc,lm,cc,cm){return "এই ডিভাইসে এখন "+lc+" জন কাস্টমার · বাকি "+lm+" SAR, কিন্তু আপনার অ্যাকাউন্টে (cloud) আছে "+cc+" জন কাস্টমার · বাকি "+cm+" SAR। এই ডিভাইসের হিসাব পাঠালে সব জায়গায় অ্যাকাউন্টের হিসাব বদলে যাবে। সবাইকে রাখতে Merge করুন, আর ইচ্ছে করে মুছে থাকলেই তবেই পাঠান।";},
+pushAnyway:"তবুও এই ডিভাইসের হিসাব পাঠান",laterBtn:"পরে — এখন পাঠাবেন না",
+snapTitle:"🛡 সেফটি স্ন্যাপশট (আগের হিসাবের কপি)",snapHint:"প্রতিটা transaction তারিখ-সময়সহ অটো ব্যাকআপ হয় — এই ডিভাইসে, আর লগইন থাকলে নিচের cloud ব্যাকআপ হিস্ট্রিতেও। পুরনো ব্যাকআপ কখনো মোছে না।",
+snapEmpty:"এখনো কোনো স্ন্যাপশট নেই। Sync-এ কিছু বদলানোর আগে অটোমেটিক একটা সেভ হয়ে যাবে।",
+snapRestore:"ফেরত আনুন",snapRestored:"আগের হিসাব ফেরত এসেছে ✓",
+snapConfirm:function(c,e,m){return "এই কপিতে আছে "+c+" জন কাস্টমার, "+e+"টি হিসাব, মোট বাকি "+m+" SAR। ফেরত আনলে এই ডিভাইসের (লগইন থাকলে অ্যাকাউন্টেরও) বর্তমান হিসাব বদলে যাবে। বর্তমান হিসাবের একটা কপি আগে সেভ হয়ে যাবে।";},
+snapBeforeCloud:"Cloud-এর হিসাব এই ডিভাইসে বসার আগের কপি",snapBeforeMerge:"Merge করার আগের কপি",snapBeforeRestore:"ফেরত আনার আগের কপি",snapBeforePush:"বদলে যাওয়ার আগের অ্যাকাউন্টের (cloud) কপি",snapBeforeBackup:"ব্যাকআপ ফাইল বসানোর আগের কপি",snapBeforeClear:"সব মুছে ফেলার আগের কপি",
+snapAuto:"অটো ব্যাকআপ",deviceSnapLbl:"📱 এই ডিভাইসে",
+cloudSnapTitle:"☁ Cloud ব্যাকআপ হিস্ট্রি",cloudSnapHint:"প্রতিটা transaction তারিখ-সময়সহ এখানে ব্যাকআপ হয়। পুরনো ব্যাকআপ কখনো মোছে না — যেকোনোটা ফেরত আনতে পারবেন।",
+cloudSnapLoading:"ব্যাকআপ হিস্ট্রি আসছে…",cloudSnapEmpty:"এখনো cloud ব্যাকআপ নেই। প্রতিটা transaction-এর পর অটোমেটিক এখানে জমা হবে।",
+cloudSnapErr:"Cloud ব্যাকআপ আনা যায়নি। ইন্টারনেট দেখে Settings আবার খুলুন।",
+cloudSnapLogin:"উপরে Gmail অ্যাকাউন্ট দিয়ে লগইন করুন — তাহলে প্রতিটা transaction cloud হিস্ট্রিতে ব্যাকআপ হবে, কখনো মুছবে না।",
 errInvalid:"ইমেইল বা পাসওয়ার্ড ভুল। দেখে আবার চেষ্টা করুন।",
 errEmailInUse:"এই ইমেইলে আগেই অ্যাকাউন্ট আছে — লগইন বাটনে চাপ দিন।",
 errWeak:"পাসওয়ার্ড দুর্বল — কমপক্ষে ৬ অক্ষর দিন।",
@@ -1823,10 +1882,11 @@ function at(){var l=S.settings.lang||"en";return AUTH_STR[l]||AUTH_STR.en;}
 var fbAuth=null,fbDb=null,authUser=null,authReady=false;
 var cloudUnsub=null,cloudReady=false,cloudFirstSnap=false,pendingCloudJson=null;
 var lastWrittenJson="",syncTimer=null,syncStatus="off",authJustLoggedIn=false;
+var lastCloudJson="",lastCloudStats=null,pendingPush=false;
 function authAvailable(){return typeof firebase!=="undefined"&&!!fbAuth;}
 function syncStatusText(){
   var A=at();
-  if(pendingCloudJson)return A.actionNeeded;
+  if(pendingCloudJson||pendingPush)return A.actionNeeded;
   if(syncStatus==="syncing")return A.syncing;
   if(syncStatus==="offline")return A.offline;
   if(syncStatus==="error")return A.syncError;
@@ -1837,7 +1897,7 @@ function setSyncStatus(s){
   var txt=syncStatusText();
   document.querySelectorAll(".sync-pill").forEach(function(el){
     el.textContent=txt;
-    el.className="sync-pill"+((s==="syncing"||pendingCloudJson)?" busy":((s==="offline"||s==="error")?" off":""));
+    el.className="sync-pill"+((s==="syncing"||pendingCloudJson||pendingPush)?" busy":((s==="offline"||s==="error")?" off":""));
   });
 }
 function stateHasData(st){
@@ -1851,87 +1911,432 @@ function normalizeState(d){
   if(d.settings)st.settings=Object.assign({},DEFAULT_SETTINGS,d.settings);
   return st;
 }
+function stateStats(st){
+  st=st||emptyState();
+  var due=0,recv=0,bal={};
+  (st.entries||[]).forEach(function(e){var a=Number(e.amount)||0;
+    if(e.type==="due"){due+=a;bal[e.customerId]=(bal[e.customerId]||0)+a;}
+    else if(e.type==="receive"){recv+=a;bal[e.customerId]=(bal[e.customerId]||0)-a;}});
+  var withDues=(st.customers||[]).filter(function(c){return (bal[c.id]||0)>0.004;}).length;
+  return{customers:(st.customers||[]).length,entries:(st.entries||[]).length,
+    balance:r2(due-recv),withDues:withDues};
+}
+function idSet(list){var s={};(list||[]).forEach(function(x){if(x&&x.id!=null)s[String(x.id)]=1;});return s;}
+function isSubsetState(a,b){
+  /* True when every customer/entry/cash-sale/invoice in a also exists in b,
+     so replacing a with b cannot lose anything from a. Sync only auto-applies
+     in that safe direction; anything else asks the user (Merge / Keep). */
+  var keys=["customers","entries","cashSales","invoices"];
+  for(var i=0;i<keys.length;i++){
+    var bs=idSet(b[keys[i]]),list=a[keys[i]]||[];
+    for(var j=0;j<list.length;j++){
+      if(list[j]&&list[j].id!=null&&!bs[String(list[j].id)])return false;
+    }
+  }
+  return true;
+}
+function shrinkWarn(local,cloud){
+  /* Warn before a push that would suddenly shrink the account ledger.
+     A normal Receive adds an entry, so collecting money never triggers this. */
+  if(!cloud)return false;
+  var custDrop=cloud.customers-local.customers;
+  var entryDrop=cloud.entries-local.entries;
+  var balDrop=r2(cloud.balance-local.balance);
+  if(custDrop>=2)return true;
+  if(entryDrop>=3)return true;
+  if(custDrop>=1&&balDrop>0.004)return true;
+  if(local.entries<=cloud.entries&&balDrop>Math.max(1000,cloud.balance*0.2))return true;
+  return false;
+}
+/* ---- safety snapshots: a local copy saved before any risky overwrite ---- */
+var SNAP_KEY="due-account-snapshots-v1";
+var cloudBackupList=null,cloudBackupsLoading=false,uploadingSnapshots=false;
+function loadSnapshots(){try{var d=JSON.parse(localStorage.getItem(SNAP_KEY)||"[]");return Array.isArray(d)?d:[];}catch(e){return[];}}
+function persistSnapshots(list){
+  var work=list.slice();
+  while(work.length){
+    try{localStorage.setItem(SNAP_KEY,JSON.stringify(work));return work;}
+    catch(e){
+      /* Phone storage full: drop the oldest copy already safe in the cloud
+         history; only as a last resort drop the oldest local one. Cloud
+         backups themselves are never deleted. */
+      var idx=-1;
+      for(var i=work.length-1;i>=0;i--){if(work[i].cloud){idx=i;break;}}
+      if(idx<0)idx=work.length-1;
+      work.splice(idx,1);
+    }
+  }
+  try{localStorage.removeItem(SNAP_KEY);}catch(e){}
+  return work;
+}
+function dataHash(st){
+  var str;try{str=JSON.stringify([st.customers,st.entries,st.cashSales,st.invoices,st.stock]);}catch(e){return "";}
+  var h=5381;for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
+  return h.toString(36)+":"+str.length;
+}
+function saveSnapshot(label,stateObj){
+  var st=stateObj||S;
+  if(!stateHasData(st))return;
+  var dh=dataHash(st),list=loadSnapshots();
+  if(list.length&&list[0].dh===dh)return; /* this exact ledger is already backed up */
+  var json;try{json=JSON.stringify(st);}catch(e){return;}
+  var stats=stateStats(st);
+  list.unshift({ts:Date.now(),label:label,customers:stats.customers,entries:stats.entries,
+    balance:stats.balance,dh:dh,cloud:false,json:json});
+  persistSnapshots(list.slice(0,60));
+}
+function autoSnapshot(){
+  /* Every save — every transaction — leaves a dated backup copy. */
+  if(stateHasData(S))saveSnapshot("auto",S);
+}
+function snapLabelText(label){
+  var A=at();
+  return{auto:A.snapAuto,cloud:A.snapBeforeCloud,merge:A.snapBeforeMerge,restore:A.snapBeforeRestore,
+    push:A.snapBeforePush,backup:A.snapBeforeBackup,clear:A.snapBeforeClear}[label]||A.snapTitle;
+}
+function snapRowHtml(ts,label,customers,entries,balance,btnAttr){
+  var A=at();
+  return '<div class="acct-row" style="justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)">'
+    +'<div style="min-width:0"><div style="font-weight:700">'+esc(fmtDate(ts))+'</div>'
+    +'<div class="acct-sub">'+esc(snapLabelText(label))+' · '+customers+' '+esc(A.custWord)+' · '+entries+' '+esc(A.entryWord)+' · '+fmt(balance)+' SAR</div></div>'
+    +'<button class="btn" '+btnAttr+' style="color:var(--green);border-color:var(--green);flex:none">'+esc(A.snapRestore)+'</button></div>';
+}
+function snapshotsHtml(){
+  var A=at(),list=loadSnapshots();
+  var html='<section class="card set-card"><h3 style="margin:0 0 8px;font-size:20px">'+esc(A.snapTitle)+'</h3>'
+    +'<p class="hint" style="line-height:1.6;margin:0 0 12px">'+esc(A.snapHint)+'</p>'
+    +'<p class="set-cap" style="margin:0 0 4px">'+esc(A.deviceSnapLbl)+'</p>';
+  if(!list.length)html+='<p class="hint" style="margin:0">'+esc(A.snapEmpty)+'</p>';
+  list.forEach(function(sn,i){
+    html+=snapRowHtml(sn.ts,sn.label,sn.customers,sn.entries,sn.balance,'data-snap-restore="'+i+'"');
+  });
+  html+='<p class="set-cap" style="margin:18px 0 4px">'+esc(A.cloudSnapTitle)+'</p>'
+    +'<p class="hint" style="line-height:1.6;margin:0 0 8px">'+esc(A.cloudSnapHint)+'</p>';
+  if(authUser)html+='<div id="cloud-backups"><p class="hint" style="margin:0">'+esc(A.cloudSnapLoading)+'</p></div>';
+  else html+='<p class="hint" style="margin:0">'+esc(A.cloudSnapLogin)+'</p>';
+  return html+'</section>';
+}
+function confirmRestoreState(st){
+  var A=at(),stats=stateStats(st);
+  confirmSheet(A.snapTitle,A.snapConfirm(stats.customers,stats.entries,fmt(stats.balance)),A.snapRestore,function(){
+    saveSnapshot("restore",S);
+    var keepLock=S.settings.lock||null;
+    S=st;S.settings.lock=keepLock;
+    pendingCloudJson=null;pendingPush=false;
+    if(authUser)cloudReady=true;
+    try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
+    saveSnapshot("auto",S);
+    render();toast(at().snapRestored);
+    if(authUser)pushCloud(true);
+  });
+}
+function restoreSnapshot(i){
+  var sn=loadSnapshots()[i];if(!sn)return;
+  var st;try{st=normalizeState(JSON.parse(sn.json));}catch(e){return;}
+  confirmRestoreState(st);
+}
+/* Cloud backup history: users/{uid}/backups/{id} holds each full dated copy,
+   users/{uid}/backupIndex/{id} the small listing row. Backups are only ever
+   added — nothing in this app deletes one. */
+function writeCloudBackup(sn){
+  var id="b"+sn.ts+"-"+Math.random().toString(36).slice(2,8);
+  var base=fbDb.collection("users").doc(authUser.uid);
+  var meta={ts:sn.ts,label:sn.label,customers:sn.customers,entries:sn.entries,balance:sn.balance};
+  var full={json:sn.json,email:authUser.email||""};
+  Object.keys(meta).forEach(function(k){full[k]=meta[k];});
+  return base.collection("backups").doc(id).set(full)
+    .then(function(){return base.collection("backupIndex").doc(id).set(meta);});
+}
+function uploadPendingSnapshots(){
+  if(!authUser||!fbDb||!cloudReady||pendingCloudJson||pendingPush||uploadingSnapshots)return;
+  if(!navigator.onLine)return;
+  var pending=loadSnapshots().filter(function(sn){return !sn.cloud;});
+  if(!pending.length)return;
+  uploadingSnapshots=true;
+  var chain=Promise.resolve();
+  pending.slice(0,20).forEach(function(sn){
+    chain=chain.then(function(){
+      return writeCloudBackup(sn).then(function(){
+        cloudBackupList=null;
+        var cur=loadSnapshots();
+        cur.forEach(function(x){if(x.ts===sn.ts&&x.dh===sn.dh)x.cloud=true;});
+        persistSnapshots(cur);
+      });
+    });
+  });
+  chain.then(function(){uploadingSnapshots=false;uploadPendingSnapshots();},
+             function(){uploadingSnapshots=false;});
+}
+function loadCloudBackups(){
+  var box=document.getElementById("cloud-backups");
+  if(!box||!authUser||!fbDb)return;
+  if(cloudBackupList){renderCloudBackups(box);return;}
+  if(cloudBackupsLoading)return;
+  cloudBackupsLoading=true;
+  fbDb.collection("users").doc(authUser.uid).collection("backupIndex")
+    .orderBy("ts","desc").limit(100).get()
+    .then(function(qs){
+      cloudBackupsLoading=false;cloudBackupList=[];
+      qs.forEach(function(d){var m=d.data();m.id=d.id;cloudBackupList.push(m);});
+      var b=document.getElementById("cloud-backups");if(b)renderCloudBackups(b);
+    })
+    .catch(function(){
+      cloudBackupsLoading=false;
+      var b=document.getElementById("cloud-backups");
+      if(b)b.innerHTML='<p class="hint" style="margin:0;color:var(--red)">'+esc(at().cloudSnapErr)+'</p>';
+    });
+}
+function renderCloudBackups(box){
+  var A=at();
+  if(!cloudBackupList||!cloudBackupList.length){
+    box.innerHTML='<p class="hint" style="margin:0">'+esc(A.cloudSnapEmpty)+'</p>';return;
+  }
+  box.innerHTML=cloudBackupList.map(function(m){
+    return snapRowHtml(m.ts,m.label,m.customers,m.entries,m.balance,'data-cloud-backup="'+esc(m.id)+'"');
+  }).join("");
+  box.querySelectorAll("[data-cloud-backup]").forEach(function(b){
+    b.onclick=function(){restoreCloudBackup(b.getAttribute("data-cloud-backup"));};
+  });
+}
+function restoreCloudBackup(id){
+  if(!authUser||!fbDb)return;
+  fbDb.collection("users").doc(authUser.uid).collection("backups").doc(id).get()
+    .then(function(doc){
+      if(!doc.exists){toast(at().cloudSnapErr);return;}
+      confirmRestoreState(normalizeState(JSON.parse(doc.data().json)));
+    })
+    .catch(function(){toast(at().cloudSnapErr);});
+}
+/* ---- merge: union of both ledgers, matched by name + mobile ---- */
+function normName(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ");}
+function normMobile(s){var d=String(s||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);
+  if(d.length===10&&d[0]==="0")d="966"+d.slice(1);else if(d.length===9&&d[0]==="5")d="966"+d;return d;}
+function sameCustomer(a,b){
+  var ma=normMobile(a.mobile),mb=normMobile(b.mobile);
+  if(ma&&mb)return ma===mb;
+  return normName(a.name)!==""&&normName(a.name)===normName(b.name);
+}
+function mergeStates(local,cloud){
+  var out=normalizeState(JSON.parse(JSON.stringify(local)));
+  var idMap={},matchedCloud={};
+  (cloud.customers||[]).forEach(function(cc){
+    var found=null;
+    for(var i=0;i<out.customers.length;i++){
+      if(sameCustomer(out.customers[i],cc)){found=out.customers[i];break;}
+    }
+    if(found){
+      idMap[String(cc.id)]=found.id;matchedCloud[String(cc.id)]=1;
+      ["nickname","mobile","note","category","photo"].forEach(function(k){
+        if(!found[k]&&cc[k])found[k]=cc[k];});
+      if((Number(cc.limit)||0)>(Number(found.limit)||0))found.limit=cc.limit;
+      if(cc.bookmarked)found.bookmarked=true;
+    }else{
+      var copy=JSON.parse(JSON.stringify(cc));
+      out.customers.push(copy);
+      idMap[String(cc.id)]=copy.id;
+    }
+  });
+  var entryIds=idSet(out.entries),entryKeys={},localOpening={};
+  out.entries.forEach(function(e){
+    entryKeys[String(e.customerId)+"|"+e.type+"|"+(Number(e.amount)||0)+"|"+e.ts+"|"+String(e.item||"")]=1;
+    if(isOpeningEntry(e))localOpening[String(e.customerId)]=1;
+  });
+  (cloud.entries||[]).forEach(function(e){
+    if(e.id!=null&&entryIds[String(e.id)])return;
+    var mapped=idMap[String(e.customerId)]||e.customerId;
+    /* Same opening balance recorded independently on both sides: keep one. */
+    if(isOpeningEntry(e)&&matchedCloud[String(e.customerId)]&&localOpening[String(mapped)])return;
+    var key=String(mapped)+"|"+e.type+"|"+(Number(e.amount)||0)+"|"+e.ts+"|"+String(e.item||"");
+    if(entryKeys[key])return;
+    var copy=JSON.parse(JSON.stringify(e));copy.customerId=mapped;
+    if(copy.id==null||entryIds[String(copy.id)])copy.id=uid();
+    out.entries.push(copy);entryIds[String(copy.id)]=1;entryKeys[key]=1;
+  });
+  ["cashSales","invoices"].forEach(function(k){
+    var ids=idSet(out[k]);
+    (cloud[k]||[]).forEach(function(x){
+      if(x.id!=null&&ids[String(x.id)])return;
+      var copy=JSON.parse(JSON.stringify(x));
+      if(copy.customerId&&idMap[String(copy.customerId)])copy.customerId=idMap[String(copy.customerId)];
+      out[k].push(copy);if(copy.id!=null)ids[String(copy.id)]=1;
+    });
+  });
+  var stockNames={};
+  out.stock.forEach(function(p){stockNames[normName(p.name)]=1;});
+  (cloud.stock||[]).forEach(function(p){
+    if(stockNames[normName(p.name)])return;
+    out.stock.push(JSON.parse(JSON.stringify(p)));stockNames[normName(p.name)]=1;
+  });
+  ["bizEn","bizAr","bizBn","phone","extraPhones"].forEach(function(k){
+    if(!out.settings[k]&&cloud.settings&&cloud.settings[k])out.settings[k]=cloud.settings[k];});
+  return out;
+}
+function applyMerged(cloudState){
+  saveSnapshot("merge",S);
+  S=mergeStates(S,cloudState);
+  pendingCloudJson=null;pendingPush=false;cloudReady=true;
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
+  saveSnapshot("auto",S);
+  closeSheet();render();
+  var stats=stateStats(S);
+  toast(at().mergedToast(stats.customers,fmt(stats.balance)));
+  pushCloud(true);
+}
+function statBoxHtml(label,stats){
+  var A=at();
+  return '<div style="flex:1;min-width:0;background:var(--card-solid);border:1px solid var(--line);border-radius:16px;padding:14px">'
+    +'<div style="font-weight:800;margin-bottom:6px">'+esc(label)+'</div>'
+    +'<div style="font-size:26px;font-weight:800;line-height:1.1">'+stats.customers+' <span style="font-size:14px;font-weight:600;color:var(--dim)">'+esc(A.custWord)+'</span></div>'
+    +'<div class="acct-sub" style="margin-top:4px">'+stats.entries+' '+esc(A.entryWord)+'</div>'
+    +'<div style="margin-top:6px;font-weight:800;color:var(--green)">'+fmt(stats.balance)+' SAR <span style="font-size:13px;color:var(--dim);font-weight:600">'+esc(A.dueWord)+'</span></div></div>';
+}
+function compareHtml(localStats,cloudStats){
+  var A=at();
+  return '<div style="display:flex;gap:10px;margin:14px 0">'+statBoxHtml(A.deviceLbl,localStats)+statBoxHtml(A.cloudLbl,cloudStats)+'</div>';
+}
 function applyCloudJson(json){
   var d;try{d=JSON.parse(json);}catch(e){return false;}
-  S=normalizeState(d);
+  var next=normalizeState(d);
+  if(!isSubsetState(S,next))saveSnapshot("cloud",S);
+  S=next;
   try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
   lastWrittenJson=JSON.stringify(S);
+  lastCloudJson=json;lastCloudStats=stateStats(S);
+  saveSnapshot("auto",S);
   if(typeof render==="function")render();
   return true;
 }
 function cloudDocRef(){
   return fbDb.collection("users").doc(authUser.uid).collection("data").doc("main");
 }
-function pushCloud(){
+function pushCloud(force){
   if(!authUser||!fbDb||!cloudReady||pendingCloudJson)return;
   if(!navigator.onLine){setSyncStatus("offline");return;}
+  if(!force&&lastCloudStats&&shrinkWarn(stateStats(S),lastCloudStats)){
+    /* Sending now would suddenly shrink the account ledger: stop and ask. */
+    pendingPush=true;setSyncStatus("syncing");
+    if(typeof render==="function")render();
+    if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked()))pushWarnSheet();
+    return;
+  }
+  pendingPush=false;
   var json=JSON.stringify(S);
   setSyncStatus("syncing");
   cloudDocRef().set({json:json,updatedAt:Date.now(),email:authUser.email||""})
-    .then(function(){lastWrittenJson=json;setSyncStatus(navigator.onLine?"synced":"offline");})
+    .then(function(){lastWrittenJson=json;lastCloudJson=json;lastCloudStats=stateStats(S);
+      setSyncStatus(navigator.onLine?"synced":"offline");
+      if(typeof uploadPendingSnapshots==="function")uploadPendingSnapshots();})
     .catch(function(){setSyncStatus(navigator.onLine?"error":"offline");});
 }
 function scheduleCloudSync(){
   if(!authUser||!cloudReady||pendingCloudJson)return;
+  if(pendingPush){
+    if(lastCloudStats&&shrinkWarn(stateStats(S),lastCloudStats)){setSyncStatus("syncing");return;}
+    pendingPush=false;
+  }
   setSyncStatus(navigator.onLine?"syncing":"offline");
   if(syncTimer)clearTimeout(syncTimer);
-  syncTimer=setTimeout(pushCloud,800);
+  syncTimer=setTimeout(function(){pushCloud();},800);
 }
 function conflictSheet(){
   if(!pendingCloudJson)return;
   var A=at(),cloud=normalizeState(JSON.parse(pendingCloudJson));
   openSheet('<h3>'+esc(A.conflictTitle)+'</h3>'
-    +'<p class="sub" style="line-height:1.65">'+esc(A.conflictBody(
-        S.customers.length,S.entries.length,cloud.customers.length,cloud.entries.length))+'</p>'
-    +'<button class="btn primary block" id="conflict-cloud">'+esc(A.keepCloud)+'</button>'
+    +'<p class="sub" style="line-height:1.65">'+esc(A.conflictBody())+'</p>'
+    +compareHtml(stateStats(S),stateStats(cloud))
+    +'<button class="btn primary block" id="conflict-merge">'+esc(A.mergeBtn)+'</button>'
+    +'<p class="hint" style="line-height:1.6;margin:8px 2px 14px">'+esc(A.mergeHint)+'</p>'
+    +'<button class="btn block" id="conflict-device">'+esc(A.keepDevice)+'</button>'
     +'<div style="height:10px"></div>'
-    +'<button class="btn block" id="conflict-device">'+esc(A.keepDevice)+'</button>',"nc-sheet");
+    +'<button class="btn block" id="conflict-cloud">'+esc(A.keepCloud)+'</button>',"nc-sheet");
+  document.getElementById("conflict-merge").onclick=function(){applyMerged(cloud);};
   document.getElementById("conflict-cloud").onclick=function(){
     var json=pendingCloudJson;pendingCloudJson=null;cloudReady=true;
     closeSheet();applyCloudJson(json);setSyncStatus("synced");toast(at().cloudKept);
   };
   document.getElementById("conflict-device").onclick=function(){
-    pendingCloudJson=null;cloudReady=true;closeSheet();pushCloud();toast(at().deviceKept);
+    var cloudJson=pendingCloudJson;
+    pendingCloudJson=null;cloudReady=true;closeSheet();
+    try{saveSnapshot("push",normalizeState(JSON.parse(cloudJson)));}catch(e){}
+    pushCloud(true);toast(at().deviceKept);
   };
+}
+function pushWarnSheet(){
+  if(!pendingPush||!lastCloudStats)return;
+  var A=at(),local=stateStats(S),cloudState=null;
+  try{cloudState=lastCloudJson?normalizeState(JSON.parse(lastCloudJson)):null;}catch(e){}
+  openSheet('<h3>'+esc(A.pushWarnTitle)+'</h3>'
+    +'<p class="sub" style="line-height:1.65">'+esc(A.pushWarnBody(
+        local.customers,fmt(local.balance),lastCloudStats.customers,fmt(lastCloudStats.balance)))+'</p>'
+    +compareHtml(local,lastCloudStats)
+    +(cloudState?'<button class="btn primary block" id="push-merge">'+esc(A.mergeBtn)+'</button>'
+      +'<p class="hint" style="line-height:1.6;margin:8px 2px 14px">'+esc(A.mergeHint)+'</p>':"")
+    +'<button class="btn block" id="push-anyway" style="color:var(--red);border-color:var(--red)">'+esc(A.pushAnyway)+'</button>'
+    +'<div style="height:10px"></div>'
+    +'<button class="btn block" id="push-later">'+esc(A.laterBtn)+'</button>',"nc-sheet");
+  if(cloudState)document.getElementById("push-merge").onclick=function(){applyMerged(cloudState);};
+  document.getElementById("push-anyway").onclick=function(){
+    if(cloudState)saveSnapshot("push",cloudState);
+    pendingPush=false;closeSheet();pushCloud(true);toast(at().deviceKept);
+  };
+  document.getElementById("push-later").onclick=function(){closeSheet();render();};
 }
 function startCloudSync(user){
   stopCloudSync();
-  cloudReady=false;cloudFirstSnap=true;pendingCloudJson=null;lastWrittenJson="";
+  cloudReady=false;cloudFirstSnap=true;pendingCloudJson=null;pendingPush=false;
+  lastWrittenJson="";lastCloudJson="";lastCloudStats=null;cloudBackupList=null;
   setSyncStatus(navigator.onLine?"syncing":"offline");
   cloudUnsub=cloudDocRef().onSnapshot(function(snap){
     if(!authUser||authUser.uid!==user.uid)return;
     var data=snap.exists?snap.data():null;
     var cloudJson=data&&typeof data.json==="string"?data.json:null;
+    var cloudState=null;
+    if(cloudJson){try{cloudState=normalizeState(JSON.parse(cloudJson));}catch(e){cloudState=null;}}
+    if(cloudState){lastCloudJson=cloudJson;lastCloudStats=stateStats(cloudState);}
     if(cloudFirstSnap){
       cloudFirstSnap=false;
-      if(!cloudJson){cloudReady=true;pushCloud();return;}
-      var cloudState=null;try{cloudState=normalizeState(JSON.parse(cloudJson));}catch(e){}
-      var localJson=JSON.stringify(S);
-      if(cloudJson===localJson){cloudReady=true;lastWrittenJson=cloudJson;setSyncStatus("synced");return;}
+      if(!cloudJson||!cloudState){cloudReady=true;pushCloud();return;}
+      if(cloudJson===JSON.stringify(S)){
+        cloudReady=true;lastWrittenJson=cloudJson;setSyncStatus("synced");
+        if(typeof uploadPendingSnapshots==="function")uploadPendingSnapshots();
+        return;
+      }
       if(stateHasData(cloudState)&&!stateHasData(S)){
         cloudReady=true;applyCloudJson(cloudJson);setSyncStatus("synced");return;
       }
-      if(stateHasData(cloudState)&&stateHasData(S)){
-        pendingCloudJson=cloudJson;setSyncStatus("syncing");
-        if(typeof render==="function")render();
-        if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked()))conflictSheet();
-        return;
+      if(!stateHasData(cloudState)&&stateHasData(S)){cloudReady=true;pushCloud(true);return;}
+      if(isSubsetState(S,cloudState)){
+        cloudReady=true;applyCloudJson(cloudJson);setSyncStatus("synced");return;
       }
-      cloudReady=true;pushCloud();return;
+      if(isSubsetState(cloudState,S)){cloudReady=true;pushCloud();return;}
+      pendingCloudJson=cloudJson;cloudReady=true;setSyncStatus("syncing");
+      if(typeof render==="function")render();
+      if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked()))conflictSheet();
+      return;
     }
     if(pendingCloudJson){if(cloudJson)pendingCloudJson=cloudJson;return;}
-    if(!cloudJson)return;
+    if(pendingPush)return;
+    if(!cloudJson||!cloudState)return;
     if(snap.metadata&&snap.metadata.hasPendingWrites)return;
-    if(cloudJson!==JSON.stringify(S)&&cloudJson!==lastWrittenJson){
-      applyCloudJson(cloudJson);
+    if(cloudJson===JSON.stringify(S)||cloudJson===lastWrittenJson){
+      setSyncStatus(navigator.onLine?"synced":"offline");return;
     }
-    setSyncStatus(navigator.onLine?"synced":"offline");
+    if(isSubsetState(S,cloudState)){
+      applyCloudJson(cloudJson);
+      setSyncStatus(navigator.onLine?"synced":"offline");
+      return;
+    }
+    /* The cloud state would drop local customers/entries, or both sides
+       changed: never auto-apply. The user chooses Merge / Keep. */
+    pendingCloudJson=cloudJson;setSyncStatus("syncing");
+    if(typeof render==="function")render();
+    if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked()))conflictSheet();
   },function(){setSyncStatus(navigator.onLine?"error":"offline");});
 }
 function stopCloudSync(){
   if(cloudUnsub){try{cloudUnsub();}catch(e){}cloudUnsub=null;}
   if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}
-  cloudReady=false;pendingCloudJson=null;
+  cloudReady=false;pendingCloudJson=null;pendingPush=false;
 }
 function authErrText(err){
   var A=at(),code=(err&&err.code)||"";
@@ -1963,8 +2368,8 @@ function accountCardHtml(){
       +(authUser.photoURL?'<img src="'+esc(authUser.photoURL)+'" alt="">':esc(initial))+'</span>'
       +'<div style="flex:1;min-width:0"><h3>'+esc(name)+'</h3>'
       +'<div class="acct-sub">'+esc(A.loggedInAs)+(authUser.email&&authUser.displayName?" · "+esc(authUser.email):"")+'</div></div></div>'
-      +'<div class="acct-row"><span class="sync-pill'+((syncStatus==="syncing"||pendingCloudJson)?" busy":((syncStatus==="offline"||syncStatus==="error")?" off":""))+'">'+esc(syncStatusText())+'</span>'
-      +(pendingCloudJson?'<button class="btn" id="auth-conflict" style="color:var(--gold);border-color:var(--gold)">'+esc(A.chooseBtn)+'</button>'
+      +'<div class="acct-row"><span class="sync-pill'+((syncStatus==="syncing"||pendingCloudJson||pendingPush)?" busy":((syncStatus==="offline"||syncStatus==="error")?" off":""))+'">'+esc(syncStatusText())+'</span>'
+      +((pendingCloudJson||pendingPush)?'<button class="btn" id="auth-conflict" style="color:var(--gold);border-color:var(--gold)">'+esc(A.chooseBtn)+'</button>'
         :'<button class="btn" id="auth-sync-now" style="color:var(--green);border-color:var(--green)">'+esc(A.syncNow)+'</button>')
       +'</div>'
       +'<button class="btn block" id="auth-logout">'+esc(A.logout)+'</button>';
@@ -2038,8 +2443,12 @@ function bindAccountCard(){
     if(!fbAuth)return;
     fbAuth.signOut().then(function(){toast(at().loggedOut);}).catch(function(){});
   });
-  on("auth-sync-now",function(){pushCloud();});
-  on("auth-conflict",function(){conflictSheet();});
+  on("auth-sync-now",function(){if(pendingPush)pushWarnSheet();else pushCloud();});
+  on("auth-conflict",function(){if(pendingCloudJson)conflictSheet();else pushWarnSheet();});
+  document.querySelectorAll("[data-snap-restore]").forEach(function(b){
+    b.onclick=function(){restoreSnapshot(Number(b.getAttribute("data-snap-restore")));};
+  });
+  if(typeof loadCloudBackups==="function")loadCloudBackups();
 }
 function initAccountSync(){
   authReady=true;
@@ -2273,7 +2682,7 @@ function homeView(){
   html+='<div class="stats">'
     +'<section class="card stat"><div class="label">'+ic("eye",19)+esc(L.totalDue)+'</div>'
     +'<div class="amount">'+fmt(Math.max(0,all.balance))+' <small>'+esc(L.sar)+'</small></div>'
-    +'<div class="note">'+esc(L.customersWithDues(all.withDues))+'</div>'+gaugeHtml(all.collected)+'</section>'
+    +'<div class="note">'+esc(L.totalWithDues(S.customers.length,all.withDues))+'</div>'+gaugeHtml(all.collected)+'</section>'
     +'<section class="card stat"><div class="label"><span style="background:var(--card-solid);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:var(--green)">'+ic("clock",20)+'</span></div>'
     +'<div class="note" style="margin-top:8px;font-weight:600">'+esc(L.todaysDue)+'</div>'
     +'<div class="amount">'+fmt(today.due)+' <small>'+esc(L.sar)+'</small></div>'
@@ -2302,6 +2711,7 @@ function homeView(){
     +'<div class="ov-line"><span class="dotc" style="background:#d9c08a"></span><span class="ov-lbl">'+esc(L.due)+'</span><span class="ov-val">'+fmt(Math.max(0,all.balance))+' '+esc(L.sar)+'</span></div>'
     +'<div class="ov-sep"></div>'
     +'<div class="ov-line"><span class="ov-lbl">'+esc(L.customers)+'</span><span class="ov-val">'+S.customers.length+'</span></div>'
+    +'<div class="ov-line"><span class="ov-lbl">'+esc(L.customersDueTitle)+'</span><span class="ov-val">'+all.withDues+'</span></div>'
     +'<div style="height:8px"></div>'
     +'<button class="btn" id="home-add-screen" style="color:var(--green);border-radius:999px">'+esc(L.addToHomeScreen)+'</button>'
     +'</div></div></section>';
@@ -2890,6 +3300,7 @@ function settingsView(){
       : '<button class="lock-btn" id="sec-enable">'+esc(L.enableLock)+'</button>')
     +'</section>';
   html+=gmailCardHtml();
+  html+=snapshotsHtml();
   html+='<section class="card set-card"><h3 style="margin:0 0 16px;font-size:20px">'+esc(L.defaultLimitTitle)+'</h3>'
     +'<div class="nc-field" style="margin-bottom:0"><label>'+esc(L.defaultLimitLbl)+'</label>'
     +'<input id="set-default-limit" inputmode="decimal" value="'+esc(st.defaultLimit==null?500:st.defaultLimit)+'">'
@@ -4269,6 +4680,7 @@ function handleRestoreFile(file){
     var norm=normalizeBackup(data);
     if(!norm){toast(L.badBackup);return;}
     confirmSheet(L.restoreTitle,L.restoreBody(norm.customers.length,norm.entries.length),L.yesRestore,function(){
+      saveSnapshot("backup",S);
       var keepLock=S.settings.lock||null;
       S.customers=norm.customers;S.entries=norm.entries;
       S.cashSales=norm.cashSales;S.invoices=norm.invoices;S.stock=norm.stock;
@@ -4493,6 +4905,7 @@ function deleteAllFlow(){
     document.getElementById("del2-cancel").onclick=closeSheet;
     btn.onclick=function(){
       if(inp.value.trim().toUpperCase()!=="DELETE")return;
+      saveSnapshot("clear",S);
       var keep=S.settings; S=emptyState(); S.settings=keep; save(); closeSheet();
       go({name:"home"}); toast(t().deletedToast);
     };
