@@ -27,10 +27,23 @@ window.addEventListener("appinstalled",function(){
 if(location.protocol==="https:"&&"serviceWorker" in navigator){
   window.addEventListener("load",function(){
     /* sw.js beside this page caches the whole app so it opens offline with
-       the local ledger; data:application/javascript;base64,LyogRHVlIEFjY291bnQgc2VydmljZSB3b3JrZXIuCiAgIFBsYWNlIHRoaXMgZmlsZSBiZXNpZGUgaW5kZXguaHRtbCBhcyAic3cuanMiIG9uIHRoZSB3ZWJzaXRlIHNvIGl0cyBzY29wZQogICBjb3ZlcnMgdGhlIHdob2xlIGFwcC4gSXQgY2FjaGVzIHRoZSBmdWxsIHBhZ2UgKGFuZCBpdHMgZm9udHMgLyBGaXJlYmFzZQogICBzY3JpcHRzKSBzbyB0aGUgbGVkZ2VyIG9wZW5zIG9mZmxpbmU7IHRoZSBhY2NvdW50cyB0aGVtc2VsdmVzIGxpdmUgaW4KICAgbG9jYWxTdG9yYWdlIG9uIHRoZSBkZXZpY2UgYW5kIHN5bmMgYWdhaW4gd2hlbiB0aGUgY29ubmVjdGlvbiByZXR1cm5zLgogICBCYWNrdXBzIGluIEZpcmVzdG9yZSBhcmUgbmV2ZXIgdG91Y2hlZCBieSB0aGlzIHdvcmtlci4gKi8KdmFyIENBQ0hFID0gImR1ZS1hY2NvdW50LXYyMSI7CnZhciBDT1JFID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC5qc29uIiwgIi4vaWNvbi0xOTIucG5nIiwgIi4vaWNvbi01MTIucG5nIl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCBmaWxlcyBtYXkgbm90IGV4aXN0ICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpmdW5jdGlvbiBpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkgewogIGlmIChyZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybiBmYWxzZTsKICBpZiAodXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybiB0cnVlOwogIC8qIEZvbnRzIGFuZCB0aGUgRmlyZWJhc2UgU0RLIHNjcmlwdHMsIHNvIHRoZSBwYWdlIHJlbmRlcnMgZnVsbHkgb2ZmbGluZS4KICAgICBGaXJlc3RvcmUvQXV0aCBBUEkgdHJhZmZpYyBpcyBuZXZlciBjYWNoZWQuICovCiAgcmV0dXJuIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdvb2dsZWFwaXMuY29tIgogICAgfHwgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iCiAgICB8fCAodXJsLmhvc3RuYW1lID09PSAid3d3LmdzdGF0aWMuY29tIiAmJiB1cmwucGF0aG5hbWUuaW5kZXhPZigiZmlyZWJhc2UiKSA+IC0xKTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXF1ZXN0ID0gZXZlbnQucmVxdWVzdDsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxdWVzdC51cmwpOyB9IGNhdGNoIChlKSB7IHJldHVybjsgfQoKICBpZiAocmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlIGl0c2VsZjogZnJlc2ggY29weSB3aGVuIG9ubGluZSAoc28gdXBkYXRlcyBhcnJpdmUpLCBjYWNoZWQgY29weQogICAgICAgd2hlbiBvZmZsaW5lIG9yIHRoZSBuZXR3b3JrIGlzIHRvbyBzbG93IOKAlCB0aGUgbGVkZ2VyIGFsd2F5cyBvcGVucy4gKi8KICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgICBpZiAocmVzcG9uc2UgJiYgcmVzcG9uc2Uub2spIGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgcmVzcG9uc2UuY2xvbmUoKSk7CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSk7CiAgICAgICAgdmFyIHRpbWVvdXQgPSBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgICAgICAgc2V0VGltZW91dChmdW5jdGlvbiAoKSB7IHJlc29sdmUobnVsbCk7IH0sIDQwMDApOwogICAgICAgIH0pOwogICAgICAgIHJldHVybiBQcm9taXNlLnJhY2UoW25ldHdvcmssIHRpbWVvdXRdKS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgICAgaWYgKHJlc3BvbnNlKSByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgICByZXR1cm4gY2FjaGUubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICAgICAgICB9KTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGUubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlLm1hdGNoKCIuLyIpOwogICAgICAgICAgfSk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgaWYgKCFpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkpIHJldHVybjsKCiAgLyogU3RhdGljIGFzc2V0czogY2FjaGUgZmlyc3QsIHJlZnJlc2ggaW4gdGhlIGJhY2tncm91bmQuICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIGNhY2hlLm1hdGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgICAgICAgIGlmIChyZXNwb25zZSAmJiAocmVzcG9uc2Uub2sgfHwgcmVzcG9uc2UudHlwZSA9PT0gIm9wYXF1ZSIpKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChyZXF1ZXN0LCByZXNwb25zZS5jbG9uZSgpKTsKICAgICAgICAgIH0KICAgICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgICAgfSk7CiAgICB9KQogICk7Cn0pOwo= is the fallback copy in the artifact. */
-    navigator.serviceWorker.register("sw.js").catch(function(){
-      return navigator.serviceWorker.register("data:application/javascript;base64,LyogRHVlIEFjY291bnQgc2VydmljZSB3b3JrZXIuCiAgIFBsYWNlIHRoaXMgZmlsZSBiZXNpZGUgaW5kZXguaHRtbCBhcyAic3cuanMiIG9uIHRoZSB3ZWJzaXRlIHNvIGl0cyBzY29wZQogICBjb3ZlcnMgdGhlIHdob2xlIGFwcC4gSXQgY2FjaGVzIHRoZSBmdWxsIHBhZ2UgKGFuZCBpdHMgZm9udHMgLyBGaXJlYmFzZQogICBzY3JpcHRzKSBzbyB0aGUgbGVkZ2VyIG9wZW5zIG9mZmxpbmU7IHRoZSBhY2NvdW50cyB0aGVtc2VsdmVzIGxpdmUgaW4KICAgbG9jYWxTdG9yYWdlIG9uIHRoZSBkZXZpY2UgYW5kIHN5bmMgYWdhaW4gd2hlbiB0aGUgY29ubmVjdGlvbiByZXR1cm5zLgogICBCYWNrdXBzIGluIEZpcmVzdG9yZSBhcmUgbmV2ZXIgdG91Y2hlZCBieSB0aGlzIHdvcmtlci4gKi8KdmFyIENBQ0hFID0gImR1ZS1hY2NvdW50LXYyMSI7CnZhciBDT1JFID0gWyIuLyIsICIuL2luZGV4Lmh0bWwiLCAiLi9tYW5pZmVzdC5qc29uIiwgIi4vaWNvbi0xOTIucG5nIiwgIi4vaWNvbi01MTIucG5nIl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCBmaWxlcyBtYXkgbm90IGV4aXN0ICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpmdW5jdGlvbiBpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkgewogIGlmIChyZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybiBmYWxzZTsKICBpZiAodXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybiB0cnVlOwogIC8qIEZvbnRzIGFuZCB0aGUgRmlyZWJhc2UgU0RLIHNjcmlwdHMsIHNvIHRoZSBwYWdlIHJlbmRlcnMgZnVsbHkgb2ZmbGluZS4KICAgICBGaXJlc3RvcmUvQXV0aCBBUEkgdHJhZmZpYyBpcyBuZXZlciBjYWNoZWQuICovCiAgcmV0dXJuIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdvb2dsZWFwaXMuY29tIgogICAgfHwgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iCiAgICB8fCAodXJsLmhvc3RuYW1lID09PSAid3d3LmdzdGF0aWMuY29tIiAmJiB1cmwucGF0aG5hbWUuaW5kZXhPZigiZmlyZWJhc2UiKSA+IC0xKTsKfQoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXF1ZXN0ID0gZXZlbnQucmVxdWVzdDsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxdWVzdC51cmwpOyB9IGNhdGNoIChlKSB7IHJldHVybjsgfQoKICBpZiAocmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlIGl0c2VsZjogZnJlc2ggY29weSB3aGVuIG9ubGluZSAoc28gdXBkYXRlcyBhcnJpdmUpLCBjYWNoZWQgY29weQogICAgICAgd2hlbiBvZmZsaW5lIG9yIHRoZSBuZXR3b3JrIGlzIHRvbyBzbG93IOKAlCB0aGUgbGVkZ2VyIGFsd2F5cyBvcGVucy4gKi8KICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgICBpZiAocmVzcG9uc2UgJiYgcmVzcG9uc2Uub2spIGNhY2hlLnB1dCgiLi9pbmRleC5odG1sIiwgcmVzcG9uc2UuY2xvbmUoKSk7CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSk7CiAgICAgICAgdmFyIHRpbWVvdXQgPSBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgICAgICAgc2V0VGltZW91dChmdW5jdGlvbiAoKSB7IHJlc29sdmUobnVsbCk7IH0sIDQwMDApOwogICAgICAgIH0pOwogICAgICAgIHJldHVybiBQcm9taXNlLnJhY2UoW25ldHdvcmssIHRpbWVvdXRdKS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgICAgaWYgKHJlc3BvbnNlKSByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgICByZXR1cm4gY2FjaGUubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICAgICAgICB9KTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgICByZXR1cm4gY2FjaGUubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgICAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlLm1hdGNoKCIuLyIpOwogICAgICAgICAgfSk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgaWYgKCFpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkpIHJldHVybjsKCiAgLyogU3RhdGljIGFzc2V0czogY2FjaGUgZmlyc3QsIHJlZnJlc2ggaW4gdGhlIGJhY2tncm91bmQuICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIGNhY2hlLm1hdGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgICAgICAgIGlmIChyZXNwb25zZSAmJiAocmVzcG9uc2Uub2sgfHwgcmVzcG9uc2UudHlwZSA9PT0gIm9wYXF1ZSIpKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChyZXF1ZXN0LCByZXNwb25zZS5jbG9uZSgpKTsKICAgICAgICAgIH0KICAgICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgICAgfSk7CiAgICB9KQogICk7Cn0pOwo=");
+       the local ledger; data:application/javascript;base64,LyogRHVlIEFjY291bnQgc2VydmljZSB3b3JrZXIuCiAgIFBsYWNlIHRoaXMgZmlsZSBiZXNpZGUgaW5kZXguaHRtbCBhcyAic3cuanMiIG9uIHRoZSB3ZWJzaXRlIHNvIGl0cyBzY29wZQogICBjb3ZlcnMgdGhlIHdob2xlIGFwcC4gSXQgY2FjaGVzIHRoZSBmdWxsIHBhZ2UgKGFuZCBpdHMgZm9udHMgLyBGaXJlYmFzZQogICBzY3JpcHRzKSBzbyB0aGUgbGVkZ2VyIG9wZW5zIG9mZmxpbmUgYW5kIHRyYW5zYWN0aW9ucyBjYW4gYmUgd3JpdHRlbgogICB3aXRoIG5vIGludGVybmV0OyB0aGUgYWNjb3VudHMgdGhlbXNlbHZlcyBsaXZlIGluCiAgIGxvY2FsU3RvcmFnZSBvbiB0aGUgZGV2aWNlIGFuZCBzeW5jIGFnYWluIHdoZW4gdGhlIGNvbm5lY3Rpb24gcmV0dXJucy4KICAgQmFja3VwcyBpbiBGaXJlc3RvcmUgYXJlIG5ldmVyIHRvdWNoZWQgYnkgdGhpcyB3b3JrZXIuICovCnZhciBDQUNIRSA9ICJkdWUtYWNjb3VudC12MjMiOwp2YXIgQ09SRSA9IFsiLi8iLCAiLi9pbmRleC5odG1sIiwgIi4vbWFuaWZlc3QuanNvbiIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwp2YXIgQ09SRV9FWFRFUk5BTCA9IFsKICAiaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vZmlyZWJhc2Vqcy8xMC4xMi4yL2ZpcmViYXNlLWFwcC1jb21wYXQuanMiLAogICJodHRwczovL3d3dy5nc3RhdGljLmNvbS9maXJlYmFzZWpzLzEwLjEyLjIvZmlyZWJhc2UtYXV0aC1jb21wYXQuanMiLAogICJodHRwczovL3d3dy5nc3RhdGljLmNvbS9maXJlYmFzZWpzLzEwLjEyLjIvZmlyZWJhc2UtZmlyZXN0b3JlLWNvbXBhdC5qcyIsCiAgImh0dHBzOi8vZm9udHMuZ29vZ2xlYXBpcy5jb20vY3NzMj9mYW1pbHk9SGluZCtTaWxpZ3VyaTp3Z2h0QDQwMDs1MDA7NjAwOzcwMCZmYW1pbHk9QW1pcmk6d2dodEA0MDA7NzAwJmZhbWlseT1TY2hlaGVyYXphZGUrTmV3OndnaHRANDAwOzcwMCZmYW1pbHk9Tm90bytOYXNraCtBcmFiaWM6d2dodEA0MDA7NjAwOzcwMCZmYW1pbHk9UGxheWZhaXIrRGlzcGxheTp3Z2h0QDYwMDs3MDA7ODAwJmZhbWlseT1UaXJvK0JhbmdsYSZmYW1pbHk9QmFsb28rRGErMjp3Z2h0QDUwMDs2MDA7NzAwOzgwMCZmYW1pbHk9QmFsb28rQmhhaWphYW4rMjp3Z2h0QDUwMDs2MDA7NzAwOzgwMCZmYW1pbHk9QW5laytCYW5nbGE6d2dodEA0MDA7NjAwOzcwMDs4MDAmZmFtaWx5PUNhaXJvOndnaHRANDAwOzYwMDs3MDA7ODAwJmZhbWlseT1Ob3RvK1NhbnMrQmVuZ2FsaTp3Z2h0QDQwMDs2MDA7NzAwOzgwMCZmYW1pbHk9Tm90bytLdWZpK0FyYWJpYzp3Z2h0QDQwMDs2MDA7NzAwOzgwMCZmYW1pbHk9Tm90bytTZXJpZitCZW5nYWxpOndnaHRANDAwOzYwMDs3MDA7ODAwJmRpc3BsYXk9c3dhcCIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoQ09SRS5jb25jYXQoQ09SRV9FWFRFUk5BTCkubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCBmaWxlcyBtYXkgbm90IGV4aXN0ICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpmdW5jdGlvbiBpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkgewogIGlmIChyZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybiBmYWxzZTsKICBpZiAodXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybiB0cnVlOwogIC8qIEZvbnRzIGFuZCB0aGUgRmlyZWJhc2UgU0RLIHNjcmlwdHMsIHNvIHRoZSBwYWdlIHJlbmRlcnMgZnVsbHkgb2ZmbGluZS4KICAgICBGaXJlc3RvcmUvQXV0aCBBUEkgdHJhZmZpYyBpcyBuZXZlciBjYWNoZWQuICovCiAgcmV0dXJuIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdvb2dsZWFwaXMuY29tIgogICAgfHwgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iCiAgICB8fCAodXJsLmhvc3RuYW1lID09PSAid3d3LmdzdGF0aWMuY29tIiAmJiB1cmwucGF0aG5hbWUuaW5kZXhPZigiZmlyZWJhc2UiKSA+IC0xKTsKfQoKZnVuY3Rpb24gY2FjaGVkUGFnZShjYWNoZSkgewogIHJldHVybiBjYWNoZS5tYXRjaCgiLi9pbmRleC5odG1sIiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlLm1hdGNoKCIuLyIsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pOwogIH0pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIHJlcXVlc3QgPSBldmVudC5yZXF1ZXN0OwogIHZhciB1cmw7CiAgdHJ5IHsgdXJsID0gbmV3IFVSTChyZXF1ZXN0LnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CgogIGlmIChyZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIC8qIFBhZ2UgaXRzZWxmOiBmcmVzaCBjb3B5IHdoZW4gb25saW5lIChzbyB1cGRhdGVzIGFycml2ZSksIGNhY2hlZCBjb3B5CiAgICAgICB3aGVuIG9mZmxpbmUgb3IgdGhlIG5ldHdvcmsgaXMgdG9vIHNsb3cg4oCUIHRoZSBsZWRnZXIgYWx3YXlzIG9wZW5zLiAqLwogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgICBjYWNoZS5wdXQoIi4vaW5kZXguaHRtbCIsIHJlc3BvbnNlLmNsb25lKCkpOwogICAgICAgICAgICBjYWNoZS5wdXQoIi4vIiwgcmVzcG9uc2UuY2xvbmUoKSk7CiAgICAgICAgICB9CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSk7CiAgICAgICAgdmFyIHRpbWVvdXQgPSBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgICAgICAgc2V0VGltZW91dChmdW5jdGlvbiAoKSB7IHJlc29sdmUobnVsbCk7IH0sIDQwMDApOwogICAgICAgIH0pOwogICAgICAgIHJldHVybiBQcm9taXNlLnJhY2UoW25ldHdvcmssIHRpbWVvdXRdKS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgICAgaWYgKHJlc3BvbnNlKSByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgICByZXR1cm4gY2FjaGVkUGFnZShjYWNoZSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgICAgICAgIH0pOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWRQYWdlKGNhY2hlKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgICAgaWYgKGNhY2hlZCkgcmV0dXJuIGNhY2hlZDsKICAgICAgICAgICAgcmV0dXJuIG5ldyBSZXNwb25zZSgKICAgICAgICAgICAgICAiPCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz1cImJuXCI+PG1ldGEgY2hhcnNldD1cInV0Zi04XCI+IiArCiAgICAgICAgICAgICAgIjxtZXRhIG5hbWU9XCJ2aWV3cG9ydFwiIGNvbnRlbnQ9XCJ3aWR0aD1kZXZpY2Utd2lkdGgsaW5pdGlhbC1zY2FsZT0xXCI+IiArCiAgICAgICAgICAgICAgIjx0aXRsZT5EdWUgQWNjb3VudDwvdGl0bGU+IiArCiAgICAgICAgICAgICAgIjxib2R5IHN0eWxlPVwiZm9udC1mYW1pbHk6c2Fucy1zZXJpZjt0ZXh0LWFsaWduOmNlbnRlcjtwYWRkaW5nOjQ4cHggMjBweFwiPiIgKwogICAgICAgICAgICAgICI8aDI+4KaG4Kaq4Kao4Ka/IOCmheCmq+CmsuCmvuCmh+CmqCDgpobgppvgp4fgpqg8L2gyPiIgKwogICAgICAgICAgICAgICI8cD7gpo/gppXgpqzgpr7gprAgaW50ZXJuZXQg4Kam4Ka/4Kav4Ka84KeHIER1ZSBBY2NvdW50IOCmluCngeCmsuCmsuCnh+CmhyDgpo/gprDgpqrgprAg4KaF4Kar4Kay4Ka+4KaH4Kao4KeH4KaTIOCmquCngeCmsOCniyDgprngpr/gprjgpr7gpqwg4KaW4KeB4Kay4Kas4KeH4KWkPC9wPiIgKwogICAgICAgICAgICAgICI8YnV0dG9uIG9uY2xpY2s9XCJsb2NhdGlvbi5yZWxvYWQoKVwiIHN0eWxlPVwicGFkZGluZzoxNHB4IDI4cHg7Zm9udC1zaXplOjE3cHhcIj7gpobgpqzgpr7gprAg4Kaa4KeH4Ka34KeN4Kaf4Ka+IOCmleCmsOCngeCmqDwvYnV0dG9uPiIsCiAgICAgICAgICAgICAgeyBoZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAidGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04IiB9IH0KICAgICAgICAgICAgKTsKICAgICAgICAgIH0pOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIGlmICghaXNDYWNoZWFibGVBc3NldChyZXF1ZXN0LCB1cmwpKSByZXR1cm47CgogIC8qIFN0YXRpYyBhc3NldHM6IGNhY2hlIGZpcnN0LCByZWZyZXNoIGluIHRoZSBiYWNrZ3JvdW5kLiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBjYWNoZS5tYXRjaChyZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgICBpZiAocmVzcG9uc2UgJiYgKHJlc3BvbnNlLm9rIHx8IHJlc3BvbnNlLnR5cGUgPT09ICJvcGFxdWUiKSkgewogICAgICAgICAgICBjYWNoZS5wdXQocmVxdWVzdCwgcmVzcG9uc2UuY2xvbmUoKSk7CiAgICAgICAgICB9CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK is the fallback copy in the artifact. */
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      if(reg&&reg.update)reg.update().catch(function(){});
+    }).catch(function(){
+      return navigator.serviceWorker.register("data:application/javascript;base64,LyogRHVlIEFjY291bnQgc2VydmljZSB3b3JrZXIuCiAgIFBsYWNlIHRoaXMgZmlsZSBiZXNpZGUgaW5kZXguaHRtbCBhcyAic3cuanMiIG9uIHRoZSB3ZWJzaXRlIHNvIGl0cyBzY29wZQogICBjb3ZlcnMgdGhlIHdob2xlIGFwcC4gSXQgY2FjaGVzIHRoZSBmdWxsIHBhZ2UgKGFuZCBpdHMgZm9udHMgLyBGaXJlYmFzZQogICBzY3JpcHRzKSBzbyB0aGUgbGVkZ2VyIG9wZW5zIG9mZmxpbmUgYW5kIHRyYW5zYWN0aW9ucyBjYW4gYmUgd3JpdHRlbgogICB3aXRoIG5vIGludGVybmV0OyB0aGUgYWNjb3VudHMgdGhlbXNlbHZlcyBsaXZlIGluCiAgIGxvY2FsU3RvcmFnZSBvbiB0aGUgZGV2aWNlIGFuZCBzeW5jIGFnYWluIHdoZW4gdGhlIGNvbm5lY3Rpb24gcmV0dXJucy4KICAgQmFja3VwcyBpbiBGaXJlc3RvcmUgYXJlIG5ldmVyIHRvdWNoZWQgYnkgdGhpcyB3b3JrZXIuICovCnZhciBDQUNIRSA9ICJkdWUtYWNjb3VudC12MjMiOwp2YXIgQ09SRSA9IFsiLi8iLCAiLi9pbmRleC5odG1sIiwgIi4vbWFuaWZlc3QuanNvbiIsICIuL2ljb24tMTkyLnBuZyIsICIuL2ljb24tNTEyLnBuZyJdOwp2YXIgQ09SRV9FWFRFUk5BTCA9IFsKICAiaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vZmlyZWJhc2Vqcy8xMC4xMi4yL2ZpcmViYXNlLWFwcC1jb21wYXQuanMiLAogICJodHRwczovL3d3dy5nc3RhdGljLmNvbS9maXJlYmFzZWpzLzEwLjEyLjIvZmlyZWJhc2UtYXV0aC1jb21wYXQuanMiLAogICJodHRwczovL3d3dy5nc3RhdGljLmNvbS9maXJlYmFzZWpzLzEwLjEyLjIvZmlyZWJhc2UtZmlyZXN0b3JlLWNvbXBhdC5qcyIsCiAgImh0dHBzOi8vZm9udHMuZ29vZ2xlYXBpcy5jb20vY3NzMj9mYW1pbHk9SGluZCtTaWxpZ3VyaTp3Z2h0QDQwMDs1MDA7NjAwOzcwMCZmYW1pbHk9QW1pcmk6d2dodEA0MDA7NzAwJmZhbWlseT1TY2hlaGVyYXphZGUrTmV3OndnaHRANDAwOzcwMCZmYW1pbHk9Tm90bytOYXNraCtBcmFiaWM6d2dodEA0MDA7NjAwOzcwMCZmYW1pbHk9UGxheWZhaXIrRGlzcGxheTp3Z2h0QDYwMDs3MDA7ODAwJmZhbWlseT1UaXJvK0JhbmdsYSZmYW1pbHk9QmFsb28rRGErMjp3Z2h0QDUwMDs2MDA7NzAwOzgwMCZmYW1pbHk9QmFsb28rQmhhaWphYW4rMjp3Z2h0QDUwMDs2MDA7NzAwOzgwMCZmYW1pbHk9QW5laytCYW5nbGE6d2dodEA0MDA7NjAwOzcwMDs4MDAmZmFtaWx5PUNhaXJvOndnaHRANDAwOzYwMDs3MDA7ODAwJmZhbWlseT1Ob3RvK1NhbnMrQmVuZ2FsaTp3Z2h0QDQwMDs2MDA7NzAwOzgwMCZmYW1pbHk9Tm90bytLdWZpK0FyYWJpYzp3Z2h0QDQwMDs2MDA7NzAwOzgwMCZmYW1pbHk9Tm90bytTZXJpZitCZW5nYWxpOndnaHRANDAwOzYwMDs3MDA7ODAwJmRpc3BsYXk9c3dhcCIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoQ09SRS5jb25jYXQoQ09SRV9FWFRFUk5BTCkubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCBmaWxlcyBtYXkgbm90IGV4aXN0ICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrZXkpIHsKICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpmdW5jdGlvbiBpc0NhY2hlYWJsZUFzc2V0KHJlcXVlc3QsIHVybCkgewogIGlmIChyZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybiBmYWxzZTsKICBpZiAodXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybiB0cnVlOwogIC8qIEZvbnRzIGFuZCB0aGUgRmlyZWJhc2UgU0RLIHNjcmlwdHMsIHNvIHRoZSBwYWdlIHJlbmRlcnMgZnVsbHkgb2ZmbGluZS4KICAgICBGaXJlc3RvcmUvQXV0aCBBUEkgdHJhZmZpYyBpcyBuZXZlciBjYWNoZWQuICovCiAgcmV0dXJuIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdvb2dsZWFwaXMuY29tIgogICAgfHwgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iCiAgICB8fCAodXJsLmhvc3RuYW1lID09PSAid3d3LmdzdGF0aWMuY29tIiAmJiB1cmwucGF0aG5hbWUuaW5kZXhPZigiZmlyZWJhc2UiKSA+IC0xKTsKfQoKZnVuY3Rpb24gY2FjaGVkUGFnZShjYWNoZSkgewogIHJldHVybiBjYWNoZS5tYXRjaCgiLi9pbmRleC5odG1sIiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICByZXR1cm4gY2FjaGVkIHx8IGNhY2hlLm1hdGNoKCIuLyIsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pOwogIH0pOwp9CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIHJlcXVlc3QgPSBldmVudC5yZXF1ZXN0OwogIHZhciB1cmw7CiAgdHJ5IHsgdXJsID0gbmV3IFVSTChyZXF1ZXN0LnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CgogIGlmIChyZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIC8qIFBhZ2UgaXRzZWxmOiBmcmVzaCBjb3B5IHdoZW4gb25saW5lIChzbyB1cGRhdGVzIGFycml2ZSksIGNhY2hlZCBjb3B5CiAgICAgICB3aGVuIG9mZmxpbmUgb3IgdGhlIG5ldHdvcmsgaXMgdG9vIHNsb3cg4oCUIHRoZSBsZWRnZXIgYWx3YXlzIG9wZW5zLiAqLwogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgICBjYWNoZS5wdXQoIi4vaW5kZXguaHRtbCIsIHJlc3BvbnNlLmNsb25lKCkpOwogICAgICAgICAgICBjYWNoZS5wdXQoIi4vIiwgcmVzcG9uc2UuY2xvbmUoKSk7CiAgICAgICAgICB9CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSk7CiAgICAgICAgdmFyIHRpbWVvdXQgPSBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgewogICAgICAgICAgc2V0VGltZW91dChmdW5jdGlvbiAoKSB7IHJlc29sdmUobnVsbCk7IH0sIDQwMDApOwogICAgICAgIH0pOwogICAgICAgIHJldHVybiBQcm9taXNlLnJhY2UoW25ldHdvcmssIHRpbWVvdXRdKS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgICAgaWYgKHJlc3BvbnNlKSByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgICByZXR1cm4gY2FjaGVkUGFnZShjYWNoZSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgICAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgICAgICAgIH0pOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICAgIHJldHVybiBjYWNoZWRQYWdlKGNhY2hlKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICAgICAgaWYgKGNhY2hlZCkgcmV0dXJuIGNhY2hlZDsKICAgICAgICAgICAgcmV0dXJuIG5ldyBSZXNwb25zZSgKICAgICAgICAgICAgICAiPCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz1cImJuXCI+PG1ldGEgY2hhcnNldD1cInV0Zi04XCI+IiArCiAgICAgICAgICAgICAgIjxtZXRhIG5hbWU9XCJ2aWV3cG9ydFwiIGNvbnRlbnQ9XCJ3aWR0aD1kZXZpY2Utd2lkdGgsaW5pdGlhbC1zY2FsZT0xXCI+IiArCiAgICAgICAgICAgICAgIjx0aXRsZT5EdWUgQWNjb3VudDwvdGl0bGU+IiArCiAgICAgICAgICAgICAgIjxib2R5IHN0eWxlPVwiZm9udC1mYW1pbHk6c2Fucy1zZXJpZjt0ZXh0LWFsaWduOmNlbnRlcjtwYWRkaW5nOjQ4cHggMjBweFwiPiIgKwogICAgICAgICAgICAgICI8aDI+4KaG4Kaq4Kao4Ka/IOCmheCmq+CmsuCmvuCmh+CmqCDgpobgppvgp4fgpqg8L2gyPiIgKwogICAgICAgICAgICAgICI8cD7gpo/gppXgpqzgpr7gprAgaW50ZXJuZXQg4Kam4Ka/4Kav4Ka84KeHIER1ZSBBY2NvdW50IOCmluCngeCmsuCmsuCnh+CmhyDgpo/gprDgpqrgprAg4KaF4Kar4Kay4Ka+4KaH4Kao4KeH4KaTIOCmquCngeCmsOCniyDgprngpr/gprjgpr7gpqwg4KaW4KeB4Kay4Kas4KeH4KWkPC9wPiIgKwogICAgICAgICAgICAgICI8YnV0dG9uIG9uY2xpY2s9XCJsb2NhdGlvbi5yZWxvYWQoKVwiIHN0eWxlPVwicGFkZGluZzoxNHB4IDI4cHg7Zm9udC1zaXplOjE3cHhcIj7gpobgpqzgpr7gprAg4Kaa4KeH4Ka34KeN4Kaf4Ka+IOCmleCmsOCngeCmqDwvYnV0dG9uPiIsCiAgICAgICAgICAgICAgeyBoZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAidGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04IiB9IH0KICAgICAgICAgICAgKTsKICAgICAgICAgIH0pOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIGlmICghaXNDYWNoZWFibGVBc3NldChyZXF1ZXN0LCB1cmwpKSByZXR1cm47CgogIC8qIFN0YXRpYyBhc3NldHM6IGNhY2hlIGZpcnN0LCByZWZyZXNoIGluIHRoZSBiYWNrZ3JvdW5kLiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBjYWNoZS5tYXRjaChyZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgICBpZiAocmVzcG9uc2UgJiYgKHJlc3BvbnNlLm9rIHx8IHJlc3BvbnNlLnR5cGUgPT09ICJvcGFxdWUiKSkgewogICAgICAgICAgICBjYWNoZS5wdXQocmVxdWVzdCwgcmVzcG9uc2UuY2xvbmUoKSk7CiAgICAgICAgICB9CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK");
     }).catch(function(){});
+    /* Prime the offline cache from the page itself too, so the full page
+       (with the ledger in localStorage) opens with no internet at all. */
+    if(window.caches&&caches.open){
+      caches.open("due-account-v23").then(function(cache){
+        ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
+         "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
+         "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
+         "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"
+        ].forEach(function(u){cache.add(u).catch(function(){});});
+      }).catch(function(){});
+    }
   });
 }
 </script>
@@ -1078,12 +1091,33 @@ html,body{background-color:#f2f6ea !important}
 "use strict";
 var LS_KEY="due-account-v1";
 var DEFAULT_SETTINGS={bizEn:"Bakalah al hilaly",bizAr:"بقاله الهلال",bizBn:"",phone:"0553281669",lang:"en",theme:"cream",font:"hind",extraPhones:"",lock:null,backupEmail:"",notifications:true,defaultLimit:500,currency:"SAR",receiptSize:"a4"};
-function emptyState(){return{customers:[],entries:[],cashSales:[],invoices:[],stock:[],settings:Object.assign({},DEFAULT_SETTINGS)};}
+function emptyDeleted(){return{customers:{},entries:{},cashSales:{},invoices:{},stock:{}};}
+function emptyState(){return{customers:[],entries:[],cashSales:[],invoices:[],stock:[],settings:Object.assign({},DEFAULT_SETTINGS),
+_meta:{rev:0,updatedAt:0,forceAt:0},_deleted:emptyDeleted()};}
+var lastSavedDataHash=null;
 var S=load();
+try{lastSavedDataHash=dataHash(S);}catch(e){}
 function load(){try{var raw=localStorage.getItem(LS_KEY);if(!raw)return emptyState();var d=JSON.parse(raw);var st=emptyState();
 ["customers","entries","cashSales","invoices","stock"].forEach(function(k){if(Array.isArray(d[k]))st[k]=d[k];});
-if(d.settings)st.settings=Object.assign({},DEFAULT_SETTINGS,d.settings);return st;}catch(e){return emptyState();}}
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast(t().storageFull);}
+if(d.settings)st.settings=Object.assign({},DEFAULT_SETTINGS,d.settings);
+if(d._meta)st._meta=Object.assign({rev:0,updatedAt:0,forceAt:0},d._meta);
+if(d._deleted)["customers","entries","cashSales","invoices","stock"].forEach(function(k){
+  if(d._deleted[k]&&typeof d._deleted[k]==="object")st._deleted[k]=d._deleted[k];});
+return st;}catch(e){return emptyState();}}
+function save(){
+  /* Stamp the ledger version whenever the accounts themselves change
+     (not for theme/language), so sync can always tell which copy is
+     newest by updatedAt + entry count + total. */
+  try{
+    var dh=dataHash(S);
+    if(lastSavedDataHash!==null&&dh!==lastSavedDataHash){
+      if(!S._meta)S._meta={rev:0,updatedAt:0,forceAt:0};
+      S._meta.rev=(Number(S._meta.rev)||0)+1;
+      S._meta.updatedAt=Date.now();
+    }
+    lastSavedDataHash=dh;
+  }catch(e){}
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast(t().storageFull);}
   if(typeof autoSnapshot==="function")autoSnapshot();
   if(typeof scheduleCloudSync==="function")scheduleCloudSync();}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
@@ -1302,7 +1336,7 @@ customerSingular:"Customer",totalDueNow:"Total due now",totalCreditTaken:"Total 
 entriesCount:function(n){return n+" entries";},ownLimit:"own limit",defaultLimit:"default limit",leftLbl:"left",
 daily:"Daily",weekly:"Weekly",monthly:"Monthly",
 cashSeparateHint:"Separate cash record — it does not change the due balance or the main account. It only adds to Today's report cash sell.",
-moreTools:"More tools",sendWhatsApp:"Send on WhatsApp",sendReminder:"Send payment reminder",editInfo:"Edit info",
+moreTools:"More tools",sendWhatsApp:"WhatsApp — total due only",sendReminder:"Send payment reminder",sendFullStatement:"WhatsApp — full statement (details)",sendPaymentThanks:"WhatsApp — payment thank-you",noPaymentYet:"No payment received from this customer yet",editInfo:"Edit info",
 shareImage:"Share as image (PNG)",sharePdf:"Share as PDF",shareTextLbl:"Share as text",shareFileCsv:"Share as file (CSV)",
 copyText:"Copy text",copied:"Text copied ✓",settleAccount:"Settle Account",bookmark:"Bookmark",
 bookmarkedDone:"Bookmarked ✓",bookmarkRemoved:"Bookmark removed",setLimit:"Set limit",
@@ -1417,7 +1451,7 @@ customerSingular:"عميل",totalDueNow:"إجمالي المستحق الآن",t
 entriesCount:function(n){return n+" قيد";},ownLimit:"الحد الخاص",defaultLimit:"الحد الافتراضي",leftLbl:"متبقي",
 daily:"يومي",weekly:"أسبوعي",monthly:"شهري",
 cashSeparateHint:"سجل نقدي منفصل — لا يغيّر رصيد المستحق ولا الحساب الرئيسي. يُضاف فقط إلى البيع النقدي في تقرير اليوم.",
-moreTools:"أدوات إضافية",sendWhatsApp:"إرسال عبر واتساب",sendReminder:"إرسال تذكير بالدفع",editInfo:"تعديل البيانات",
+moreTools:"أدوات إضافية",sendWhatsApp:"واتساب — إجمالي المستحق فقط",sendReminder:"إرسال تذكير بالدفع",sendFullStatement:"واتساب — كشف كامل بالتفاصيل",sendPaymentThanks:"واتساب — شكر على الدفع",noPaymentYet:"لا توجد دفعة مستلمة من هذا العميل بعد",editInfo:"تعديل البيانات",
 shareImage:"مشاركة كصورة (PNG)",sharePdf:"مشاركة كـ PDF",shareTextLbl:"مشاركة كنص",shareFileCsv:"مشاركة كملف (CSV)",
 copyText:"نسخ النص",copied:"تم نسخ النص ✓",settleAccount:"تسوية الحساب",bookmark:"إشارة مرجعية",
 bookmarkedDone:"تمت الإشارة ✓",bookmarkRemoved:"أزيلت الإشارة",setLimit:"تعيين الحد",
@@ -1532,7 +1566,7 @@ customerSingular:"কাস্টমার",totalDueNow:"এখন মোট ব
 entriesCount:function(n){return n+"টি লেনদেন";},ownLimit:"নিজের সীমা",defaultLimit:"ডিফল্ট সীমা",leftLbl:"বাকি আছে",
 daily:"দৈনিক",weekly:"সাপ্তাহিক",monthly:"মাসিক",
 cashSeparateHint:"আলাদা নগদ রেকর্ড — এতে বাকির ব্যালান্স বা মূল হিসাব বদলাবে না। শুধু আজকের রিপোর্টের নগদ বিক্রিতে যোগ হবে।",
-moreTools:"আরো টুলস",sendWhatsApp:"WhatsApp-এ পাঠান",sendReminder:"পেমেন্ট রিমাইন্ডার পাঠান",editInfo:"তথ্য সম্পাদনা",
+moreTools:"আরো টুলস",sendWhatsApp:"WhatsApp — শুধু মোট বাকি",sendReminder:"পেমেন্ট রিমাইন্ডার পাঠান",sendFullStatement:"WhatsApp — বিস্তারিত হিসাব",sendPaymentThanks:"WhatsApp — পেমেন্টের ধন্যবাদ",noPaymentYet:"এই কাস্টমারের কোনো পেমেন্ট এখনো জমা হয়নি",editInfo:"তথ্য সম্পাদনা",
 shareImage:"ছবি হিসেবে শেয়ার (PNG)",sharePdf:"PDF হিসেবে শেয়ার",shareTextLbl:"টেক্সট হিসেবে শেয়ার",shareFileCsv:"ফাইল হিসেবে শেয়ার (CSV)",
 copyText:"টেক্সট কপি",copied:"টেক্সট কপি হয়েছে ✓",settleAccount:"হিসাব সেটল করুন",bookmark:"বুকমার্ক",
 bookmarkedDone:"বুকমার্ক হয়েছে ✓",bookmarkRemoved:"বুকমার্ক সরানো হয়েছে",setLimit:"সীমা সেট করুন",
@@ -1883,6 +1917,7 @@ var fbAuth=null,fbDb=null,authUser=null,authReady=false;
 var cloudUnsub=null,cloudReady=false,cloudFirstSnap=false,pendingCloudJson=null;
 var lastWrittenJson="",syncTimer=null,syncStatus="off",authJustLoggedIn=false;
 var lastCloudJson="",lastCloudStats=null,pendingPush=false;
+var pushInFlight=false,pushQueued=false,pushQueuedForce=false,lastPushAt=0;
 function authAvailable(){return typeof firebase!=="undefined"&&!!fbAuth;}
 function syncStatusText(){
   var A=at();
@@ -1909,6 +1944,9 @@ function normalizeState(d){
   if(!d||typeof d!=="object")return st;
   ["customers","entries","cashSales","invoices","stock"].forEach(function(k){if(Array.isArray(d[k]))st[k]=d[k];});
   if(d.settings)st.settings=Object.assign({},DEFAULT_SETTINGS,d.settings);
+  if(d._meta)st._meta=Object.assign({rev:0,updatedAt:0,forceAt:0},d._meta);
+  if(d._deleted)["customers","entries","cashSales","invoices","stock"].forEach(function(k){
+    if(d._deleted[k]&&typeof d._deleted[k]==="object")st._deleted[k]=d._deleted[k];});
   return st;
 }
 function stateStats(st){
@@ -1922,18 +1960,106 @@ function stateStats(st){
     balance:r2(due-recv),withDues:withDues};
 }
 function idSet(list){var s={};(list||[]).forEach(function(x){if(x&&x.id!=null)s[String(x.id)]=1;});return s;}
-function isSubsetState(a,b){
-  /* True when every customer/entry/cash-sale/invoice in a also exists in b,
-     so replacing a with b cannot lose anything from a. Sync only auto-applies
-     in that safe direction; anything else asks the user (Merge / Keep). */
-  var keys=["customers","entries","cashSales","invoices"];
-  for(var i=0;i<keys.length;i++){
-    var bs=idSet(b[keys[i]]),list=a[keys[i]]||[];
-    for(var j=0;j<list.length;j++){
-      if(list[j]&&list[j].id!=null&&!bs[String(list[j].id)])return false;
-    }
+/* ---- newest-ledger rule ----
+   Before every backup/sync, both sides are searched for new accounts
+   (updatedAt + entry count + total, and the entries themselves).
+   The backup always sits on the newest ledger: a copy that contains
+   everything the other has, plus new entries, is the newest and the
+   older copy follows it (10,000 everywhere, +500 on one phone = 10,500;
+   the others follow 10,500, 10,000 never comes back). If both sides
+   gained new entries, they are merged first and the merged ledger is
+   backed up. An old state never overwrites a new state. */
+var DATA_KEYS=["customers","entries","cashSales","invoices","stock"];
+function cloneState(st){return normalizeState(JSON.parse(JSON.stringify(st||emptyState())));}
+function stableJson(v){
+  if(v===null||typeof v!=="object")return JSON.stringify(v);
+  if(Array.isArray(v))return "["+v.map(stableJson).join(",")+"]";
+  return "{"+Object.keys(v).sort().map(function(k){
+    return JSON.stringify(k)+":"+stableJson(v[k]);}).join(",")+"}";
+}
+function metaOf(st){var m=(st&&st._meta)||{};
+  return{rev:Number(m.rev)||0,updatedAt:Number(m.updatedAt)||0,forceAt:Number(m.forceAt)||0};}
+function unionDeleted(a,b){
+  var out=emptyDeleted();
+  [a,b].forEach(function(src){
+    if(!src||!src._deleted)return;
+    DATA_KEYS.forEach(function(k){
+      var d=src._deleted[k]||{};
+      Object.keys(d).forEach(function(id){
+        out[k][id]=Math.max(Number(out[k][id])||0,Number(d[id])||0);});
+    });
+  });
+  return out;
+}
+function stripDeleted(st,deleted){
+  DATA_KEYS.forEach(function(k){
+    var d=deleted[k]||{};
+    st[k]=(st[k]||[]).filter(function(x){return !(x&&x.id!=null&&d[String(x.id)]);});
+  });
+  var dc=deleted.customers||{};
+  st.entries=(st.entries||[]).filter(function(e){return !dc[String(e.customerId)];});
+  return st;
+}
+function effectiveState(st,deleted){
+  var out=cloneState(st);
+  out._deleted=deleted||unionDeleted(out,null);
+  return stripDeleted(out,out._deleted);
+}
+function isContentSubset(a,b){
+  /* True when every customer/entry/cash-sale/invoice/stock item in a is
+     present in b with identical content, so b is a-or-newer and replacing
+     a with b cannot lose anything. */
+  for(var i=0;i<DATA_KEYS.length;i++){
+    var k=DATA_KEYS[i],byId={},bag={},list=a[k]||[],blist=b[k]||[],j,x;
+    for(j=0;j<blist.length;j++){x=blist[j];
+      if(x&&x.id!=null)byId[String(x.id)]=stableJson(x);
+      else{var sj=stableJson(x);bag[sj]=(bag[sj]||0)+1;}}
+    for(j=0;j<list.length;j++){x=list[j];
+      if(x&&x.id!=null){if(byId[String(x.id)]!==stableJson(x))return false;}
+      else{var sj2=stableJson(x);if(!bag[sj2])return false;bag[sj2]--;}}
+    var ad=(a._deleted&&a._deleted[k])||{},bd=(b._deleted&&b._deleted[k])||{};
+    for(var id in ad){if(!bd[id])return false;}
   }
   return true;
+}
+function isSubsetState(a,b){return isContentSubset(effectiveState(a),effectiveState(b));}
+function markDeleted(kind,id){
+  if(id==null)return;
+  if(!S._deleted)S._deleted=emptyDeleted();
+  if(!S._deleted[kind])S._deleted[kind]={};
+  S._deleted[kind][String(id)]=Date.now();
+}
+function reconcileStates(local,cloud){
+  var deleted=unionDeleted(local,cloud);
+  var L=effectiveState(local,deleted),C=effectiveState(cloud,deleted);
+  var lm=metaOf(L),cm=metaOf(C);
+  var ls=stateStats(L),cs=stateStats(C);
+  function done(action,state){state._deleted=deleted;
+    return{action:action,state:state,localStats:ls,cloudStats:cs};}
+  /* An explicit user decision (restore a backup / keep this device)
+     made after the other side's last change stands as chosen. */
+  if(lm.forceAt&&lm.forceAt>cm.forceAt&&lm.forceAt>=cm.updatedAt)return done("local",L);
+  if(cm.forceAt&&cm.forceAt>lm.forceAt&&cm.forceAt>=lm.updatedAt)return done("cloud",C);
+  if(dataHash(L)===dataHash(C)){
+    var pick=cm.updatedAt>lm.updatedAt?C:L;
+    pick._meta={rev:Math.max(lm.rev,cm.rev),
+      updatedAt:Math.max(lm.updatedAt,cm.updatedAt),
+      forceAt:Math.max(lm.forceAt,cm.forceAt)};
+    return done("equal",pick);
+  }
+  /* Superset is newest: it holds every account of the other side plus
+     the new ones. The older/smaller copy follows it, never overwrites. */
+  if(isContentSubset(L,C))return done("cloud",C);
+  if(isContentSubset(C,L))return done("local",L);
+  /* Both sides have new entries the other lacks: merge first, then the
+     merged (newest) ledger is what gets backed up. */
+  var merged=lm.updatedAt>=cm.updatedAt?mergeStates(L,C):mergeStates(C,L);
+  merged=stripDeleted(normalizeState(merged),deleted);
+  merged._meta={rev:Math.max(lm.rev,cm.rev)+1,
+    updatedAt:Math.max(Date.now(),lm.updatedAt,cm.updatedAt),
+    forceAt:Math.max(lm.forceAt,cm.forceAt)};
+  if(S&&S.settings&&S.settings.lock)merged.settings.lock=S.settings.lock;
+  return done("merge",merged);
 }
 function shrinkWarn(local,cloud){
   /* Warn before a push that would suddenly shrink the account ledger.
@@ -2020,11 +2146,14 @@ function confirmRestoreState(st){
   var A=at(),stats=stateStats(st);
   confirmSheet(A.snapTitle,A.snapConfirm(stats.customers,stats.entries,fmt(stats.balance)),A.snapRestore,function(){
     saveSnapshot("restore",S);
+    if(lastCloudJson){try{saveSnapshot("push",normalizeState(JSON.parse(lastCloudJson)));}catch(e){}}
     var keepLock=S.settings.lock||null;
     S=st;S.settings.lock=keepLock;
+    S._meta={rev:metaOf(st).rev+1,updatedAt:Date.now(),forceAt:Date.now()};
     pendingCloudJson=null;pendingPush=false;
     if(authUser)cloudReady=true;
     try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
+    try{lastSavedDataHash=dataHash(S);}catch(e){}
     saveSnapshot("auto",S);
     render();toast(at().snapRestored);
     if(authUser)pushCloud(true);
@@ -2118,6 +2247,7 @@ function sameCustomer(a,b){
 }
 function mergeStates(local,cloud){
   var out=normalizeState(JSON.parse(JSON.stringify(local)));
+  out._deleted=unionDeleted(local,cloud);
   var idMap={},matchedCloud={};
   (cloud.customers||[]).forEach(function(cc){
     var found=null;
@@ -2136,13 +2266,24 @@ function mergeStates(local,cloud){
       idMap[String(cc.id)]=copy.id;
     }
   });
-  var entryIds=idSet(out.entries),entryKeys={},localOpening={};
+  var entryIds=idSet(out.entries),entryKeys={},localOpening={},entryById={};
+  out.entries.forEach(function(e){if(e.id!=null)entryById[String(e.id)]=e;});
   out.entries.forEach(function(e){
     entryKeys[String(e.customerId)+"|"+e.type+"|"+(Number(e.amount)||0)+"|"+e.ts+"|"+String(e.item||"")]=1;
     if(isOpeningEntry(e))localOpening[String(e.customerId)]=1;
   });
   (cloud.entries||[]).forEach(function(e){
-    if(e.id!=null&&entryIds[String(e.id)])return;
+    if(e.id!=null&&entryById[String(e.id)]){
+      /* Same entry edited on both sides: the later edit wins. */
+      var cur=entryById[String(e.id)];
+      if((Number(e.updatedAt)||0)>(Number(cur.updatedAt)||0)){
+        var copy2=JSON.parse(JSON.stringify(e));
+        copy2.customerId=idMap[String(e.customerId)]||cur.customerId;
+        out.entries[out.entries.indexOf(cur)]=copy2;
+        entryById[String(e.id)]=copy2;
+      }
+      return;
+    }
     var mapped=idMap[String(e.customerId)]||e.customerId;
     /* Same opening balance recorded independently on both sides: keep one. */
     if(isOpeningEntry(e)&&matchedCloud[String(e.customerId)]&&localOpening[String(mapped)])return;
@@ -2169,18 +2310,25 @@ function mergeStates(local,cloud){
   });
   ["bizEn","bizAr","bizBn","phone","extraPhones"].forEach(function(k){
     if(!out.settings[k]&&cloud.settings&&cloud.settings[k])out.settings[k]=cloud.settings[k];});
+  stripDeleted(out,out._deleted);
+  var lm2=metaOf(local),cm2=metaOf(cloud);
+  out._meta={rev:Math.max(lm2.rev,cm2.rev),
+    updatedAt:Math.max(lm2.updatedAt,cm2.updatedAt),
+    forceAt:Math.max(lm2.forceAt,cm2.forceAt)};
   return out;
 }
 function applyMerged(cloudState){
   saveSnapshot("merge",S);
   S=mergeStates(S,cloudState);
+  S._meta={rev:metaOf(S).rev+1,updatedAt:Date.now(),forceAt:metaOf(S).forceAt};
   pendingCloudJson=null;pendingPush=false;cloudReady=true;
   try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
+  try{lastSavedDataHash=dataHash(S);}catch(e){}
   saveSnapshot("auto",S);
   closeSheet();render();
   var stats=stateStats(S);
   toast(at().mergedToast(stats.customers,fmt(stats.balance)));
-  pushCloud(true);
+  pushCloud(); /* re-checks the cloud for newer entries before backing up */
 }
 function statBoxHtml(label,stats){
   var A=at();
@@ -2194,17 +2342,49 @@ function compareHtml(localStats,cloudStats){
   var A=at();
   return '<div style="display:flex;gap:10px;margin:14px 0">'+statBoxHtml(A.deviceLbl,localStats)+statBoxHtml(A.cloudLbl,cloudStats)+'</div>';
 }
-function applyCloudJson(json){
-  var d;try{d=JSON.parse(json);}catch(e){return false;}
-  var next=normalizeState(d);
-  if(!isSubsetState(S,next))saveSnapshot("cloud",S);
+function adoptState(next,label){
+  /* Take the reconciled newest ledger as this device's ledger. Anything
+     local that is not in it is kept in the snapshot history first. */
+  next=normalizeState(next);
+  if(stateHasData(S)&&!isSubsetState(S,next))saveSnapshot(label||"cloud",S);
   S=next;
   try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
-  lastWrittenJson=JSON.stringify(S);
-  lastCloudJson=json;lastCloudStats=stateStats(S);
+  try{lastSavedDataHash=dataHash(S);}catch(e){}
+  lastCloudJson=JSON.stringify(S);lastCloudStats=stateStats(S);
   saveSnapshot("auto",S);
   if(typeof render==="function")render();
+}
+function applyCloudJson(json){
+  var d;try{d=JSON.parse(json);}catch(e){return false;}
+  adoptState(normalizeState(d),"cloud");
+  lastWrittenJson=JSON.stringify(S);
   return true;
+}
+function cloudPayload(st){
+  var stats=stateStats(st),m=metaOf(st);
+  return{json:JSON.stringify(st),updatedAt:m.updatedAt||Date.now(),rev:m.rev,
+    customers:stats.customers,entries:stats.entries,balance:stats.balance,
+    syncedAt:Date.now(),email:authUser?authUser.email||"":""};
+}
+function ensureNewestBeforeBackup(done){
+  /* Before any backup file is made, search the cloud for new accounts:
+     if another device added entries, merge/follow them first so the
+     backup is always of the newest ledger. */
+  if(!authUser||!fbDb||!cloudReady||!navigator.onLine){done();return;}
+  setSyncStatus("syncing");
+  cloudDocRef().get().then(function(doc){
+    var data=doc.exists?doc.data():null,cloudState=null;
+    if(data&&typeof data.json==="string"){
+      try{cloudState=normalizeState(JSON.parse(data.json));}catch(e){}}
+    if(cloudState){
+      var rec=reconcileStates(S,cloudState);
+      if(rec.action==="merge"){adoptState(rec.state,"merge");pushCloud();}
+      else if(rec.action==="cloud"||rec.action==="equal")adoptState(rec.state,"cloud");
+      else pushCloud();
+    }
+    setSyncStatus(navigator.onLine?"synced":"offline");
+    done();
+  }).catch(function(){done();});
 }
 function cloudDocRef(){
   return fbDb.collection("users").doc(authUser.uid).collection("data").doc("main");
@@ -2212,28 +2392,80 @@ function cloudDocRef(){
 function pushCloud(force){
   if(!authUser||!fbDb||!cloudReady||pendingCloudJson)return;
   if(!navigator.onLine){setSyncStatus("offline");return;}
-  if(!force&&lastCloudStats&&shrinkWarn(stateStats(S),lastCloudStats)){
-    /* Sending now would suddenly shrink the account ledger: stop and ask. */
-    pendingPush=true;setSyncStatus("syncing");
-    if(typeof render==="function")render();
-    if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked()))pushWarnSheet();
+  if(pushInFlight){pushQueued=true;if(force)pushQueuedForce=true;return;}
+  pushInFlight=true;lastPushAt=Date.now();
+  pendingPush=false;
+  setSyncStatus("syncing");
+  var localSnapshot=cloneState(S);
+  var ref=cloudDocRef();
+  function finish(result){
+    pushInFlight=false;
+    lastWrittenJson=JSON.stringify(result.state);
+    lastCloudJson=lastWrittenJson;
+    lastCloudStats=stateStats(result.state);
+    if(dataHash(S)===dataHash(localSnapshot)){
+      if(JSON.stringify(S)!==lastWrittenJson)adoptState(result.state,
+        result.action==="merge"?"merge":"cloud");
+    }else{
+      /* New entries were written on this device while syncing: reconcile
+         them with what was just backed up, then sync again. */
+      var rec=reconcileStates(S,result.state);
+      if(rec.action==="merge"||rec.action==="cloud")adoptState(rec.state,"merge");
+      pushQueued=true;
+    }
+    setSyncStatus(navigator.onLine?"synced":"offline");
+    if(typeof uploadPendingSnapshots==="function")uploadPendingSnapshots();
+    if(pushQueued){
+      var f=pushQueuedForce;pushQueued=false;pushQueuedForce=false;
+      pushCloud(f);
+    }
+  }
+  function fail(){
+    pushInFlight=false;
+    setSyncStatus(navigator.onLine?"error":"offline");
+    if(pushQueued){
+      var f=pushQueuedForce;pushQueued=false;pushQueuedForce=false;
+      setTimeout(function(){pushCloud(f);},1500);
+    }
+  }
+  if(force){
+    /* Only an explicit user choice (restore / keep this device) writes
+       without merging; the replaced cloud copy is snapshotted first by
+       the caller and stays in the backup history. */
+    ref.set(cloudPayload(localSnapshot))
+      .then(function(){finish({action:"local",state:localSnapshot});})
+      .catch(fail);
     return;
   }
-  pendingPush=false;
-  var json=JSON.stringify(S);
-  setSyncStatus("syncing");
-  cloudDocRef().set({json:json,updatedAt:Date.now(),email:authUser.email||""})
-    .then(function(){lastWrittenJson=json;lastCloudJson=json;lastCloudStats=stateStats(S);
-      setSyncStatus(navigator.onLine?"synced":"offline");
-      if(typeof uploadPendingSnapshots==="function")uploadPendingSnapshots();})
-    .catch(function(){setSyncStatus(navigator.onLine?"error":"offline");});
+  /* Search before backup: inside one transaction, read the cloud ledger
+     fresh, compare updatedAt / entry count / total and the entries
+     themselves, merge any new accounts from either side, and only then
+     write. An older copy can never land on top of a newer one. */
+  fbDb.runTransaction(function(tx){
+    return tx.get(ref).then(function(doc){
+      var data=doc.exists?doc.data():null,cloudState=null;
+      if(data&&typeof data.json==="string"){
+        try{cloudState=normalizeState(JSON.parse(data.json));}catch(e){}}
+      if(!cloudState){
+        tx.set(ref,cloudPayload(localSnapshot));
+        return{action:"local",state:localSnapshot};
+      }
+      var rec=reconcileStates(localSnapshot,cloudState);
+      if(rec.action==="cloud"){
+        /* Cloud is newest (e.g. 10,500): follow it, write nothing. */
+        return{action:"cloud",state:rec.state};
+      }
+      if(rec.action==="equal"&&data.json===JSON.stringify(rec.state)){
+        return{action:"equal",state:rec.state};
+      }
+      tx.set(ref,cloudPayload(rec.state));
+      return{action:rec.action,state:rec.state};
+    });
+  }).then(finish).catch(fail);
 }
 function scheduleCloudSync(){
   if(!authUser||!cloudReady||pendingCloudJson)return;
-  if(pendingPush){
-    if(lastCloudStats&&shrinkWarn(stateStats(S),lastCloudStats)){setSyncStatus("syncing");return;}
-    pendingPush=false;
-  }
+  pendingPush=false;
   setSyncStatus(navigator.onLine?"syncing":"offline");
   if(syncTimer)clearTimeout(syncTimer);
   syncTimer=setTimeout(function(){pushCloud();},800);
@@ -2258,6 +2490,8 @@ function conflictSheet(){
     var cloudJson=pendingCloudJson;
     pendingCloudJson=null;cloudReady=true;closeSheet();
     try{saveSnapshot("push",normalizeState(JSON.parse(cloudJson)));}catch(e){}
+    S._meta={rev:metaOf(S).rev+1,updatedAt:Date.now(),forceAt:Date.now()};
+    try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
     pushCloud(true);toast(at().deviceKept);
   };
 }
@@ -2277,6 +2511,8 @@ function pushWarnSheet(){
   if(cloudState)document.getElementById("push-merge").onclick=function(){applyMerged(cloudState);};
   document.getElementById("push-anyway").onclick=function(){
     if(cloudState)saveSnapshot("push",cloudState);
+    S._meta={rev:metaOf(S).rev+1,updatedAt:Date.now(),forceAt:Date.now()};
+    try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
     pendingPush=false;closeSheet();pushCloud(true);toast(at().deviceKept);
   };
   document.getElementById("push-later").onclick=function(){closeSheet();render();};
@@ -2293,44 +2529,46 @@ function startCloudSync(user){
     var cloudState=null;
     if(cloudJson){try{cloudState=normalizeState(JSON.parse(cloudJson));}catch(e){cloudState=null;}}
     if(cloudState){lastCloudJson=cloudJson;lastCloudStats=stateStats(cloudState);}
-    if(cloudFirstSnap){
-      cloudFirstSnap=false;
-      if(!cloudJson||!cloudState){cloudReady=true;pushCloud();return;}
-      if(cloudJson===JSON.stringify(S)){
-        cloudReady=true;lastWrittenJson=cloudJson;setSyncStatus("synced");
-        if(typeof uploadPendingSnapshots==="function")uploadPendingSnapshots();
-        return;
-      }
-      if(stateHasData(cloudState)&&!stateHasData(S)){
-        cloudReady=true;applyCloudJson(cloudJson);setSyncStatus("synced");return;
-      }
-      if(!stateHasData(cloudState)&&stateHasData(S)){cloudReady=true;pushCloud(true);return;}
-      if(isSubsetState(S,cloudState)){
-        cloudReady=true;applyCloudJson(cloudJson);setSyncStatus("synced");return;
-      }
-      if(isSubsetState(cloudState,S)){cloudReady=true;pushCloud();return;}
-      pendingCloudJson=cloudJson;cloudReady=true;setSyncStatus("syncing");
-      if(typeof render==="function")render();
-      if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked()))conflictSheet();
+    var first=cloudFirstSnap;cloudFirstSnap=false;
+    if(!cloudJson||!cloudState){
+      /* Nothing in the cloud yet: back up this device (checked again
+         inside the push transaction). */
+      cloudReady=true;
+      if(stateHasData(S))pushCloud();else setSyncStatus("synced");
       return;
     }
-    if(pendingCloudJson){if(cloudJson)pendingCloudJson=cloudJson;return;}
-    if(pendingPush)return;
-    if(!cloudJson||!cloudState)return;
-    if(snap.metadata&&snap.metadata.hasPendingWrites)return;
     if(cloudJson===JSON.stringify(S)||cloudJson===lastWrittenJson){
-      setSyncStatus(navigator.onLine?"synced":"offline");return;
-    }
-    if(isSubsetState(S,cloudState)){
-      applyCloudJson(cloudJson);
+      cloudReady=true;lastWrittenJson=cloudJson;
       setSyncStatus(navigator.onLine?"synced":"offline");
+      if(typeof uploadPendingSnapshots==="function")uploadPendingSnapshots();
       return;
     }
-    /* The cloud state would drop local customers/entries, or both sides
-       changed: never auto-apply. The user chooses Merge / Keep. */
-    pendingCloudJson=cloudJson;setSyncStatus("syncing");
-    if(typeof render==="function")render();
-    if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked()))conflictSheet();
+    if(snap.metadata&&snap.metadata.hasPendingWrites){
+      /* Our own write is still landing; re-check right after so a newer
+         ledger from another device is merged, never overwritten. */
+      scheduleCloudSync();
+      return;
+    }
+    /* Search both sides for new accounts, then follow / merge the newest.
+       The older copy never replaces the newer one, on any device. */
+    var rec=reconcileStates(S,cloudState);
+    cloudReady=true;pendingCloudJson=null;pendingPush=false;
+    if(rec.action==="cloud"||rec.action==="equal"){
+      adoptState(rec.state,"cloud");
+      lastWrittenJson=JSON.stringify(S);
+      setSyncStatus(navigator.onLine?"synced":"offline");
+      if(typeof uploadPendingSnapshots==="function")uploadPendingSnapshots();
+    }else if(rec.action==="local"){
+      pushCloud();
+    }else{
+      adoptState(rec.state,"merge");
+      if(!(typeof lockInfo==="function"&&lockInfo()&&!isUnlocked())){
+        var st=stateStats(S);
+        toast(at().mergedToast(st.customers,fmt(st.balance)));
+      }
+      pushCloud();
+    }
+    if(first&&typeof render==="function")render();
   },function(){setSyncStatus(navigator.onLine?"error":"offline");});
 }
 function stopCloudSync(){
@@ -2443,7 +2681,7 @@ function bindAccountCard(){
     if(!fbAuth)return;
     fbAuth.signOut().then(function(){toast(at().loggedOut);}).catch(function(){});
   });
-  on("auth-sync-now",function(){if(pendingPush)pushWarnSheet();else pushCloud();});
+  on("auth-sync-now",function(){pendingPush=false;pushCloud();});
   on("auth-conflict",function(){if(pendingCloudJson)conflictSheet();else pushWarnSheet();});
   document.querySelectorAll("[data-snap-restore]").forEach(function(b){
     b.onclick=function(){restoreSnapshot(Number(b.getAttribute("data-snap-restore")));};
@@ -2473,13 +2711,20 @@ function initAccountSync(){
     if(typeof render==="function")render();
   });
   window.addEventListener("online",function(){
-    if(authUser){setSyncStatus("syncing");pushCloud();}
+    /* Internet is back: entries written offline sync now. The push
+       transaction re-reads the cloud and merges anything newer first. */
+    if(authUser){cloudReady=true;setSyncStatus("syncing");pushCloud();}
   });
   window.addEventListener("offline",function(){
     if(authUser)setSyncStatus("offline");
   });
+  window.addEventListener("focus",function(){
+    /* Coming back to this device: check for a newer ledger elsewhere. */
+    if(authUser&&cloudReady&&navigator.onLine&&Date.now()-lastPushAt>15000)pushCloud();
+  });
 }
-function exportCsv(){
+function exportCsv(){ensureNewestBeforeBackup(exportCsvNow);}
+function exportCsvNow(){
   var L=t();
   function cell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
   var rows=[[L.date,L.customerSingular,L.mobile,L.csvType,L.amountSar.replace(/ \*$/,""),L.itemName,L.dueDateLbl].map(cell).join(",")];
@@ -2895,6 +3140,81 @@ function msgDate(ts,lang){
   return new Date(ts).toLocaleDateString(lang==="ar"?"ar-EG-u-nu-latn":"en-GB",
     {day:"numeric",month:"short",year:"2-digit"});
 }
+/* Primary WhatsApp message: total due only — no entry-by-entry
+   details. Arabic first, then the same in English. Only opens a
+   draft; Touhid presses send himself. */
+function msgHead(lang,c){
+  var ar=lang==="ar", phone=S.settings.phone||"";
+  var lines=[ar?"السلام عليكم ورحمة الله وبركاته":"Assalamu alaikum wa rahmatullahi wa barakatuh",
+    "*"+(ar?(S.settings.bizAr||"بقاله الهلال"):(S.settings.bizEn||"Bakalah al hilaly"))+"*"];
+  if(phone)lines.push(phone);
+  lines.push("",(ar?"الأخ الكريم: ":"Dear ")+custName(c)+(ar?"":","));
+  return lines;
+}
+function dueReminderText(c){
+  var tot=custTotals(c.id);
+  function block(lang){
+    var ar=lang==="ar", lines=msgHead(lang,c);
+    if(tot.balance>0.004){
+      lines.push(ar
+        ?"نود إفادتكم بأن إجمالي الرصيد المستحق عليكم هو *"+fmt(tot.balance)+" ريال*."
+        :"This is to inform you that your total outstanding balance is *"+fmt(tot.balance)+" SAR*.",
+        "",
+        ar?"نرجو منكم التفضل بسداد هذا المبلغ عند زيارتكم للمحل، أو عن طريق التحويل البنكي. جزاكم الله خيراً، وشكراً لتسوقكم معنا."
+          :"We kindly request you to please pay this amount when you visit the shop, or by bank transfer. Thank you for shopping with us.");
+    }else if(tot.balance<-0.004){
+      lines.push(ar
+        ?"لا يوجد عليكم أي رصيد مستحق حالياً، ولديكم رصيد دائن بمبلغ *"+fmt(Math.abs(tot.balance))+" ريال*. شكراً لتسوقكم معنا."
+        :"There is currently no balance due from you; you have a credit balance of *"+fmt(Math.abs(tot.balance))+" SAR*. Thank you for shopping with us.");
+    }else{
+      lines.push(ar
+        ?"لا يوجد عليكم أي رصيد مستحق حالياً. شكراً لتسوقكم معنا."
+        :"There is currently no balance due from you. Thank you for shopping with us.");
+    }
+    return lines.join("\n");
+  }
+  return block("ar")+"\n\n--------------------\n\n"+block("en");
+}
+/* Payment thank-you message for a customer who has paid: confirms
+   the latest payment received, shows what remains (or that the
+   account is fully settled), and thanks them. Arabic first, then
+   English. Returns "" when no payment has been received yet. */
+function lastPayment(c){
+  var recs=custEntries(c.id).filter(function(e){return e.type==="receive";});
+  return recs.length?recs[recs.length-1]:null;
+}
+function paymentThanksText(c){
+  var pay=lastPayment(c);
+  if(!pay)return "";
+  var tot=custTotals(c.id);
+  function block(lang){
+    var ar=lang==="ar", lines=msgHead(lang,c);
+    var when=new Date(pay.ts).toLocaleDateString(ar?"ar-EG-u-nu-latn":"en-GB",
+      {day:"numeric",month:"long",year:"numeric"});
+    lines.push(ar
+      ?"يسرّنا إفادتكم بأنه تم استلام مبلغ *"+fmt(pay.amount)+" ريال* بنجاح بتاريخ "+when+"."
+      :"We are pleased to confirm that we have successfully received *"+fmt(pay.amount)+" SAR* on "+when+".",
+      "");
+    if(tot.balance>0.004){
+      lines.push(ar
+        ?"الرصيد المتبقي المستحق: *"+fmt(tot.balance)+" ريال*."
+        :"Remaining balance due: *"+fmt(tot.balance)+" SAR*.");
+    }else if(tot.balance<-0.004){
+      lines.push(ar
+        ?"وبذلك لا يوجد عليكم أي رصيد مستحق، ولديكم رصيد دائن بمبلغ *"+fmt(Math.abs(tot.balance))+" ريال*."
+        :"Your account now has no balance due, and you have a credit balance of *"+fmt(Math.abs(tot.balance))+" SAR*.");
+    }else{
+      lines.push(ar
+        ?"وبذلك تم سداد حسابكم بالكامل، ولا يوجد عليكم أي رصيد مستحق."
+        :"Your account is now fully settled, and there is no balance due.");
+    }
+    lines.push("",
+      ar?"شكراً جزيلاً لكم، وبارك الله فيكم وفي مالكم. نسعد دائماً بخدمتكم."
+        :"Thank you very much. May Allah bless you and your wealth. We are always happy to serve you.");
+    return lines.join("\n");
+  }
+  return block("ar")+"\n\n--------------------\n\n"+block("en");
+}
 function statementText(c){
   var tot=custTotals(c.id), entries=custEntries(c.id);
   var phone=S.settings.phone||"";
@@ -3123,7 +3443,7 @@ function summaryView(){
       return '<div class="days-row"><button class="grow" data-customer="'+esc(x.c.id)+'" style="text-align:start;min-width:0">'
         +'<span class="topdue-name" style="display:block">'+esc(custName(x.c))+'</span>'
         +'<span style="display:block;color:var(--dim);font-size:14.5px;margin-top:2px">'+esc(when)+' · '+fmt(x.bal)+' '+esc(L.sar)+'</span></button>'
-        +(wa?'<a class="wa-circle" target="_blank" rel="noopener" aria-label="'+esc(L.whatsapp)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent(statementText(x.c))+'">'+ic("wa",26)+'</a>':"")
+        +(wa?'<a class="wa-circle" target="_blank" rel="noopener" aria-label="'+esc(L.whatsapp)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent(dueReminderText(x.c))+'">'+ic("wa",26)+'</a>':"")
         +'</div>';
     }).join("");
   }else{
@@ -3446,7 +3766,7 @@ function customerForm(existing){
       var nc={id:uid(),name:name,nickname:val("cf-nick"),mobile:val("cf-mobile"),note:val("cf-note"),
         limit:limit,category:val("cf-category"),accountType:acctType,photo:"",created:Date.now()};
       S.customers.push(nc);
-      if(opening>0)S.entries.push({id:uid(),customerId:nc.id,type:"due",amount:opening,item:"Previous balance",opening:true,ts:Date.now(),dueDate:""});
+      if(opening>0)S.entries.push({id:uid(),customerId:nc.id,type:"due",amount:opening,item:"Previous balance",opening:true,ts:Date.now(),updatedAt:Date.now(),dueDate:""});
       save(); closeSheet(); toast(L.savedCustomer);
       ledgerFilter="all";ledgerPeriod="all"; go({name:"customer",id:nc.id});
     }
@@ -3624,7 +3944,7 @@ function entryForm(customer,kind,existing){
     if(!existing&&dv===dateVal&&tv===timeVal)whenTs=Date.now();
     if(!isFinite(whenTs))whenTs=Date.now();
     if(existing){
-      existing.amount=amount; existing.item=itemText(); existing.ts=whenTs; existing.bill=billData; existing.billName=billName;
+      existing.amount=amount; existing.item=itemText(); existing.ts=whenTs; existing.updatedAt=Date.now(); existing.bill=billData; existing.billName=billName;
       var dd=document.getElementById("ef-due"); if(dd)existing.dueDate=dd.value;
       save(); closeSheet(); render(); toast(L.entryUpdated); return;
     }
@@ -3636,12 +3956,12 @@ function entryForm(customer,kind,existing){
         S.cashSales.push({id:uid(),customerId:customer.id,customerName:customer.name,amount:amount,item:itemText(),ts:whenTs,bill:billData,billName:billName});
         save(); closeSheet(); render(); toast(L.savedCash); return;
       }
-      S.entries.push({id:uid(),customerId:customer.id,type:"due",amount:amount,item:itemText(),ts:whenTs,dueDate:val("ef-due"),bill:billData,billName:billName});
-      if(paid>0)S.entries.push({id:uid(),customerId:customer.id,type:"receive",amount:paid,item:"Paid now",ts:whenTs+1,dueDate:""});
+      S.entries.push({id:uid(),customerId:customer.id,type:"due",amount:amount,item:itemText(),ts:whenTs,updatedAt:Date.now(),dueDate:val("ef-due"),bill:billData,billName:billName});
+      if(paid>0)S.entries.push({id:uid(),customerId:customer.id,type:"receive",amount:paid,item:"Paid now",ts:whenTs+1,updatedAt:Date.now(),dueDate:""});
       save(); closeSheet(); render();
       toast(L.savedDue+" · "+L.dueWillBe+" "+fmt(r2(amount-paid))+" "+L.sar);
     }else{
-      S.entries.push({id:uid(),customerId:customer.id,type:"receive",amount:amount,item:itemText(),ts:whenTs,dueDate:"",bill:billData,billName:billName});
+      S.entries.push({id:uid(),customerId:customer.id,type:"receive",amount:amount,item:itemText(),ts:whenTs,updatedAt:Date.now(),dueDate:"",bill:billData,billName:billName});
       save(); closeSheet(); render(); toast(L.savedReceive);
     }
   }
@@ -3702,6 +4022,7 @@ function entryMenu(entry,customer){
     confirmSheet(L.deleteEntryTitle,
       (entry.type==="due"?L.dueSell:L.receive)+" "+fmt(entry.amount)+" "+L.sar+" · "+fmtDate(entry.ts),
       L.yesDelete,function(){
+        markDeleted("entries",entry.id);
         S.entries=S.entries.filter(function(e){return String(e.id)!==String(entry.id);});
         save(); render(); toast(L.entryDeleted);
       });
@@ -3732,7 +4053,8 @@ function customerMenu(c){
     +(c.mobile
       ?'<a class="more-row" href="tel:'+esc(String(c.mobile).replace(/\s/g,""))+'"><span class="micon">'+ic("phone",26)+'</span><span class="mlabel">'+esc(L.call)+'</span><span class="mhint">'+numHint+'</span></a>'
       :row("cm-call","phone","",L.call,numHint))
-    +row("cm-reminder","bell","c-gold",L.sendReminder,"")
+    +row("cm-wa-statement","list","c-gold",L.sendFullStatement,"")
+    +row("cm-wa-thanks","check","c-wa",L.sendPaymentThanks,lastPayment(c)?esc(fmt(lastPayment(c).amount)+" "+L.sar):"")
     +row("cm-edit","edit","c-teal",L.editInfo,"")
     +row("cm-share-image","image","c-blue",L.shareImage,"")
     +row("cm-share-pdf","fileText","c-dim",L.sharePdf,"")
@@ -3753,12 +4075,17 @@ function customerMenu(c){
   document.getElementById("cm-close").onclick=closeSheet;
   document.getElementById("cm-wa").onclick=function(){
     if(!wa){toast(L.noMobileAdd);customerForm(c);return;}
-    window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(text),"_blank","noopener");
+    window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(dueReminderText(c)),"_blank","noopener");
   };
   var callBtn=document.getElementById("cm-call");
   if(callBtn)callBtn.onclick=function(){toast(L.noMobileAdd);customerForm(c);};
-  document.getElementById("cm-reminder").onclick=function(){
-    var msg=statementText(c);
+  document.getElementById("cm-wa-statement").onclick=function(){
+    if(wa)window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(text),"_blank","noopener");
+    else shareText(text);
+  };
+  document.getElementById("cm-wa-thanks").onclick=function(){
+    var msg=paymentThanksText(c);
+    if(!msg){toast(L.noPaymentYet);return;}
     if(wa)window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(msg),"_blank","noopener");
     else shareText(msg);
   };
@@ -3775,7 +4102,7 @@ function customerMenu(c){
   document.getElementById("cm-settle").onclick=function(){
     if(tot.balance>0.004){
       confirmSheet(L.settleTitle,L.settleBody(custName(c),fmt(tot.balance)),L.settleAccount,function(){
-        S.entries.push({id:uid(),customerId:c.id,type:"receive",amount:r2(tot.balance),item:L.settleItem,ts:Date.now(),dueDate:""});
+        S.entries.push({id:uid(),customerId:c.id,type:"receive",amount:r2(tot.balance),item:L.settleItem,ts:Date.now(),updatedAt:Date.now(),dueDate:""});
         save(); render(); toast(L.settleDone);
       });
     }else if(tot.balance<-0.004){toast(L.advanceNote(fmt(Math.abs(tot.balance))));}
@@ -3793,6 +4120,8 @@ function customerMenu(c){
     confirmSheet(L.deleteCustomerTitle,
       L.deleteCustomerBody(custName(c),custEntries(c.id).length,fmt(tot.balance)),
       L.yesDelete,function(){
+        markDeleted("customers",c.id);
+        S.entries.forEach(function(e){if(String(e.customerId)===String(c.id))markDeleted("entries",e.id);});
         S.customers=S.customers.filter(function(x){return String(x.id)!==String(c.id);});
         S.entries=S.entries.filter(function(e){return String(e.customerId)!==String(c.id);});
         save(); toast(L.customerDeleted); go({name:"customers"});
@@ -4000,6 +4329,7 @@ function productForm(existing){
   document.getElementById("pf-close").onclick=closeSheet;
   if(existing)document.getElementById("pf-delete").onclick=function(){
     confirmSheet(L.deleteProductTitle,p.name,L.yesDelete,function(){
+      markDeleted("stock",p.id);
       S.stock=S.stock.filter(function(x){return String(x.id)!==String(p.id);});
       save(); render(); toast(L.productDeleted);
     });
@@ -4104,6 +4434,7 @@ function invoiceMenu(inv){
   document.getElementById("im-pdf").onclick=function(){saveCanvasPdf(invoiceCanvas(inv),"invoice-"+inv.no+".pdf");};
   document.getElementById("im-delete").onclick=function(){
     confirmSheet(L.deleteInvoiceTitle,L.invoiceNo+" #"+inv.no,L.yesDelete,function(){
+      markDeleted("invoices",inv.id);
       S.invoices=S.invoices.filter(function(i){return String(i.id)!==String(inv.id);});
       save(); toast(L.invoiceDeleted); go({name:"invoice"});
     });
@@ -4555,7 +4886,8 @@ function bindLockView(){
 }
 
 /* ============ backup export / restore ============ */
-function exportBackup(){
+function exportBackup(){ensureNewestBeforeBackup(exportBackupNow);}
+function exportBackupNow(){
   /* Card-compatible format (halala) so the same file restores in the
      original Due Account card / APK and here. Extra fields (photo,
      bill, invoices) ride along and are ignored by the card. */
@@ -4681,12 +5013,16 @@ function handleRestoreFile(file){
     if(!norm){toast(L.badBackup);return;}
     confirmSheet(L.restoreTitle,L.restoreBody(norm.customers.length,norm.entries.length),L.yesRestore,function(){
       saveSnapshot("backup",S);
+      if(lastCloudJson){try{saveSnapshot("push",normalizeState(JSON.parse(lastCloudJson)));}catch(e){}}
       var keepLock=S.settings.lock||null;
       S.customers=norm.customers;S.entries=norm.entries;
       S.cashSales=norm.cashSales;S.invoices=norm.invoices;S.stock=norm.stock;
+      S._deleted=emptyDeleted();
+      S._meta={rev:metaOf(S).rev+1,updatedAt:Date.now(),forceAt:Date.now()};
       if(norm.settings)S.settings=Object.assign({},DEFAULT_SETTINGS,S.settings,norm.settings);
       S.settings.lock=keepLock;
       save();toast(L.backupRestored);go({name:"home"});
+      if(authUser){cloudReady=true;pushCloud(true);}
     });
   };
   reader.readAsText(file);
@@ -4906,7 +5242,15 @@ function deleteAllFlow(){
     btn.onclick=function(){
       if(inp.value.trim().toUpperCase()!=="DELETE")return;
       saveSnapshot("clear",S);
-      var keep=S.settings; S=emptyState(); S.settings=keep; save(); closeSheet();
+      if(lastCloudJson){try{saveSnapshot("push",normalizeState(JSON.parse(lastCloudJson)));}catch(e){}}
+      var keep=S.settings,keepDeleted=S._deleted||emptyDeleted(),keepMeta=metaOf(S);
+      ["customers","entries","cashSales","invoices","stock"].forEach(function(k){
+        (S[k]||[]).forEach(function(x){if(x&&x.id!=null)keepDeleted[k][String(x.id)]=Date.now();});
+      });
+      S=emptyState(); S.settings=keep; S._deleted=keepDeleted;
+      S._meta={rev:keepMeta.rev+1,updatedAt:Date.now(),forceAt:Date.now()};
+      save(); closeSheet();
+      if(authUser){cloudReady=true;pushCloud(true);}
       go({name:"home"}); toast(t().deletedToast);
     };
     setTimeout(function(){try{inp.focus();}catch(e){}},250);
