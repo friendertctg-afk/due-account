@@ -44,10 +44,10 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     if(window.caches&&caches.open){
       caches.keys().then(function(keys){
         return Promise.all(keys.map(function(k){
-          return k==="due-account-v44"?null:caches.delete(k);
+          return k==="due-account-v45"?null:caches.delete(k);
         }));
       }).catch(function(){});
-      caches.open("due-account-v44").then(function(cache){
+      caches.open("due-account-v45").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -376,6 +376,9 @@ button.week-col{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .week-bar.due-bar{background:linear-gradient(180deg,rgba(255,255,255,.35),var(--red-soft))}
 .week-bar.due-bar.today-bar{background:var(--red)}
 .week-chart{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pay-pills{display:flex;gap:8px;margin:4px 0 12px}
+.pay-pill{flex:1;padding:9px 4px;border-radius:99px;border:1.5px solid var(--line);background:var(--card-solid);color:var(--dim);font-weight:700;font-size:13.5px}
+.pay-pill.on{border-color:var(--green);background:var(--green-soft);color:var(--green)}
 .sar-ic{display:inline-block;width:.89em;height:1em;vertical-align:-.12em;fill:currentColor;margin-inline-end:0}
 .week-viewport{overflow:hidden}
 .week-track{display:flex;will-change:transform}
@@ -3380,6 +3383,7 @@ function entryRow(e,showCustomer){
   var isDue=e.type==="due";
   var title=showCustomer&&c?custName(c):(isDue?L.dueSell:L.receive);
   var meta=fmtDate(e.ts)+(itemLabel(e)?" · "+itemLabel(e):"");
+  if(!isDue&&e.payMethod){var F=ft();meta+=" · "+(e.payMethod==="bank"?F.payBank:(e.payMethod==="card"?F.payCard:F.payCash));}
   return '<button class="row-item" data-entry-customer="'+esc(e.customerId)+'">'
     +'<span class="cavatar" style="background:'+(isDue?"var(--red-soft)":"var(--green-soft)")+';color:'+(isDue?"var(--red)":"var(--green)")+'">'+ic(isDue?"cart":"check",21)+'</span>'
     +'<span class="grow"><span class="name">'+esc(title)+'</span><span class="meta" style="display:block">'+esc(meta)+'</span></span>'
@@ -4187,7 +4191,7 @@ function settingsView(){
     +'<div style="height:14px"></div><button class="btn primary block" id="set-limit-save">'+esc(L.save)+'</button></section>';
   html+='<section class="card set-card" style="padding:8px"><button class="set-row" id="set-about" style="margin:0">'
     +'<span class="set-ic">ⓘ</span><span class="grow"><span class="s-name">'+esc(L.about)+'</span>'
-    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.6 · '+esc(L.privacyTitle)+'</span></span>'
+    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.7 · '+esc(L.privacyTitle)+'</span></span>'
     +'<span class="chev">›</span></button></section>';
   html+='<p class="set-footer">'+esc(L.appName)+' · '+esc(bizName())+'</p>';
   html+='<p class="set-footer" style="margin-top:-8px">'+esc(L.copyright)+'</p>';
@@ -4333,6 +4337,21 @@ function customerForm(existing){
   setTimeout(function(){var el=document.getElementById("cf-name");if(el)el.focus();},60);
 }
 
+function payMethodOf(e){return e&&e.payMethod==="bank"?"bank":(e&&e.payMethod==="card"?"card":"cash");}
+function payPillsHtml(id,sel){
+  var F=ft();
+  return '<div class="field"><label>'+esc(F.payHow)+'</label><div class="pay-pills" id="'+id+'">'
+    +[["cash",F.payCash],["bank",F.payBank],["card",F.payCard]].map(function(m){
+      return '<button type="button" class="pay-pill'+(sel===m[0]?" on":"")+'" data-pay="'+m[0]+'">'+esc(m[1])+'</button>';
+    }).join("")+'</div></div>';
+}
+function bindPayPills(id,state){
+  document.querySelectorAll("#"+id+" [data-pay]").forEach(function(b){
+    b.onclick=function(){state.method=b.getAttribute("data-pay");
+      document.querySelectorAll("#"+id+" [data-pay]").forEach(function(x){
+        x.classList.toggle("on",x.getAttribute("data-pay")===state.method);});};
+  });
+}
 function entryForm(customer,kind,existing){
   /* kind: due | receive — screenshot sheet layout */
   var L=t(), isDue=kind==="due";
@@ -4345,6 +4364,7 @@ function entryForm(customer,kind,existing){
   var dateVal=d0.getFullYear()+"-"+pad(d0.getMonth()+1)+"-"+pad(d0.getDate());
   var timeVal=pad(d0.getHours())+":"+pad(d0.getMinutes());
   var title=existing?L.editEntry:(isDue?"+ "+L.dueSell:L.receive);
+  var payState={method:existing?payMethodOf(existing):"cash"};
   openSheet('<div class="sheet-head"><h3>'+esc(title)+'</h3>'
     +'<button class="sheet-x" id="ef-close" type="button" aria-label="'+esc(L.close)+'">✕</button></div>'
     +'<div class="ef-top"><div><div class="ef-cust">'+esc(custName(customer))+'</div>'
@@ -4369,6 +4389,7 @@ function entryForm(customer,kind,existing){
     +((isDue&&!existing)?'<div class="field"><label>'+esc(L.paidNowLbl)+'</label>'
       +'<input id="ef-paid" inputmode="decimal" placeholder="0.00">'
       +'<div class="hint">'+esc(L.paidNowHint)+'</div></div>':"")
+    +((!isDue||!existing)?payPillsHtml("ef-pay",payState.method):"")
     +'<div class="calc-box plain" id="ef-calc"></div>'
     +'<div class="field"><input id="ef-item" placeholder="'+esc(L.writeNotes)+'" value="'+esc(item)+'"></div>'
     +'<div class="ef-two">'
@@ -4406,6 +4427,7 @@ function entryForm(customer,kind,existing){
       box.innerHTML='<div class="r total"><span>'+esc(L.newBalance)+'</span><b>'+fmt(nb)+' '+sarHtml()+'</b></div>';
     }
   }
+  bindPayPills("ef-pay",payState);
   ["ef-amount","ef-paid"].forEach(function(id){
     var el=document.getElementById(id); if(el)el.addEventListener("input",updateCalc);
   });
@@ -4503,7 +4525,7 @@ function entryForm(customer,kind,existing){
     if(!existing&&dv===dateVal&&tv===timeVal)whenTs=Date.now();
     if(!isFinite(whenTs))whenTs=Date.now();
     if(existing){
-      existing.amount=amount; existing.item=itemText(); existing.ts=whenTs; existing.updatedAt=Date.now(); existing.bill=billData; existing.billName=billName;
+      existing.amount=amount; existing.item=itemText(); existing.ts=whenTs; if(existing.type==="receive")existing.payMethod=payState.method; existing.updatedAt=Date.now(); existing.bill=billData; existing.billName=billName;
       var dd=document.getElementById("ef-due"); if(dd)existing.dueDate=dd.value;
       save(); closeSheet(); render(); toast(L.entryUpdated); return;
     }
@@ -4512,15 +4534,15 @@ function entryForm(customer,kind,existing){
       if(paid<0)return showErr(L.amountRequired);
       if(paid>amount)return showErr(L.paidMoreThanSale);
       if(paid===amount){
-        S.cashSales.push({id:uid(),customerId:customer.id,customerName:customer.name,amount:amount,item:itemText(),ts:whenTs,bill:billData,billName:billName});
+        S.cashSales.push({id:uid(),customerId:customer.id,customerName:customer.name,amount:amount,item:itemText(),ts:whenTs,payMethod:payState.method,bill:billData,billName:billName});
         save(); closeSheet(); render(); toast(L.savedCash); return;
       }
       S.entries.push({id:uid(),customerId:customer.id,type:"due",amount:amount,item:itemText(),ts:whenTs,updatedAt:Date.now(),dueDate:val("ef-due"),bill:billData,billName:billName});
-      if(paid>0)S.entries.push({id:uid(),customerId:customer.id,type:"receive",amount:paid,item:"Paid now",ts:whenTs+1,updatedAt:Date.now(),dueDate:""});
+      if(paid>0)S.entries.push({id:uid(),customerId:customer.id,type:"receive",amount:paid,item:"Paid now",ts:whenTs+1,updatedAt:Date.now(),dueDate:"",payMethod:payState.method});
       save(); closeSheet(); render();
       toast(L.savedDue+" · "+L.dueWillBe+" "+fmt(r2(amount-paid))+" "+L.sar);
     }else{
-      S.entries.push({id:uid(),customerId:customer.id,type:"receive",amount:amount,item:itemText(),ts:whenTs,updatedAt:Date.now(),dueDate:"",bill:billData,billName:billName});
+      S.entries.push({id:uid(),customerId:customer.id,type:"receive",amount:amount,item:itemText(),ts:whenTs,updatedAt:Date.now(),dueDate:"",payMethod:payState.method,bill:billData,billName:billName});
       save(); closeSheet(); render(); toast(L.savedReceive);
     }
   }
@@ -4529,16 +4551,19 @@ function entryForm(customer,kind,existing){
 }
 function cashSellForm(prefillName,customerId){
   var L=t();
+  var payState={method:"cash"};
   openSheet('<h3>'+esc(L.cashSell)+'</h3><p class="sub">'+esc(L.cashSeparateHint)+'</p>'
     +'<div class="field"><label>'+esc(L.amountSar)+'</label><input id="cs-amount" class="big-amt" inputmode="decimal" placeholder="0"></div>'
+    +payPillsHtml("cs-pay",payState.method)
     +'<div class="field"><label>'+esc(L.cashCustomer)+'</label><input id="cs-name" value="'+esc(prefillName||"")+'"></div>'
     +'<div class="field"><label>'+esc(L.items)+'</label><input id="cs-item"></div>'
     +sheetActions(L.save));
+  bindPayPills("cs-pay",payState);
   document.getElementById("sheet-cancel").onclick=closeSheet;
   document.getElementById("sheet-save").onclick=function(){
     var amount=parseAmt(val("cs-amount"));
     if(amount===null||amount<=0)return showErr(L.amountRequired);
-    S.cashSales.push({id:uid(),customerId:customerId||"",customerName:val("cs-name"),amount:amount,item:val("cs-item"),ts:Date.now()});
+    S.cashSales.push({id:uid(),customerId:customerId||"",customerName:val("cs-name"),amount:amount,item:val("cs-item"),ts:Date.now(),payMethod:payState.method});
     save(); closeSheet(); render(); toast(L.savedCash);
   };
   setTimeout(function(){var el=document.getElementById("cs-amount");if(el)el.focus();},60);
@@ -5543,7 +5568,7 @@ en:{expenses:"Expenses",purchases:"Goods Purchases",cashBook:"Cash Book",
   addAdj:"+ Opening cash / adjustment",editAdj:"Cash adjustment",savedAdj:"Cash adjustment saved ✓",
   adjHint:"First time: enter the cash you have now as opening cash. After that, cash sell and due collection add, expenses and purchases subtract — by themselves.",
   cashIn:"Cash in (+)",cashOut:"Cash out (−)",adjNotePh:"e.g. Opening cash, bank deposit",
-  noDaily:"No cash activity yet"},
+  noDaily:"No cash activity yet",payHow:"How did they pay?",payCash:"By Cash",payBank:"Bank Transfer",payCard:"Card",byMethod:"Received by method",todayByMethod:"Today by method"},
 ar:{expenses:"المصروفات",purchases:"مشتريات البضاعة",cashBook:"دفتر النقد",
   today:"اليوم",thisMonth:"هذا الشهر",total:"الإجمالي",all:"الكل",
   cats:{salary:"الراتب",electricity:"فاتورة الكهرباء",rent:"إيجار المحل",daily:"مصروف يومي",other:"أخرى"},
@@ -5564,7 +5589,7 @@ ar:{expenses:"المصروفات",purchases:"مشتريات البضاعة",cash
   addAdj:"+ نقد افتتاحي / تسوية",editAdj:"تسوية نقد",savedAdj:"تم حفظ التسوية ✓",
   adjHint:"أول مرة: أدخل النقد الذي معك الآن كنقد افتتاحي. بعدها البيع النقدي وتحصيل الآجل يزيدان، والمصروفات والمشتريات تنقصان — تلقائياً.",
   cashIn:"نقد داخل (+)",cashOut:"نقد خارج (−)",adjNotePh:"مثال: نقد افتتاحي، إيداع بنكي",
-  noDaily:"لا حركة نقد بعد"},
+  noDaily:"لا حركة نقد بعد",payHow:"كيف دفع؟",payCash:"نقداً",payBank:"تحويل بنكي",payCard:"بطاقة",byMethod:"المستلم حسب الطريقة",todayByMethod:"اليوم حسب الطريقة"},
 bn:{expenses:"খরচের হিসাব",purchases:"মাল ক্রয়ের হিসাব",cashBook:"ক্যাশ হিসাব",
   today:"আজ",thisMonth:"এই মাসে",total:"মোট",all:"সব",
   cats:{salary:"বেতন",electricity:"কারেন্ট বিল",rent:"দোকান ভাড়া",daily:"দৈনিক খরচ",other:"অন্যান্য"},
@@ -5585,7 +5610,7 @@ bn:{expenses:"খরচের হিসাব",purchases:"মাল ক্রয
   addAdj:"+ শুরুর ক্যাশ / সমন্বয়",editAdj:"ক্যাশ সমন্বয়",savedAdj:"ক্যাশ সমন্বয় সেভ হয়েছে ✓",
   adjHint:"প্রথমবার: এখন হাতে যত ক্যাশ আছে তা শুরুর ক্যাশ হিসেবে বসান। এরপর ক্যাশ বিক্রি ও বাকি আদায় যোগ হবে, খরচ ও মাল ক্রয় বাদ যাবে — নিজে নিজেই।",
   cashIn:"ক্যাশ ঢুকেছে (+)",cashOut:"ক্যাশ বেরিয়েছে (−)",adjNotePh:"যেমন: শুরুর ক্যাশ, ব্যাংকে জমা",
-  noDaily:"এখনো কোনো ক্যাশ লেনদেন নেই"}};
+  noDaily:"এখনো কোনো ক্যাশ লেনদেন নেই",payHow:"কীভাবে টাকা দিলেন?",payCash:"নগদ (Cash)",payBank:"ব্যাংক ট্রান্সফার",payCard:"কার্ড",byMethod:"কীভাবে কত এসেছে",todayByMethod:"আজ কীভাবে কত এসেছে"}};
 function ft(){var l=S.settings.lang||"en";return FIN_STR[l]||FIN_STR.en;}
 function expenses(){if(!Array.isArray(S.expenses))S.expenses=[];return S.expenses;}
 function purchases(){if(!Array.isArray(S.purchases))S.purchases=[];return S.purchases;}
@@ -5610,7 +5635,12 @@ function cashBookData(){
   var tCash=periodSum(S.cashSales,"today"),tRecv=periodSum(collectionEntries(),"today"),
       tExp=periodSum(expenses(),"today"),tPur=periodSum(purchases(),"today"),
       tAdj=periodSum(cashAdjustments(),"today");
-  return{adj:adj,cashSell:cashSell,recv:recv,expense:exp,purchase:pur,
+  var byMethod={cash:0,bank:0,card:0},todayByMethod={cash:0,bank:0,card:0};
+  collectionEntries().concat(S.cashSales).forEach(function(e){
+    byMethod[payMethodOf(e)]=r2(byMethod[payMethodOf(e)]+(Number(e.amount)||0));
+    if(isToday(e.ts))todayByMethod[payMethodOf(e)]=r2(todayByMethod[payMethodOf(e)]+(Number(e.amount)||0));
+  });
+  return{adj:adj,cashSell:cashSell,recv:recv,expense:exp,purchase:pur,byMethod:byMethod,todayByMethod:todayByMethod,
     balance:r2(adj+cashSell+recv-exp-pur),
     today:{cashSell:tCash,recv:tRecv,expense:tExp,purchase:tPur,adj:tAdj,
       net:r2(tAdj+tCash+tRecv-tExp-tPur)}};
@@ -5824,12 +5854,20 @@ function cashBookSheet(){
     +cashRowHtml(F.totalExpenses,cb.expense,sar,"−","var(--red)")
     +cashRowHtml(F.totalPurchases,cb.purchase,sar,"−","var(--red)")
     +cashRowHtml(F.cashInHand,cb.balance,sar,cb.balance<0?"−":"",null,true)
+    +'<h3 style="margin:18px 0 4px;font-size:17px">'+esc(F.byMethod)+'</h3>'
+    +cashRowHtml("💵 "+F.payCash,cb.byMethod.cash,sar,"+","var(--green)")
+    +cashRowHtml("🏦 "+F.payBank,cb.byMethod.bank,sar,"+","var(--green)")
+    +cashRowHtml("💳 "+F.payCard,cb.byMethod.card,sar,"+","var(--green)")
     +'<div style="height:16px"></div>'
     +cashRowHtml(F.todayCashSell,cb.today.cashSell,sar,"+","var(--green)")
     +cashRowHtml(F.todayCollection,cb.today.recv,sar,"+","var(--green)")
     +cashRowHtml(F.todayExpense,cb.today.expense,sar,"−","var(--red)")
     +cashRowHtml(F.todayPurchase,cb.today.purchase,sar,"−","var(--red)")
     +cashRowHtml(F.todayNet,cb.today.net,sar,cb.today.net<0?"−":"+",null,true)
+    +'<h3 style="margin:18px 0 4px;font-size:17px">'+esc(F.todayByMethod)+'</h3>'
+    +cashRowHtml("💵 "+F.payCash,cb.todayByMethod.cash,sar,"+","var(--green)")
+    +cashRowHtml("🏦 "+F.payBank,cb.todayByMethod.bank,sar,"+","var(--green)")
+    +cashRowHtml("💳 "+F.payCard,cb.todayByMethod.card,sar,"+","var(--green)")
     +'<p class="hint" style="line-height:1.6;margin:14px 2px">'+esc(F.adjHint)+'</p>'
     +'<button class="nc-submit" id="adj-add" style="margin-bottom:16px">'+esc(F.addAdj)+'</button>'
     +(adjList.length?adjList.map(function(x){
@@ -6585,7 +6623,7 @@ function bindView(){
       +'<button class="sheet-x" id="about-close" aria-label="'+esc(L.close)+'">✕</button></div>'
       +'<div class="about-hero"><div class="a-badge">'+ic("basket",38)+'</div>'
       +'<h2>'+esc(L.appName)+'</h2><div class="a-tag">'+esc(L.aboutTagline)+'</div>'
-      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.6 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
+      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.7 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
       +'<div class="about-sec"><p>'+esc(L.aboutIntro)+'</p></div>'
       +'<div class="about-sec"><h4>'+esc(L.aboutFeaturesTitle)+'</h4><ul class="about-list">'+feats+'</ul></div>'
       +'<div class="about-sec"><h4>🔒 '+esc(L.privacyTitle)+'</h4><ul class="about-list priv">'+priv+'</ul></div>'
