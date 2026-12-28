@@ -44,10 +44,10 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     if(window.caches&&caches.open){
       caches.keys().then(function(keys){
         return Promise.all(keys.map(function(k){
-          return k==="due-account-v35"?null:caches.delete(k);
+          return k==="due-account-v36"?null:caches.delete(k);
         }));
       }).catch(function(){});
-      caches.open("due-account-v35").then(function(cache){
+      caches.open("due-account-v36").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -3902,10 +3902,9 @@ function summaryView(){
     return '<section class="card section week-chart" data-week-chart="'+field+'">'
       +'<div class="card-head"><h3>'+esc(title)+'</h3>'
       +'<span class="head-amt">'+fmt(wd.totals[field])+' '+esc(L.sar)+'</span></div>'
-      +'<div class="week-nav" style="justify-content:space-between;margin:2px 0 4px">'
-      +'<button class="week-arrow" data-week-prev="'+field+'" aria-label="Previous week">‹</button>'
+      +'<div style="text-align:center;margin:2px 0 4px">'
       +'<span class="week-range">'+wd.range+'</span>'
-      +'<button class="week-arrow" data-week-next="'+field+'" aria-label="Next week"'+(weekOffsets[field]>=0?" disabled":"")+'>›</button></div>'
+      +'</div>'
       +'<div class="week-bars">'+wd.days.map(function(d){
         var amt=d[field], h=max>0?Math.max(6,Math.round(amt/max*88)):6;
         return '<button class="week-col'+(weekDayOpen===d.key&&weekDayKind===field?" sel":"")+'" data-week-day="'+d.key+'" data-week-kind="'+field+'" title="'+fmt(amt)+' '+esc(L.sar)+'">'
@@ -4173,7 +4172,7 @@ function settingsView(){
     +'<div style="height:14px"></div><button class="btn primary block" id="set-limit-save">'+esc(L.save)+'</button></section>';
   html+='<section class="card set-card" style="padding:8px"><button class="set-row" id="set-about" style="margin:0">'
     +'<span class="set-ic">ⓘ</span><span class="grow"><span class="s-name">'+esc(L.about)+'</span>'
-    +'<span class="s-sub">'+esc(L.versionLbl)+' 1.7 · '+esc(L.privacyTitle)+'</span></span>'
+    +'<span class="s-sub">'+esc(L.versionLbl)+' 1.8 · '+esc(L.privacyTitle)+'</span></span>'
     +'<span class="chev">›</span></button></section>';
   html+='<p class="set-footer">'+esc(L.appName)+' · '+esc(bizName())+'</p>';
   html+='<p class="set-footer" style="margin-top:-8px">'+esc(L.copyright)+'</p>';
@@ -6441,12 +6440,6 @@ function bindView(){
     render();
   });
   on("daily-report-clear",function(){dailyReportDate="";dailyReportOpen="";render();});
-  document.querySelectorAll("[data-week-prev]").forEach(function(b){
-    b.onclick=function(){weekOffsets[b.getAttribute("data-week-prev")]--;weekDayOpen="";weekDayKind="";render();};
-  });
-  document.querySelectorAll("[data-week-next]").forEach(function(b){
-    b.onclick=function(){var f=b.getAttribute("data-week-next");if(weekOffsets[f]<0){weekOffsets[f]++;weekDayOpen="";weekDayKind="";render();}};
-  });
   document.querySelectorAll("[data-week-day]").forEach(function(b){
     b.onclick=function(){
       var k=b.getAttribute("data-week-day"), kind=b.getAttribute("data-week-kind");
@@ -6580,7 +6573,7 @@ function bindView(){
       +'<button class="sheet-x" id="about-close" aria-label="'+esc(L.close)+'">✕</button></div>'
       +'<div class="about-hero"><div class="a-badge">'+ic("basket",38)+'</div>'
       +'<h2>'+esc(L.appName)+'</h2><div class="a-tag">'+esc(L.aboutTagline)+'</div>'
-      +'<div class="a-ver">'+esc(L.versionLbl)+' 1.7 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
+      +'<div class="a-ver">'+esc(L.versionLbl)+' 1.8 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
       +'<div class="about-sec"><p>'+esc(L.aboutIntro)+'</p></div>'
       +'<div class="about-sec"><h4>'+esc(L.aboutFeaturesTitle)+'</h4><ul class="about-list">'+feats+'</ul></div>'
       +'<div class="about-sec"><h4>🔒 '+esc(L.privacyTitle)+'</h4><ul class="about-list priv">'+priv+'</ul></div>'
