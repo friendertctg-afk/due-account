@@ -44,10 +44,10 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     if(window.caches&&caches.open){
       caches.keys().then(function(keys){
         return Promise.all(keys.map(function(k){
-          return k==="due-account-v38"?null:caches.delete(k);
+          return k==="due-account-v39"?null:caches.delete(k);
         }));
       }).catch(function(){});
-      caches.open("due-account-v38").then(function(cache){
+      caches.open("due-account-v39").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -3552,7 +3552,7 @@ function customerView(id){
     +(limitVal>0?'<div class="limit-txt">'+esc(L.limit)+': '+fmt(limitVal)+' '+esc(L.sar)
     +' ('+esc(ownLimit?L.ownLimit:L.defaultLimit)+') · '+(leftAmt<0?fmt(-leftAmt)+' '+esc(L.sar)+' '+esc(L.overLbl):fmt(leftAmt)+' '+esc(L.sar)+' '+esc(L.leftLbl))
     +(tot.balance>=limitVal?' <span class="badge">'+esc(L.overLimit)+'</span>':"")+'</div>'
-    +'<div class="limit-grad"><i style="width:'+limitPct+'%"></i></div>':"")
+    +'<div class="limit-grad"><i style="width:'+limitPct+'%;background-size:'+(limitPct>0?Math.round(10000/limitPct):100)+'% 100%"></i></div>':"")
     +'</section>';
   html+='<div class="tx-head"><h3>'+esc(L.transactions)+' '+txCount+'</h3>'
     +'<div class="tx-bal">'+esc(L.balance)+': <b class="'+balCls+'">'+fmt(Math.abs(tot.balance))+' '+esc(balWord)+'</b></div></div>';
@@ -4172,7 +4172,7 @@ function settingsView(){
     +'<div style="height:14px"></div><button class="btn primary block" id="set-limit-save">'+esc(L.save)+'</button></section>';
   html+='<section class="card set-card" style="padding:8px"><button class="set-row" id="set-about" style="margin:0">'
     +'<span class="set-ic">ⓘ</span><span class="grow"><span class="s-name">'+esc(L.about)+'</span>'
-    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.0 · '+esc(L.privacyTitle)+'</span></span>'
+    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.1 · '+esc(L.privacyTitle)+'</span></span>'
     +'<span class="chev">›</span></button></section>';
   html+='<p class="set-footer">'+esc(L.appName)+' · '+esc(bizName())+'</p>';
   html+='<p class="set-footer" style="margin-top:-8px">'+esc(L.copyright)+'</p>';
@@ -6580,7 +6580,7 @@ function bindView(){
       +'<button class="sheet-x" id="about-close" aria-label="'+esc(L.close)+'">✕</button></div>'
       +'<div class="about-hero"><div class="a-badge">'+ic("basket",38)+'</div>'
       +'<h2>'+esc(L.appName)+'</h2><div class="a-tag">'+esc(L.aboutTagline)+'</div>'
-      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.0 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
+      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.1 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
       +'<div class="about-sec"><p>'+esc(L.aboutIntro)+'</p></div>'
       +'<div class="about-sec"><h4>'+esc(L.aboutFeaturesTitle)+'</h4><ul class="about-list">'+feats+'</ul></div>'
       +'<div class="about-sec"><h4>🔒 '+esc(L.privacyTitle)+'</h4><ul class="about-list priv">'+priv+'</ul></div>'
