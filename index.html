@@ -44,10 +44,10 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     if(window.caches&&caches.open){
       caches.keys().then(function(keys){
         return Promise.all(keys.map(function(k){
-          return k==="due-account-v33"?null:caches.delete(k);
+          return k==="due-account-v34"?null:caches.delete(k);
         }));
       }).catch(function(){});
-      caches.open("due-account-v33").then(function(cache){
+      caches.open("due-account-v34").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -375,6 +375,7 @@ details.backup-more summary::-webkit-details-marker{display:none}
 button.week-col{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .week-bar.due-bar{background:linear-gradient(180deg,rgba(255,255,255,.35),var(--red-soft))}
 .week-bar.due-bar.today-bar{background:var(--red)}
+.week-chart{will-change:transform;touch-action:pan-y}
 .week-date{font-size:12px;color:var(--green);font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 button.week-col.sel .week-date,button.week-col.sel .week-lbl{color:var(--ink)}
 button.week-col.sel .week-bar{outline:2.5px solid var(--ink);outline-offset:2px}
@@ -1995,7 +1996,7 @@ function todaysReportHtml(){
    past day already has its folder and each new day's folder appears by
    itself as soon as a due sell / payment / cash sell is recorded. */
 var dailyReportDate="", dailyReportOpen="", dailyReportShowAll=false;
-var weekOffset=0, weekDayOpen=""; /* 0 = this week, -1 = last week (Summary charts) */
+var weekOffset=0, weekDayOpen="", weekDayKind=""; /* 0 = this week, -1 = last week (Summary charts) */
 function dayKeyOf(ts){var d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function dailyReportsData(){
   var byDay={};
@@ -2040,16 +2041,17 @@ function dayLabel(key){
   if(key===dayKeyOf(y.getTime()))return L.yesterday+" · "+base;
   return base;
 }
-function dayCustomerRows(key){
+function dayCustomerRows(key,kind){
   var L=t(), per={};
   S.entries.forEach(function(e){
     if(isOpeningEntry(e)||dayKeyOf(e.ts)!==key)return;
     var id=String(e.customerId);
     if(!per[id])per[id]={id:id,due:0,recv:0};
-    if(e.type==="due")per[id].due+=Number(e.amount)||0;
-    else if(e.type==="receive")per[id].recv+=Number(e.amount)||0;
+    if(e.type==="due"&&kind!=="recv")per[id].due+=Number(e.amount)||0;
+    else if(e.type==="receive"&&kind!=="due")per[id].recv+=Number(e.amount)||0;
   });
   var rows=Object.keys(per).map(function(id){return per[id];})
+    .filter(function(r){return r.due>0.004||r.recv>0.004;})
     .sort(function(a,b){return (b.due+b.recv)-(a.due+a.recv);});
   if(!rows.length)return "";
   return '<div class="report-row" style="padding-bottom:2px"><span class="r-lbl" style="font-weight:800">'+esc(L.customersThatDay)+'</span></div>'
@@ -3894,7 +3896,7 @@ function summaryView(){
       +'<span class="head-amt">'+fmt(total)+' '+esc(L.sar)+'</span></div>'
       +'<div class="week-bars">'+weekDays.map(function(d){
         var amt=d[field], h=max>0?Math.max(6,Math.round(amt/max*88)):6;
-        return '<button class="week-col'+(weekDayOpen===d.key?" sel":"")+'" data-week-day="'+d.key+'" title="'+fmt(amt)+' '+esc(L.sar)+'">'
+        return '<button class="week-col'+(weekDayOpen===d.key&&weekDayKind===field?" sel":"")+'" data-week-day="'+d.key+'" data-week-kind="'+field+'" title="'+fmt(amt)+' '+esc(L.sar)+'">'
           +'<span class="week-val">'+(amt>0?fmt(amt):"")+'</span>'
           +'<span class="week-bar '+cls+(d.today?" today-bar":"")+'" style="display:block;height:'+h+'px"></span>'
           +'<span class="week-lbl'+(d.today?" today-lbl":"")+'">'+d.label+'</span>'
@@ -3911,10 +3913,12 @@ function summaryView(){
     var wd=dailyReportsData().filter(function(x){return x.key===weekDayOpen;})[0];
     html+='<section class="card section" id="week-day-panel"><h3>'+esc(dayLabel(weekDayOpen))+'</h3>';
     if(wd){
-      html+='<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(wd.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(wd.due)+' '+esc(L.sar)+'</span></div>'
-        +'<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(wd.nRecv))+'</span><span class="r-val">'+fmt(wd.recv)+' '+esc(L.sar)+'</span></div>'
-        +'<div class="report-row"><span class="r-lbl">'+esc(L.cashSell)+' '+esc(L.times(wd.nCash))+'</span><span class="r-val">'+fmt(wd.cash)+' '+esc(L.sar)+'</span></div>'
-        +dayCustomerRows(weekDayOpen);
+      if(weekDayKind==="due"){
+        html+='<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(wd.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(wd.due)+' '+esc(L.sar)+'</span></div>';
+      }else{
+        html+='<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(wd.nRecv))+'</span><span class="r-val">'+fmt(wd.recv)+' '+esc(L.sar)+'</span></div>';
+      }
+      html+=dayCustomerRows(weekDayOpen,weekDayKind);
     }else{
       html+='<p class="hint" style="margin:4px 0 6px">'+esc(L.noReportThatDay)+'</p>';
     }
@@ -4161,7 +4165,7 @@ function settingsView(){
     +'<div style="height:14px"></div><button class="btn primary block" id="set-limit-save">'+esc(L.save)+'</button></section>';
   html+='<section class="card set-card" style="padding:8px"><button class="set-row" id="set-about" style="margin:0">'
     +'<span class="set-ic">ⓘ</span><span class="grow"><span class="s-name">'+esc(L.about)+'</span>'
-    +'<span class="s-sub">'+esc(L.versionLbl)+' 1.5 · '+esc(L.privacyTitle)+'</span></span>'
+    +'<span class="s-sub">'+esc(L.versionLbl)+' 1.6 · '+esc(L.privacyTitle)+'</span></span>'
     +'<span class="chev">›</span></button></section>';
   html+='<p class="set-footer">'+esc(L.appName)+' · '+esc(bizName())+'</p>';
   html+='<p class="set-footer" style="margin-top:-8px">'+esc(L.copyright)+'</p>';
@@ -6433,8 +6437,9 @@ function bindView(){
   on("week-next",function(){if(weekOffset<0){weekOffset++;weekDayOpen="";render();}});
   document.querySelectorAll("[data-week-day]").forEach(function(b){
     b.onclick=function(){
-      var k=b.getAttribute("data-week-day");
-      weekDayOpen=weekDayOpen===k?"":k;
+      var k=b.getAttribute("data-week-day"), kind=b.getAttribute("data-week-kind");
+      if(weekDayOpen===k&&weekDayKind===kind){weekDayOpen="";weekDayKind="";}
+      else{weekDayOpen=k;weekDayKind=kind;}
       render();
       if(weekDayOpen){
         var panel=document.getElementById("week-day-panel");
@@ -6443,14 +6448,52 @@ function bindView(){
     };
   });
   document.querySelectorAll(".week-chart").forEach(function(card){
-    var sx=null;
-    card.addEventListener("touchstart",function(ev){sx=ev.changedTouches[0].clientX;},{passive:true});
-    card.addEventListener("touchend",function(ev){
-      if(sx==null)return;
-      var dx=ev.changedTouches[0].clientX-sx; sx=null;
-      if(dx>60){weekOffset--;weekDayOpen="";render();}
-      else if(dx<-60&&weekOffset<0){weekOffset++;weekDayOpen="";render();}
+    var sx=null,sy=null,dx=0,dragging=false;
+    function cards(){return document.querySelectorAll(".week-chart");}
+    function move(x,animate){
+      cards().forEach(function(c){
+        c.style.transition=animate?"transform .28s cubic-bezier(.25,.8,.35,1)":"none";
+        c.style.transform=x?"translateX("+x+"px)":"";
+      });
+    }
+    card.addEventListener("touchstart",function(ev){
+      sx=ev.changedTouches[0].clientX;sy=ev.changedTouches[0].clientY;dx=0;dragging=false;
     },{passive:true});
+    card.addEventListener("touchmove",function(ev){
+      if(sx==null)return;
+      var mx=ev.changedTouches[0].clientX-sx, my=ev.changedTouches[0].clientY-sy;
+      if(!dragging&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my))dragging=true;
+      if(dragging){
+        dx=mx;
+        if(dx<0&&weekOffset>=0)dx=dx/3; /* rubber-band at current week */
+        move(dx,false);
+      }
+    },{passive:true});
+    function end(){
+      if(sx==null)return;
+      var go=dragging&&Math.abs(dx)>55;
+      var dir=dx>0?-1:1;
+      sx=null;
+      if(go&&(dir<0||weekOffset<0)){
+        move(dir<0?window.innerWidth:-window.innerWidth,true);
+        setTimeout(function(){
+          weekOffset+=dir;weekDayOpen="";weekDayKind="";render();
+          cards().forEach(function(c){
+            c.style.transition="none";
+            c.style.transform="translateX("+(dir<0?-40:40)+"px)";
+            requestAnimationFrame(function(){requestAnimationFrame(function(){
+              c.style.transition="transform .28s cubic-bezier(.25,.8,.35,1)";
+              c.style.transform="";
+            });});
+          });
+        },240);
+      }else{
+        move(0,true);
+      }
+      dragging=false;dx=0;
+    }
+    card.addEventListener("touchend",end,{passive:true});
+    card.addEventListener("touchcancel",end,{passive:true});
   });
   on("daily-report-all",function(){dailyReportShowAll=true;render();});
   document.querySelectorAll("[data-day-folder]").forEach(function(b){
@@ -6524,7 +6567,7 @@ function bindView(){
       +'<button class="sheet-x" id="about-close" aria-label="'+esc(L.close)+'">✕</button></div>'
       +'<div class="about-hero"><div class="a-badge">'+ic("basket",38)+'</div>'
       +'<h2>'+esc(L.appName)+'</h2><div class="a-tag">'+esc(L.aboutTagline)+'</div>'
-      +'<div class="a-ver">'+esc(L.versionLbl)+' 1.5 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
+      +'<div class="a-ver">'+esc(L.versionLbl)+' 1.6 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
       +'<div class="about-sec"><p>'+esc(L.aboutIntro)+'</p></div>'
       +'<div class="about-sec"><h4>'+esc(L.aboutFeaturesTitle)+'</h4><ul class="about-list">'+feats+'</ul></div>'
       +'<div class="about-sec"><h4>🔒 '+esc(L.privacyTitle)+'</h4><ul class="about-list priv">'+priv+'</ul></div>'
