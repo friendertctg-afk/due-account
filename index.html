@@ -44,10 +44,10 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     if(window.caches&&caches.open){
       caches.keys().then(function(keys){
         return Promise.all(keys.map(function(k){
-          return k==="due-account-v37"?null:caches.delete(k);
+          return k==="due-account-v38"?null:caches.delete(k);
         }));
       }).catch(function(){});
-      caches.open("due-account-v37").then(function(cache){
+      caches.open("due-account-v38").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -375,7 +375,7 @@ details.backup-more summary::-webkit-details-marker{display:none}
 button.week-col{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .week-bar.due-bar{background:linear-gradient(180deg,rgba(255,255,255,.35),var(--red-soft))}
 .week-bar.due-bar.today-bar{background:var(--red)}
-.week-chart{will-change:transform;touch-action:pan-y}
+.week-chart{will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .week-date{font-size:12px;color:var(--green);font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 button.week-col.sel .week-date,button.week-col.sel .week-lbl{color:var(--ink)}
 button.week-col.sel .week-bar{outline:2.5px solid var(--ink);outline-offset:2px}
@@ -4172,7 +4172,7 @@ function settingsView(){
     +'<div style="height:14px"></div><button class="btn primary block" id="set-limit-save">'+esc(L.save)+'</button></section>';
   html+='<section class="card set-card" style="padding:8px"><button class="set-row" id="set-about" style="margin:0">'
     +'<span class="set-ic">ⓘ</span><span class="grow"><span class="s-name">'+esc(L.about)+'</span>'
-    +'<span class="s-sub">'+esc(L.versionLbl)+' 1.9 · '+esc(L.privacyTitle)+'</span></span>'
+    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.0 · '+esc(L.privacyTitle)+'</span></span>'
     +'<span class="chev">›</span></button></section>';
   html+='<p class="set-footer">'+esc(L.appName)+' · '+esc(bizName())+'</p>';
   html+='<p class="set-footer" style="margin-top:-8px">'+esc(L.copyright)+'</p>';
@@ -6453,53 +6453,60 @@ function bindView(){
     };
   });
   document.querySelectorAll(".week-chart").forEach(function(card){
-    var sx=null,sy=null,dx=0,dragging=false;
-    function cards(){return [card];}
+    var field=card.getAttribute("data-week-chart");
+    var sx=null,sy=null,dx=0,dragging=false,pid=null;
     function move(x,animate){
-      document.querySelectorAll('[data-week-chart="'+field+'"]').forEach(function(c){
-        c.style.transition=animate?"transform .28s cubic-bezier(.25,.8,.35,1)":"none";
-        c.style.transform=x?"translateX("+x+"px)":"";
-      });
+      card.style.transition=animate?"transform .28s cubic-bezier(.25,.8,.35,1)":"none";
+      card.style.transform=x?"translateX("+x+"px)":"";
     }
-    card.addEventListener("touchstart",function(ev){
-      sx=ev.changedTouches[0].clientX;sy=ev.changedTouches[0].clientY;dx=0;dragging=false;
-    },{passive:true});
-    card.addEventListener("touchmove",function(ev){
-      if(sx==null)return;
-      var mx=ev.changedTouches[0].clientX-sx, my=ev.changedTouches[0].clientY-sy;
-      if(!dragging&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my))dragging=true;
+    card.addEventListener("pointerdown",function(ev){
+      sx=ev.clientX;sy=ev.clientY;dx=0;dragging=false;pid=ev.pointerId;
+    });
+    card.addEventListener("pointermove",function(ev){
+      if(sx==null||ev.pointerId!==pid)return;
+      var mx=ev.clientX-sx, my=ev.clientY-sy;
+      if(!dragging&&Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)){
+        dragging=true;
+        try{card.setPointerCapture(pid);}catch(e){}
+      }
       if(dragging){
+        ev.preventDefault();
         dx=mx;
-        if(dx<0&&weekOffsets[card.getAttribute("data-week-chart")]>=0)dx=dx/3; /* rubber-band at current week */
+        if(dx<0&&weekOffsets[field]>=0)dx=dx/3; /* rubber-band at current week */
         move(dx,false);
       }
-    },{passive:true});
-    function end(){
-      if(sx==null)return;
-      var go=dragging&&Math.abs(dx)>55;
+    });
+    function end(ev){
+      if(sx==null||(ev&&ev.pointerId!==undefined&&ev.pointerId!==pid))return;
+      var go=dragging&&Math.abs(dx)>45;
       var dir=dx>0?-1:1;
-      sx=null;
-      var field=card.getAttribute("data-week-chart");
+      sx=null;pid=null;
       if(go&&(dir<0||weekOffsets[field]<0)){
         move(dir<0?window.innerWidth:-window.innerWidth,true);
         setTimeout(function(){
           weekOffsets[field]+=dir;weekDayOpen="";weekDayKind="";render();
-          document.querySelectorAll('[data-week-chart="'+field+'"]').forEach(function(c){
+          var c=document.querySelector('[data-week-chart="'+field+'"]');
+          if(c){
             c.style.transition="none";
             c.style.transform="translateX("+(dir<0?-40:40)+"px)";
             requestAnimationFrame(function(){requestAnimationFrame(function(){
               c.style.transition="transform .28s cubic-bezier(.25,.8,.35,1)";
               c.style.transform="";
             });});
-          });
+          }
         },240);
       }else{
         move(0,true);
       }
+      if(dragging){
+        var block=function(e){e.stopPropagation();e.preventDefault();document.removeEventListener("click",block,true);};
+        document.addEventListener("click",block,true);
+        setTimeout(function(){document.removeEventListener("click",block,true);},350);
+      }
       dragging=false;dx=0;
     }
-    card.addEventListener("touchend",end,{passive:true});
-    card.addEventListener("touchcancel",end,{passive:true});
+    card.addEventListener("pointerup",end);
+    card.addEventListener("pointercancel",end);
   });
   on("daily-report-all",function(){dailyReportShowAll=true;render();});
   document.querySelectorAll("[data-day-folder]").forEach(function(b){
@@ -6573,7 +6580,7 @@ function bindView(){
       +'<button class="sheet-x" id="about-close" aria-label="'+esc(L.close)+'">✕</button></div>'
       +'<div class="about-hero"><div class="a-badge">'+ic("basket",38)+'</div>'
       +'<h2>'+esc(L.appName)+'</h2><div class="a-tag">'+esc(L.aboutTagline)+'</div>'
-      +'<div class="a-ver">'+esc(L.versionLbl)+' 1.9 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
+      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.0 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
       +'<div class="about-sec"><p>'+esc(L.aboutIntro)+'</p></div>'
       +'<div class="about-sec"><h4>'+esc(L.aboutFeaturesTitle)+'</h4><ul class="about-list">'+feats+'</ul></div>'
       +'<div class="about-sec"><h4>🔒 '+esc(L.privacyTitle)+'</h4><ul class="about-list priv">'+priv+'</ul></div>'
