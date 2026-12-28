@@ -44,10 +44,10 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     if(window.caches&&caches.open){
       caches.keys().then(function(keys){
         return Promise.all(keys.map(function(k){
-          return k==="due-account-v30"?null:caches.delete(k);
+          return k==="due-account-v33"?null:caches.delete(k);
         }));
       }).catch(function(){});
-      caches.open("due-account-v30").then(function(cache){
+      caches.open("due-account-v33").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -368,6 +368,16 @@ details.backup-more summary::-webkit-details-marker{display:none}
 .week-bar.today-bar{background:var(--green)}
 .week-lbl{font-size:14px;color:var(--dim);font-weight:600}
 .week-lbl.today-lbl{color:var(--green);font-weight:800}
+.week-nav{display:flex;align-items:center;gap:8px}
+.week-arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card-solid);font-size:20px;font-weight:800;color:var(--green);display:grid;place-items:center;flex:none}
+.week-arrow:disabled{opacity:.35}
+.week-range{font-size:13px;color:var(--dim);font-weight:700;white-space:nowrap}
+button.week-col{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.week-bar.due-bar{background:linear-gradient(180deg,rgba(255,255,255,.35),var(--red-soft))}
+.week-bar.due-bar.today-bar{background:var(--red)}
+.week-date{font-size:12px;color:var(--green);font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+button.week-col.sel .week-date,button.week-col.sel .week-lbl{color:var(--ink)}
+button.week-col.sel .week-bar{outline:2.5px solid var(--ink);outline-offset:2px}
 .sum-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
 .sum-duo .section{margin-bottom:0}
 @media(max-width:430px){.sum-duo{gap:10px}.sum-duo .section{padding:15px 13px}}
@@ -491,7 +501,11 @@ details.backup-more summary::-webkit-details-marker{display:none}
 .cust-footer .fv small{font-size:13px;font-weight:700}
 .cust-footer .green{color:var(--green)}
 .cust-footer .red{color:var(--red)}
-body.cust-view .toast{bottom:calc(190px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.cust-view .toast{bottom:calc(286px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* bottom nav stays visible on the customer profile too — the
+   Receive/Cash/Due bar sits just above it */
+body.cust-view .cust-sticky{bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.cust-view .cust-spacer{height:292px}
 @media(max-width:430px){.cust-id .cname{font-size:23px}.cust-balance .big{font-size:40px}.fpill{font-size:14px;padding:12px 2px}.cust-act{font-size:15.5px}.cust-act.cash{font-size:13px}.cust-footer .fv{font-size:18px}.cust-footer .fl{font-size:12px}}
 /* customer ⋮ More tools — screenshot bottom sheet */
 .sheet.more-sheet{background:rgba(248,251,247,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:32px 32px 0 0;padding:18px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1443,7 +1457,7 @@ totalPieces:function(n){return n+" pieces in stock";},soldTimes:function(n){retu
 receiptSize:"Receipt size",customersDueBtn:"Customers with dues",
 historyLbl:"History",paymentsReceivedToday:"Payments received today",vsMonthStart:"vs month start",
 pendingCustomers:function(n){return n+" pending customer"+(n===1?"":"s");},timesPlain:function(n){return n+" times";},
-weeklyCollection:"Weekly Collection",monthlySummary:"Monthly Summary",
+weeklyCollection:"Weekly Collection",weeklyDue:"Weekly Due",monthlySummary:"Monthly Summary",
 monthlyCollectedNote:"of this month's due sell collected",topDueCustomers:"Top Due Customers",
 todaysReport:"📊 Today's report",times:function(n){return "("+n+" times)";},
 dailyReports:"📁 Daily reports folder",dailyReportsHint:"Every day's report is saved here in its own folder, date by date. Pick a date to search and open that day's report.",searchByDate:"Search by date",clearSearch:"Clear",noReportThatDay:"No report for this date — no due sell, payment or cash sell was recorded that day.",noDailyReports:"No daily report yet. When you record a due sell, payment or cash sell, that day's report will be saved here automatically.",dayEndTotalDue:"Total due up to this day",prevDayTotalDue:"Total due up to previous day",customersThatDay:"Customers that day",
@@ -1559,7 +1573,7 @@ totalPieces:function(n){return n+" حبة في المخزون";},soldTimes:funct
 receiptSize:"حجم الإيصال",customersDueBtn:"عملاء لديهم مستحقات",
 historyLbl:"السجل",paymentsReceivedToday:"المدفوعات المستلمة اليوم",vsMonthStart:"مقارنة ببداية الشهر",
 pendingCustomers:function(n){return n+" عميل معلّق";},timesPlain:function(n){return n+" مرة";},
-weeklyCollection:"تحصيل الأسبوع",monthlySummary:"ملخص الشهر",
+weeklyCollection:"تحصيل الأسبوع",weeklyDue:"آجل الأسبوع",monthlySummary:"ملخص الشهر",
 monthlyCollectedNote:"من بيع هذا الشهر الآجل تم تحصيله",topDueCustomers:"أكبر العملاء مستحقاً",
 todaysReport:"📊 تقرير اليوم",times:function(n){return "("+n+" مرة)";},
 dailyReports:"📁 مجلد التقارير اليومية",dailyReportsHint:"تقرير كل يوم محفوظ هنا في مجلده الخاص حسب التاريخ. اختر تاريخاً للبحث وفتح تقرير ذلك اليوم.",searchByDate:"البحث بالتاريخ",clearSearch:"مسح",noReportThatDay:"لا يوجد تقرير لهذا التاريخ — لم يُسجَّل بيع آجل أو دفعة أو بيع نقدي في ذلك اليوم.",noDailyReports:"لا يوجد تقرير يومي بعد. عند تسجيل بيع آجل أو دفعة أو بيع نقدي سيُحفظ تقرير ذلك اليوم هنا تلقائياً.",dayEndTotalDue:"إجمالي المستحق حتى هذا اليوم",prevDayTotalDue:"إجمالي المستحق حتى اليوم السابق",customersThatDay:"عملاء ذلك اليوم",
@@ -1675,7 +1689,7 @@ totalPieces:function(n){return "স্টকে "+n+"টি পিস";},soldTim
 receiptSize:"রসিদের সাইজ",customersDueBtn:"যাদের বাকি আছে",
 historyLbl:"ইতিহাস",paymentsReceivedToday:"আজ জমা পেয়েছেন",vsMonthStart:"মাসের শুরুর তুলনায়",
 pendingCustomers:function(n){return n+" জন কাস্টমারের বাকি";},timesPlain:function(n){return n+" বার";},
-weeklyCollection:"সাপ্তাহিক আদায়",monthlySummary:"মাসিক সারাংশ",
+weeklyCollection:"সাপ্তাহিক আদায়",weeklyDue:"সাপ্তাহিক বাকি",monthlySummary:"মাসিক সারাংশ",
 monthlyCollectedNote:"এই মাসের বাকি বিক্রির আদায় হয়েছে",topDueCustomers:"সবচেয়ে বেশি বাকি যাদের",
 todaysReport:"📊 আজকের রিপোর্ট",times:function(n){return "("+n+" বার)";},
 dailyReports:"📁 প্রতিদিনের রিপোর্ট ফোল্ডার",dailyReportsHint:"প্রতিদিনের রিপোর্ট তারিখ অনুযায়ী আলাদা ফোল্ডারে এখানে সেভ থাকে। তারিখ বেছে সার্চ দিলেই ওই দিনের রিপোর্ট খুলে যাবে।",searchByDate:"তারিখ দিয়ে সার্চ",clearSearch:"মুছুন",noReportThatDay:"এই তারিখের কোনো রিপোর্ট নেই — ওই দিন কোনো বাকি বিক্রি, জমা বা নগদ বিক্রি লেখা হয়নি।",noDailyReports:"এখনো কোনো দৈনিক রিপোর্ট নেই। বাকি বিক্রি, জমা বা নগদ বিক্রি লিখলেই ওই দিনের রিপোর্ট এখানে অটোমেটিক সেভ হয়ে যাবে।",dayEndTotalDue:"এই দিন পর্যন্ত সর্বমোট বাকি",prevDayTotalDue:"গতদিন পর্যন্ত সর্বমোট বাকি",customersThatDay:"ওই দিনের কাস্টমার",
@@ -1981,6 +1995,7 @@ function todaysReportHtml(){
    past day already has its folder and each new day's folder appears by
    itself as soon as a due sell / payment / cash sell is recorded. */
 var dailyReportDate="", dailyReportOpen="", dailyReportShowAll=false;
+var weekOffset=0, weekDayOpen=""; /* 0 = this week, -1 = last week (Summary charts) */
 function dayKeyOf(ts){var d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function dailyReportsData(){
   var byDay={};
@@ -3265,7 +3280,7 @@ function render(){
     bindLockView();
     return;
   }
-  document.getElementById("bottomnav").style.display=view.name==="customer"?"none":"";
+  document.getElementById("bottomnav").style.display="";
   document.body.classList.toggle("cust-view",view.name==="customer");
   var html="";
   if(view.name==="home")html=homeView();
@@ -3852,25 +3867,59 @@ function summaryView(){
     +'<span class="sm-amt">'+fmt(tr.cash)+' <small>'+esc(L.sar)+'</small></span>'
     +'<span class="sm-times">'+esc(L.timesPlain(tr.nCash))+'</span></button>'
     +'</div>';
-  /* Weekly Collection — current week Mon..Sun, payments received per day */
+  /* Weekly Collection + Weekly Due — Mon..Sun, slide between weeks
+     with the arrows or a left/right swipe; tap any day/bar to open
+     that day's full report below. */
   var now=new Date(); now.setHours(0,0,0,0);
-  var monday=new Date(now); monday.setDate(now.getDate()-((now.getDay()+6)%7));
-  var dayNames=L.weekdays, weekDays=[], weekTotal=0, weekMax=0;
+  var monday=new Date(now); monday.setDate(now.getDate()-((now.getDay()+6)%7)+weekOffset*7);
+  var dayNames=L.weekdays, weekDays=[], weekTotal=0, weekMax=0, dueTotal=0, dueMax=0;
   for(var i=0;i<7;i++){
     var d=new Date(monday); d.setDate(monday.getDate()+i);
-    var start=d.getTime(), end=start+86400000, recv=0;
-    S.entries.forEach(function(e){if(e.type==="receive"&&e.ts>=start&&e.ts<end)recv+=Number(e.amount)||0;});
-    recv=r2(recv); weekTotal=r2(weekTotal+recv); weekMax=Math.max(weekMax,recv);
-    weekDays.push({label:dayNames[i],recv:recv,today:start===now.getTime()});
+    var start=d.getTime(), end=start+86400000, recv=0, due=0;
+    S.entries.forEach(function(e){
+      if(e.ts>=start&&e.ts<end){
+        if(e.type==="receive")recv+=Number(e.amount)||0;
+        else if(e.type==="due"&&!isOpeningEntry(e))due+=Number(e.amount)||0;
+      }
+    });
+    recv=r2(recv); due=r2(due);
+    weekTotal=r2(weekTotal+recv); weekMax=Math.max(weekMax,recv);
+    dueTotal=r2(dueTotal+due); dueMax=Math.max(dueMax,due);
+    weekDays.push({label:dayNames[i],date:d.getDate()+"/"+(d.getMonth()+1),key:dayKeyOf(start),recv:recv,due:due,today:start===now.getTime()});
   }
-  html+='<section class="card section"><div class="card-head"><h3>'+esc(L.weeklyCollection)+'</h3>'
-    +'<span class="head-amt">'+fmt(weekTotal)+' '+esc(L.sar)+'</span></div>'
-    +'<div class="week-bars">'+weekDays.map(function(d){
-      var h=weekMax>0?Math.max(6,Math.round(d.recv/weekMax*88)):6;
-      return '<div class="week-col"><span class="week-val">'+(d.recv>0&&d.recv===weekMax?fmt(d.recv):"")+'</span>'
-        +'<div class="week-bar'+(d.today?" today-bar":"")+'" style="height:'+h+'px" title="'+fmt(d.recv)+' '+esc(L.sar)+'"></div>'
-        +'<span class="week-lbl'+(d.today?" today-lbl":"")+'">'+d.label+'</span></div>';
-    }).join("")+'</div></section>';
+  var sunday=new Date(monday); sunday.setDate(monday.getDate()+6);
+  var weekRange=monday.getDate()+"/"+(monday.getMonth()+1)+" – "+sunday.getDate()+"/"+(sunday.getMonth()+1);
+  function weekChart(title,total,field,max,cls){
+    return '<section class="card section week-chart"><div class="card-head"><h3>'+esc(title)+'</h3>'
+      +'<span class="head-amt">'+fmt(total)+' '+esc(L.sar)+'</span></div>'
+      +'<div class="week-bars">'+weekDays.map(function(d){
+        var amt=d[field], h=max>0?Math.max(6,Math.round(amt/max*88)):6;
+        return '<button class="week-col'+(weekDayOpen===d.key?" sel":"")+'" data-week-day="'+d.key+'" title="'+fmt(amt)+' '+esc(L.sar)+'">'
+          +'<span class="week-val">'+(amt>0?fmt(amt):"")+'</span>'
+          +'<span class="week-bar '+cls+(d.today?" today-bar":"")+'" style="display:block;height:'+h+'px"></span>'
+          +'<span class="week-lbl'+(d.today?" today-lbl":"")+'">'+d.label+'</span>'
+          +'<span class="week-date">'+d.date+'</span></button>';
+      }).join("")+'</div></section>';
+  }
+  html+='<div class="week-nav" style="justify-content:space-between;margin:2px 2px 10px">'
+    +'<button class="week-arrow" id="week-prev" aria-label="Previous week">‹</button>'
+    +'<span class="week-range">'+weekRange+'</span>'
+    +'<button class="week-arrow" id="week-next" aria-label="Next week"'+(weekOffset>=0?" disabled":"")+'>›</button></div>';
+  html+=weekChart(L.weeklyCollection,weekTotal,"recv",weekMax,"");
+  html+=weekChart(L.weeklyDue,dueTotal,"due",dueMax,"due-bar");
+  if(weekDayOpen){
+    var wd=dailyReportsData().filter(function(x){return x.key===weekDayOpen;})[0];
+    html+='<section class="card section" id="week-day-panel"><h3>'+esc(dayLabel(weekDayOpen))+'</h3>';
+    if(wd){
+      html+='<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(wd.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(wd.due)+' '+esc(L.sar)+'</span></div>'
+        +'<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(wd.nRecv))+'</span><span class="r-val">'+fmt(wd.recv)+' '+esc(L.sar)+'</span></div>'
+        +'<div class="report-row"><span class="r-lbl">'+esc(L.cashSell)+' '+esc(L.times(wd.nCash))+'</span><span class="r-val">'+fmt(wd.cash)+' '+esc(L.sar)+'</span></div>'
+        +dayCustomerRows(weekDayOpen);
+    }else{
+      html+='<p class="hint" style="margin:4px 0 6px">'+esc(L.noReportThatDay)+'</p>';
+    }
+    html+='</section>';
+  }
   /* Monthly Summary + Stock Value */
   html+='<div class="sum-duo">'
     +'<section class="card section"><h3>'+esc(L.monthlySummary)+'</h3>'
@@ -4059,6 +4108,8 @@ function settingsView(){
     +(bizArLine()?'<div class="shop-ar" dir="rtl" lang="ar">'+esc(bizArLine())+'</div>':"")
     +(st.phone?'<a class="pill" href="tel:'+esc(String(st.phone).replace(/\s/g,""))+'">'+ic("phone",17)+esc(st.phone)+'</a>':"")
     +'</div></section>';
+  html+=gmailCardHtml();
+  html+=snapshotsHtml();
   html+=personalCardHtml();
   html+='<section class="card set-card"><p class="set-cap">'+esc(L.businessSettings)+'</p>'
     +'<button class="set-row" id="set-profile"><span class="set-ic">'+ic("basket",26)+'</span>'
@@ -4103,8 +4154,6 @@ function settingsView(){
         +'<button class="btn danger block" id="sec-disable">'+esc(L.disableLock)+'</button>'
       : '<button class="lock-btn" id="sec-enable">'+esc(L.enableLock)+'</button>')
     +'</section>';
-  html+=gmailCardHtml();
-  html+=snapshotsHtml();
   html+='<section class="card set-card"><h3 style="margin:0 0 16px;font-size:20px">'+esc(L.defaultLimitTitle)+'</h3>'
     +'<div class="nc-field" style="margin-bottom:0"><label>'+esc(L.defaultLimitLbl)+'</label>'
     +'<input id="set-default-limit" inputmode="decimal" value="'+esc(st.defaultLimit==null?500:st.defaultLimit)+'">'
@@ -4112,7 +4161,7 @@ function settingsView(){
     +'<div style="height:14px"></div><button class="btn primary block" id="set-limit-save">'+esc(L.save)+'</button></section>';
   html+='<section class="card set-card" style="padding:8px"><button class="set-row" id="set-about" style="margin:0">'
     +'<span class="set-ic">ⓘ</span><span class="grow"><span class="s-name">'+esc(L.about)+'</span>'
-    +'<span class="s-sub">'+esc(L.versionLbl)+' 1.0 · '+esc(L.privacyTitle)+'</span></span>'
+    +'<span class="s-sub">'+esc(L.versionLbl)+' 1.5 · '+esc(L.privacyTitle)+'</span></span>'
     +'<span class="chev">›</span></button></section>';
   html+='<p class="set-footer">'+esc(L.appName)+' · '+esc(bizName())+'</p>';
   html+='<p class="set-footer" style="margin-top:-8px">'+esc(L.copyright)+'</p>';
@@ -6380,6 +6429,29 @@ function bindView(){
     render();
   });
   on("daily-report-clear",function(){dailyReportDate="";dailyReportOpen="";render();});
+  on("week-prev",function(){weekOffset--;weekDayOpen="";render();});
+  on("week-next",function(){if(weekOffset<0){weekOffset++;weekDayOpen="";render();}});
+  document.querySelectorAll("[data-week-day]").forEach(function(b){
+    b.onclick=function(){
+      var k=b.getAttribute("data-week-day");
+      weekDayOpen=weekDayOpen===k?"":k;
+      render();
+      if(weekDayOpen){
+        var panel=document.getElementById("week-day-panel");
+        if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    };
+  });
+  document.querySelectorAll(".week-chart").forEach(function(card){
+    var sx=null;
+    card.addEventListener("touchstart",function(ev){sx=ev.changedTouches[0].clientX;},{passive:true});
+    card.addEventListener("touchend",function(ev){
+      if(sx==null)return;
+      var dx=ev.changedTouches[0].clientX-sx; sx=null;
+      if(dx>60){weekOffset--;weekDayOpen="";render();}
+      else if(dx<-60&&weekOffset<0){weekOffset++;weekDayOpen="";render();}
+    },{passive:true});
+  });
   on("daily-report-all",function(){dailyReportShowAll=true;render();});
   document.querySelectorAll("[data-day-folder]").forEach(function(b){
     b.onclick=function(){
@@ -6452,7 +6524,7 @@ function bindView(){
       +'<button class="sheet-x" id="about-close" aria-label="'+esc(L.close)+'">✕</button></div>'
       +'<div class="about-hero"><div class="a-badge">'+ic("basket",38)+'</div>'
       +'<h2>'+esc(L.appName)+'</h2><div class="a-tag">'+esc(L.aboutTagline)+'</div>'
-      +'<div class="a-ver">'+esc(L.versionLbl)+' 1.0 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
+      +'<div class="a-ver">'+esc(L.versionLbl)+' 1.5 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
       +'<div class="about-sec"><p>'+esc(L.aboutIntro)+'</p></div>'
       +'<div class="about-sec"><h4>'+esc(L.aboutFeaturesTitle)+'</h4><ul class="about-list">'+feats+'</ul></div>'
       +'<div class="about-sec"><h4>🔒 '+esc(L.privacyTitle)+'</h4><ul class="about-list priv">'+priv+'</ul></div>'
