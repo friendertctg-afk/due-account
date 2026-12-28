@@ -44,10 +44,10 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     if(window.caches&&caches.open){
       caches.keys().then(function(keys){
         return Promise.all(keys.map(function(k){
-          return k==="due-account-v40"?null:caches.delete(k);
+          return k==="due-account-v41"?null:caches.delete(k);
         }));
       }).catch(function(){});
-      caches.open("due-account-v40").then(function(cache){
+      caches.open("due-account-v41").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -376,6 +376,7 @@ button.week-col{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .week-bar.due-bar{background:linear-gradient(180deg,rgba(255,255,255,.35),var(--red-soft))}
 .week-bar.due-bar.today-bar{background:var(--red)}
 .week-chart{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sar-ic{display:inline-block;width:.89em;height:1em;vertical-align:-.12em;fill:currentColor;margin-inline-end:.18em}
 .week-viewport{overflow:hidden}
 .week-track{display:flex;will-change:transform}
 .week-panel{flex:0 0 100%;min-width:0}
@@ -1277,7 +1278,8 @@ function save(){
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 function r2(n){return Math.round((Number(n)||0)*100)/100;}
 function fmt(n){return r2(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}
+function sarHtml(){return '<svg class="sar-ic" viewBox="0 0 1124.14 1256.39" aria-hidden="true"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg>'+esc(t().sar);}[c];});}
 function parseAmt(v){var n=parseFloat(String(v==null?"":v).replace(/,/g,""));return isFinite(n)?r2(n):null;}
 
 var STR={
@@ -1989,10 +1991,10 @@ function donutHtml(pct,size){
 function todaysReportHtml(){
   var L=t(),tr=todayReportData(),all=allTotals();
   return '<section class="card section"><h3>'+esc(L.todaysReport)+'</h3><div style="height:6px"></div>'
-    +'<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(tr.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(tr.due)+' '+esc(L.sar)+'</span></div>'
-    +'<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(tr.nRecv))+'</span><span class="r-val">'+fmt(tr.recv)+' '+esc(L.sar)+'</span></div>'
-    +'<div class="report-row"><span class="r-lbl">'+esc(L.cashSellToday)+' '+esc(L.times(tr.nCash))+'</span><span class="r-val">'+fmt(tr.cash)+' '+esc(L.sar)+'</span></div>'
-    +'<div class="report-row total"><span class="r-lbl">'+esc(L.totalDue)+'</span><span class="r-val">'+fmt(Math.max(0,all.balance))+' '+esc(L.sar)+'</span></div></section>';
+    +'<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(tr.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(tr.due)+' '+sarHtml()+'</span></div>'
+    +'<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(tr.nRecv))+'</span><span class="r-val">'+fmt(tr.recv)+' '+sarHtml()+'</span></div>'
+    +'<div class="report-row"><span class="r-lbl">'+esc(L.cashSellToday)+' '+esc(L.times(tr.nCash))+'</span><span class="r-val">'+fmt(tr.cash)+' '+sarHtml()+'</span></div>'
+    +'<div class="report-row total"><span class="r-lbl">'+esc(L.totalDue)+'</span><span class="r-val">'+fmt(Math.max(0,all.balance))+' '+sarHtml()+'</span></div></section>';
 }
 /* ============ daily reports folder (Summary) ============
    Each day's report is built from that day's own saved entries, so every
@@ -2088,11 +2090,11 @@ function dailyReportsHtml(){
       var body="";
       if(open){
         body='<div class="day-body">'
-          +'<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(d.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(d.due)+' '+esc(L.sar)+'</span></div>'
-          +'<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(d.nRecv))+'</span><span class="r-val">'+fmt(d.recv)+' '+esc(L.sar)+'</span></div>'
-          +'<div class="report-row"><span class="r-lbl">'+esc(L.cashSell)+' '+esc(L.times(d.nCash))+'</span><span class="r-val">'+fmt(d.cash)+' '+esc(L.sar)+'</span></div>'
-          +'<div class="report-row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:13px"><span class="r-lbl">'+esc(L.prevDayTotalDue)+'</span><span class="r-val">'+fmt(Math.max(0,d.prevClosing||0))+' '+esc(L.sar)+'</span></div>'
-          +'<div class="report-row total" style="border-top:0;margin-top:0;padding-top:9px"><span class="r-lbl">'+esc(L.dayEndTotalDue)+'</span><span class="r-val">'+fmt(Math.max(0,d.closing))+' '+esc(L.sar)+'</span></div>'
+          +'<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(d.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(d.due)+' '+sarHtml()+'</span></div>'
+          +'<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(d.nRecv))+'</span><span class="r-val">'+fmt(d.recv)+' '+sarHtml()+'</span></div>'
+          +'<div class="report-row"><span class="r-lbl">'+esc(L.cashSell)+' '+esc(L.times(d.nCash))+'</span><span class="r-val">'+fmt(d.cash)+' '+sarHtml()+'</span></div>'
+          +'<div class="report-row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:13px"><span class="r-lbl">'+esc(L.prevDayTotalDue)+'</span><span class="r-val">'+fmt(Math.max(0,d.prevClosing||0))+' '+sarHtml()+'</span></div>'
+          +'<div class="report-row total" style="border-top:0;margin-top:0;padding-top:9px"><span class="r-lbl">'+esc(L.dayEndTotalDue)+'</span><span class="r-val">'+fmt(Math.max(0,d.closing))+' '+sarHtml()+'</span></div>'
           +dayCustomerRows(d.key)
           +'</div>';
       }
@@ -2100,7 +2102,7 @@ function dailyReportsHtml(){
         +'<button class="day-folder-head" data-day-folder="'+d.key+'" aria-expanded="'+(open?"true":"false")+'">'
         +'<span class="day-ic">'+ic("folder",25)+'</span>'
         +'<span class="grow"><span class="day-title" style="display:block">'+esc(dayLabel(d.key))+'</span>'
-        +'<span class="day-meta" style="display:block">'+esc(meta.join(" · "))+' '+esc(L.sar)+'</span></span>'
+        +'<span class="day-meta" style="display:block">'+esc(meta.join(" · "))+' '+sarHtml()+'</span></span>'
         +'<span class="day-chev">▾</span></button>'+body+'</div>';
     }).join("");
     if(!dailyReportShowAll&&!dailyReportDate&&shown.length>31){
@@ -3351,10 +3353,10 @@ function customerRow(c){
   var limitHtml="";
   if(effLimit>0){
     limitHtml='<span class="cc-limit'+(isOver?" over":"")+'">'+(isOver?"⚠ ":"")
-      +esc(L.limit)+": "+fmt(effLimit)+" "+esc(L.sar)
+      +esc(L.limit)+": "+fmt(effLimit)+" "+sarHtml()
       +" ("+esc(ownLimit?L.ownLimit:L.defaultLimit)+") · "
-      +(isOver?fmt(overAmt)+" "+esc(L.sar)+" "+esc(L.overLbl)
-              :fmt(r2(effLimit-tot.balance))+" "+esc(L.sar)+" "+esc(L.leftLbl))
+      +(isOver?fmt(overAmt)+" "+sarHtml()+" "+esc(L.overLbl)
+              :fmt(r2(effLimit-tot.balance))+" "+sarHtml()+" "+esc(L.leftLbl))
       +'</span>';
   }
   return '<div class="card cust-card">'
@@ -3381,7 +3383,7 @@ function entryRow(e,showCustomer){
   return '<button class="row-item" data-entry-customer="'+esc(e.customerId)+'">'
     +'<span class="cavatar" style="background:'+(isDue?"var(--red-soft)":"var(--green-soft)")+';color:'+(isDue?"var(--red)":"var(--green)")+'">'+ic(isDue?"cart":"check",21)+'</span>'
     +'<span class="grow"><span class="name">'+esc(title)+'</span><span class="meta" style="display:block">'+esc(meta)+'</span></span>'
-    +'<span class="bal '+(isDue?"due":"clear")+'">'+(isDue?"+":"−")+fmt(e.amount)+'<small>'+esc(isDue?L.dueSell:L.receive)+' · '+esc(L.sar)+'</small></span></button>';
+    +'<span class="bal '+(isDue?"due":"clear")+'">'+(isDue?"+":"−")+fmt(e.amount)+'<small>'+esc(isDue?L.dueSell:L.receive)+' · '+sarHtml()+'</small></span></button>';
 }
 function homeView(){
   var L=t(), all=allTotals(), today=todayTotals(), open=shopOpen();
@@ -3398,13 +3400,13 @@ function homeView(){
   html+=dateCardHtml();
   html+='<div class="stats">'
     +'<section class="card stat"><div class="label">'+ic("eye",19)+esc(L.totalDue)+'</div>'
-    +'<div class="amount">'+fmt(Math.max(0,all.balance))+' <small>'+esc(L.sar)+'</small></div>'
+    +'<div class="amount">'+fmt(Math.max(0,all.balance))+' <small>'+sarHtml()+'</small></div>'
     +'<div class="note">'+esc(L.totalWithDues(S.customers.length,all.withDues))+'</div>'+gaugeHtml(all.collected)+'</section>'
     +'<section class="card stat"><div class="label"><span style="background:var(--card-solid);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:var(--green)">'+ic("clock",20)+'</span></div>'
     +'<div class="note" style="margin-top:8px;font-weight:600">'+esc(L.todaysDue)+'</div>'
-    +'<div class="amount">'+fmt(today.due)+' <small>'+esc(L.sar)+'</small></div>'
+    +'<div class="amount">'+fmt(today.due)+' <small>'+sarHtml()+'</small></div>'
     +'<div class="note">'+esc(L.duesToday(today.nDue))+'</div>'
-    +'<div class="paid">'+esc(L.paymentsToday)+'<b>'+fmt(today.recv)+' '+esc(L.sar)+'</b></div></section>'
+    +'<div class="paid">'+esc(L.paymentsToday)+'<b>'+fmt(today.recv)+' '+sarHtml()+'</b></div></section>'
     +'</div>';
   html+='<div class="tiles">'
     +'<button class="tile" data-go="transactions"><span class="tic">'+ic("list",28)+'</span>'+esc(L.transactions)+'</button>'
@@ -3419,13 +3421,13 @@ function homeView(){
       +'<div style="height:12px"></div>'
       +'<button class="btn primary block" id="home-add">+ '+esc(L.addCustomer)+'</button></section>';
   }else if(all.withDues>0){
-    html+='<button class="btn block" id="home-dues" style="margin-bottom:16px">'+ic("users",19)+esc(L.customersDueBtn)+' · '+all.withDues+' · '+fmt(Math.max(0,all.balance))+' '+esc(L.sar)+'</button>';
+    html+='<button class="btn block" id="home-dues" style="margin-bottom:16px">'+ic("users",19)+esc(L.customersDueBtn)+' · '+all.withDues+' · '+fmt(Math.max(0,all.balance))+' '+sarHtml()+'</button>';
   }
   html+='<section class="card section"><h3>'+esc(L.overview)+'</h3><div style="height:8px"></div>'
     +'<div class="overview-flex">'+donutHtml(all.collected,132)
     +'<div class="ov-lines">'
-    +'<div class="ov-line"><span class="dotc" style="background:var(--green)"></span><span class="ov-lbl">'+esc(L.collected)+'</span><span class="ov-val">'+fmt(all.recv)+' '+esc(L.sar)+'</span></div>'
-    +'<div class="ov-line"><span class="dotc" style="background:#d9c08a"></span><span class="ov-lbl">'+esc(L.due)+'</span><span class="ov-val">'+fmt(Math.max(0,all.balance))+' '+esc(L.sar)+'</span></div>'
+    +'<div class="ov-line"><span class="dotc" style="background:var(--green)"></span><span class="ov-lbl">'+esc(L.collected)+'</span><span class="ov-val">'+fmt(all.recv)+' '+sarHtml()+'</span></div>'
+    +'<div class="ov-line"><span class="dotc" style="background:#d9c08a"></span><span class="ov-lbl">'+esc(L.due)+'</span><span class="ov-val">'+fmt(Math.max(0,all.balance))+' '+sarHtml()+'</span></div>'
     +'<div class="ov-sep"></div>'
     +'<div class="ov-line"><span class="ov-lbl">'+esc(L.customers)+'</span><span class="ov-val">'+S.customers.length+'</span></div>'
     +'<div class="ov-line"><span class="ov-lbl">'+esc(L.customersDueTitle)+'</span><span class="ov-val">'+all.withDues+'</span></div>'
@@ -3471,7 +3473,7 @@ function customersView(){
     +'<button class="cs-btn" data-go="transactions">'+ic("list",18)+esc(L.transactions)+'</button>'
     +'<button class="cs-btn" id="custs-cash">'+ic("cart",18)+esc(L.cashSell)+'</button>'
     +'<div class="cs-total"><span class="t-lbl">'+esc(L.totalDue)+':</span>'
-    +'<span class="t-val">'+fmt(Math.max(0,all.balance))+' '+esc(L.sar)+'</span></div></div>';
+    +'<span class="t-val">'+fmt(Math.max(0,all.balance))+' '+sarHtml()+'</span></div></div>';
   return html;
 }
 function categorySheet(){
@@ -3547,13 +3549,13 @@ function customerView(id){
     +'</div>'
     +'<button class="icon-btn cust-menu" id="cust-more" aria-label="'+esc(L.more)+'">'+ic("dots",22)+'</button></div>';
   html+='<section class="card cust-balance"><div class="lbl">'+esc(dueLbl)+'</div>'
-    +'<div class="big '+balCls+'">'+fmt(Math.abs(tot.balance))+' <small>'+esc(L.sar)+'</small></div>'
+    +'<div class="big '+balCls+'">'+fmt(Math.abs(tot.balance))+' <small>'+sarHtml()+'</small></div>'
     +'<div class="bline brow"><span>'+esc(L.previous)+': '+fmt(prevBal)+'</span>'
     +'<span>'+esc(L.totalCreditTaken)+': '+fmt(tot.due)+'</span></div>'
     +'<div class="bline brow"><span>'+esc(L.totalPaidLbl)+': '+fmt(tot.recv)+'</span>'
     +'<span>'+esc(L.entriesCount(entryCount))+'</span></div>'
-    +(limitVal>0?'<div class="limit-txt">'+esc(L.limit)+': '+fmt(limitVal)+' '+esc(L.sar)
-    +' ('+esc(ownLimit?L.ownLimit:L.defaultLimit)+') · '+(leftAmt<0?fmt(-leftAmt)+' '+esc(L.sar)+' '+esc(L.overLbl):fmt(leftAmt)+' '+esc(L.sar)+' '+esc(L.leftLbl))
+    +(limitVal>0?'<div class="limit-txt">'+esc(L.limit)+': '+fmt(limitVal)+' '+sarHtml()
+    +' ('+esc(ownLimit?L.ownLimit:L.defaultLimit)+') · '+(leftAmt<0?fmt(-leftAmt)+' '+sarHtml()+' '+esc(L.overLbl):fmt(leftAmt)+' '+sarHtml()+' '+esc(L.leftLbl))
     +(tot.balance>=limitVal?' <span class="badge">'+esc(L.overLimit)+'</span>':"")+'</div>'
     +'<div class="limit-grad"><i style="width:'+limitPct+'%;'+(tot.balance>=limitVal?'background:#a80f0f':'background-size:'+(limitPct>0?Math.round(10000/limitPct):100)+'% 100%')+'"></i></div>':"")
     +'</section>';
@@ -3775,9 +3777,9 @@ function statementView(id){
     +'<table><thead><tr><th>'+esc(L.date)+'</th><th>'+esc(L.receive)+'</th><th>'+esc(L.dueSell)+'</th><th>'+esc(L.balance)+'</th></tr></thead>'
     +'<tbody>'+rows+'</tbody>'
     +'<tfoot><tr><td><b>'+esc(L.balance)+'</b></td><td><b>'+fmt(tot.recv)+'</b></td><td><b>'+fmt(tot.due)+'</b></td><td><b>'+fmt(tot.balance)+'</b></td></tr></tfoot></table>'
-    +'<div class="stmt-totals"><span>'+esc(L.totalReceive)+': <b>'+fmt(tot.recv)+' '+esc(L.sar)+'</b></span>'
-    +'<span>'+esc(L.totalDueSell)+': <b>'+fmt(tot.due)+' '+esc(L.sar)+'</b></span>'
-    +'<span>'+esc(L.balance)+': <b>'+fmt(tot.balance)+' '+esc(L.sar)+'</b></span></div></section>'
+    +'<div class="stmt-totals"><span>'+esc(L.totalReceive)+': <b>'+fmt(tot.recv)+' '+sarHtml()+'</b></span>'
+    +'<span>'+esc(L.totalDueSell)+': <b>'+fmt(tot.due)+' '+sarHtml()+'</b></span>'
+    +'<span>'+esc(L.balance)+': <b>'+fmt(tot.balance)+' '+sarHtml()+'</b></span></div></section>'
     +'<div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">'
     +'<button class="btn" id="stmt-image">'+ic("download",18)+esc(L.saveImage)+'</button>'
     +'<button class="btn" id="stmt-pdf">'+ic("download",18)+esc(L.savePdf)+'</button>'
@@ -3803,7 +3805,7 @@ function stockView(){
   html+='<div class="search-wrap"><span class="sicon">'+ic("search",21)+'</span>'
     +'<input id="stock-search" placeholder="'+esc(L.searchStock)+'" value="'+esc(stockSearch)+'"></div>';
   html+='<section class="card stock-value-card"><div class="sv-lbl">'+ic("box",20)+esc(L.totalStockValue)+'</div>'
-    +'<div class="sv-big">'+fmt(totalStockValue())+' <small>'+esc(L.sar)+'</small></div>'
+    +'<div class="sv-big">'+fmt(totalStockValue())+' <small>'+sarHtml()+'</small></div>'
     +'<div class="sv-note">'+esc(L.stockCount(S.stock.length))+' · '+esc(L.totalPieces(totalStockPieces()))+'</div></section>';
   html+='<div class="stock-filters">'
     +[["all",L.all],["low",L.lowStock+" ("+low+")"],["fast",L.fastMoving]].map(function(f){
@@ -3825,9 +3827,9 @@ function stockView(){
         +(isLow?'<span class="badge">'+esc(L.lowStock)+'</span>':'<span class="badge ok">'+esc(L.inStock)+'</span>')
         +'<span class="meta" style="display:block">'+esc(p.qty)+' '+esc(unitLbl)
         +(stockPieces(p)>1?" · "+esc(stockPieces(p))+" "+esc(L.piece)+" · "+esc(L.totalPieces((Number(p.qty)||0)*stockPieces(p))):"")
-        +'<br>'+esc(L.sellingPerPiece)+': '+fmt(p.price)+' '+esc(L.sar)
-        +(Number(p.purchase)>0?" · "+fmt(stockUnitCost(p)/stockPieces(p))+" "+esc(L.sar)+" "+esc(L.costPerPiece):"")
-        +'<br>'+esc(L.stockValue)+': <b>'+fmt(stockValueOf(p))+' '+esc(L.sar)+'</b>'
+        +'<br>'+esc(L.sellingPerPiece)+': '+fmt(p.price)+' '+sarHtml()
+        +(Number(p.purchase)>0?" · "+fmt(stockUnitCost(p)/stockPieces(p))+" "+sarHtml()+" "+esc(L.costPerPiece):"")
+        +'<br>'+esc(L.stockValue)+': <b>'+fmt(stockValueOf(p))+' '+sarHtml()+'</b>'
         +(sold>0?" · "+esc(L.soldTimes(sold)):"")
         +'</span></button>'
         +'<span class="qty-ctrl"><button data-qty="-1" data-pid="'+esc(p.id)+'" aria-label="-">−</button>'
@@ -3858,18 +3860,18 @@ function summaryView(){
     +'<button class="sum-pill" id="home-add-screen">'+esc(L.addToHomeScreen)+'</button>'
     +'</div>'
     +'<section class="card sum-total"><div class="st-lbl">👁 '+esc(L.totalDue)+'</div>'
-    +'<div class="st-big">'+fmt(Math.max(0,all.balance))+' <small>'+esc(L.sar)+'</small></div>'
+    +'<div class="st-big">'+fmt(Math.max(0,all.balance))+' <small>'+sarHtml()+'</small></div>'
     +'<div class="st-chips"><span class="st-chip">'+(pctChange>0?"▲ ":"▼ ")+Math.abs(pctChange)+'% '+esc(L.vsMonthStart)+'</span>'
     +'<span class="st-chip">'+esc(L.pendingCustomers(all.withDues))+'</span></div></section>'
     +'<div class="sum-trio">'
     +'<section class="card sum-mini"><div class="sm-lbl">🕐 '+esc(L.todaysDue)+'</div>'
-    +'<div class="sm-amt" style="color:var(--red)">'+fmt(tr.due)+' <small>'+esc(L.sar)+'</small></div>'
+    +'<div class="sm-amt" style="color:var(--red)">'+fmt(tr.due)+' <small>'+sarHtml()+'</small></div>'
     +'<div class="sm-times">'+esc(L.timesPlain(tr.nDue))+'</div></section>'
     +'<section class="card sum-mini"><div class="sm-lbl">👁 '+esc(L.paymentsReceivedToday)+'</div>'
-    +'<div class="sm-amt">'+fmt(tr.recv)+' <small>'+esc(L.sar)+'</small></div>'
+    +'<div class="sm-amt">'+fmt(tr.recv)+' <small>'+sarHtml()+'</small></div>'
     +'<div class="sm-times">'+esc(L.timesPlain(tr.nRecv))+'</div></section>'
     +'<button class="card sum-mini" id="sum-cash" style="text-align:start"><span class="sm-lbl">🛒 '+esc(L.cashSell)+'</span>'
-    +'<span class="sm-amt">'+fmt(tr.cash)+' <small>'+esc(L.sar)+'</small></span>'
+    +'<span class="sm-amt">'+fmt(tr.cash)+' <small>'+sarHtml()+'</small></span>'
     +'<span class="sm-times">'+esc(L.timesPlain(tr.nCash))+'</span></button>'
     +'</div>';
   /* Weekly Due (top) + Weekly Collection (below) — Mon..Sun.
@@ -3904,7 +3906,7 @@ function summaryView(){
     var wd=weekData(off), max=wd.maxes[field];
     return '<div class="week-panel"><div class="week-bars">'+wd.days.map(function(d){
         var amt=d[field], h=max>0?Math.max(6,Math.round(amt/max*88)):6;
-        return '<button class="week-col'+(weekDayOpen===d.key&&weekDayKind===field?" sel":"")+'" data-week-day="'+d.key+'" data-week-kind="'+field+'" title="'+fmt(amt)+' '+esc(L.sar)+'">'
+        return '<button class="week-col'+(weekDayOpen===d.key&&weekDayKind===field?" sel":"")+'" data-week-day="'+d.key+'" data-week-kind="'+field+'" title="'+fmt(amt)+' SAR">'
           +'<span class="week-val">'+(amt>0?fmt(amt):"")+'</span>'
           +'<span class="week-bar '+cls+(d.today?" today-bar":"")+'" style="display:block;height:'+h+'px"></span>'
           +'<span class="week-lbl'+(d.today?" today-lbl":"")+'">'+d.label+'</span>'
@@ -3915,7 +3917,7 @@ function summaryView(){
     var off=weekOffsets[field], wd=weekData(off);
     return '<section class="card section week-chart" data-week-chart="'+field+'">'
       +'<div class="card-head"><h3>'+esc(title)+'</h3>'
-      +'<span class="head-amt">'+fmt(wd.totals[field])+' '+esc(L.sar)+'</span></div>'
+      +'<span class="head-amt">'+fmt(wd.totals[field])+' '+sarHtml()+'</span></div>'
       +'<div style="text-align:center;margin:2px 0 4px">'
       +'<span class="week-range">'+wd.range+'</span>'
       +'</div>'
@@ -3931,9 +3933,9 @@ function summaryView(){
     html+='<section class="card section" id="week-day-panel"><h3>'+esc(dayLabel(weekDayOpen))+'</h3>';
     if(wd){
       if(weekDayKind==="due"){
-        html+='<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(wd.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(wd.due)+' '+esc(L.sar)+'</span></div>';
+        html+='<div class="report-row"><span class="r-lbl">'+esc(L.dueSell)+' '+esc(L.times(wd.nDue))+'</span><span class="r-val" style="color:var(--red)">'+fmt(wd.due)+' '+sarHtml()+'</span></div>';
       }else{
-        html+='<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(wd.nRecv))+'</span><span class="r-val">'+fmt(wd.recv)+' '+esc(L.sar)+'</span></div>';
+        html+='<div class="report-row"><span class="r-lbl">'+esc(L.paymentsReceived)+' '+esc(L.times(wd.nRecv))+'</span><span class="r-val">'+fmt(wd.recv)+' '+sarHtml()+'</span></div>';
       }
       html+=dayCustomerRows(weekDayOpen,weekDayKind);
     }else{
@@ -3946,13 +3948,13 @@ function summaryView(){
     +'<section class="card section"><h3>'+esc(L.monthlySummary)+'</h3>'
     +'<div class="month-donut">'+donutHtml(month.collected,112)+'</div>'
     +'<p class="month-note">'+esc(L.monthlyCollectedNote)+'</p>'
-    +'<div class="month-line"><span class="m-lbl">'+esc(L.collected)+'</span><span class="m-val" style="color:var(--green)">'+fmt(month.recv)+' '+esc(L.sar)+'</span></div>'
-    +'<div class="month-line"><span class="m-lbl">'+esc(L.dueSell)+'</span><span class="m-val" style="color:var(--red)">'+fmt(month.due)+' '+esc(L.sar)+'</span></div>'
+    +'<div class="month-line"><span class="m-lbl">'+esc(L.collected)+'</span><span class="m-val" style="color:var(--green)">'+fmt(month.recv)+' '+sarHtml()+'</span></div>'
+    +'<div class="month-line"><span class="m-lbl">'+esc(L.dueSell)+'</span><span class="m-val" style="color:var(--red)">'+fmt(month.due)+' '+sarHtml()+'</span></div>'
     +'</section>'
     +'<button class="card section" data-go="stock" style="text-align:start;width:100%">'
     +'<span class="stock-ic">'+ic("box",27)+'</span>'
     +'<span style="display:block;color:var(--dim);font-weight:700;font-size:16.5px">'+esc(L.stockValue)+'</span>'
-    +'<span class="stock-big" style="display:block">'+fmt(stockValue)+' <small>'+esc(L.sar)+'</small></span>'
+    +'<span class="stock-big" style="display:block">'+fmt(stockValue)+' <small>'+sarHtml()+'</small></span>'
     +'<span style="display:block;color:var(--dim);font-size:15px;margin-top:3px">'+esc(L.itemsInStock(S.stock.length))+'</span>'
     +'</button></div>';
   /* Top Due Customers */
@@ -3964,7 +3966,7 @@ function summaryView(){
     html+=debtors.map(function(x){
       return '<button class="topdue-row" data-customer="'+esc(x.c.id)+'" style="display:block;width:100%;text-align:start">'
         +'<span class="topdue-top"><span class="topdue-name">'+esc(custName(x.c))+'</span>'
-        +'<span class="topdue-amt">'+fmt(x.bal)+' <small>'+esc(L.sar)+'</small></span></span>'
+        +'<span class="topdue-amt">'+fmt(x.bal)+' <small>'+sarHtml()+'</small></span></span>'
         +'<span class="topdue-track" style="display:block"><span class="topdue-fill" style="display:block;width:'+Math.max(4,Math.round(x.bal/topMax*100))+'%"></span></span></button>';
     }).join("");
   }else{
@@ -3993,7 +3995,7 @@ function summaryView(){
       }
       return '<div class="days-row"><button class="grow" data-customer="'+esc(x.c.id)+'" style="text-align:start;min-width:0">'
         +'<span class="topdue-name" style="display:block">'+esc(custName(x.c))+'</span>'
-        +'<span style="display:block;color:var(--dim);font-size:14.5px;margin-top:2px">'+esc(when)+' · '+fmt(x.bal)+' '+esc(L.sar)+'</span></button>'
+        +'<span style="display:block;color:var(--dim);font-size:14.5px;margin-top:2px">'+esc(when)+' · '+fmt(x.bal)+' '+sarHtml()+'</span></button>'
         +(wa?'<a class="wa-circle" target="_blank" rel="noopener" aria-label="'+esc(L.whatsapp)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent(dueReminderText(x.c))+'">'+ic("wa",26)+'</a>':"")
         +'</div>';
     }).join("");
@@ -4051,7 +4053,7 @@ function transactionsView(){
       return '<div class="row-item"><span class="cavatar" style="background:var(--blue-soft);color:var(--blue)">'+ic("receipt",21)+'</span>'
         +'<span class="grow"><span class="name">'+esc(cs.customerName||L.cashSaleLabel)+'</span>'
         +'<span class="meta" style="display:block">'+esc(fmtDate(cs.ts))+(cs.item?" · "+esc(cs.item):"")+'</span></span>'
-        +'<span class="bal" style="color:var(--blue)">'+fmt(cs.amount)+'<small>'+esc(L.cashSell)+' · '+esc(L.sar)+'</small></span></div>';
+        +'<span class="bal" style="color:var(--blue)">'+fmt(cs.amount)+'<small>'+esc(L.cashSell)+' · '+sarHtml()+'</small></span></div>';
     }).join("")+'</section>';
   }
   return html;
@@ -4075,7 +4077,7 @@ function invoiceView(){
         +'<span class="cavatar" style="background:var(--gold-soft);color:var(--gold)">'+ic("receipt",21)+'</span>'
         +'<span class="grow"><span class="name">'+esc(L.invoiceNo)+' #'+esc(inv.no)+' · '+esc(inv.customerName||"—")+'</span>'
         +'<span class="meta" style="display:block">'+esc(fmtDate(inv.ts))+'</span></span>'
-        +'<span class="bal '+(due>0.004?"due":"clear")+'">'+fmt(total)+'<small>'+(due>0.004?esc(L.dueLeft)+' '+fmt(due):esc(L.settled))+' · '+esc(L.sar)+'</small></span></button>';
+        +'<span class="bal '+(due>0.004?"due":"clear")+'">'+fmt(total)+'<small>'+(due>0.004?esc(L.dueLeft)+' '+fmt(due):esc(L.settled))+' · '+sarHtml()+'</small></span></button>';
     }).join("")+'</section>';
   }
   return html;
@@ -4100,9 +4102,9 @@ function invoiceDetailView(id){
     +'<table><thead><tr><th>'+esc(L.itemName)+'</th><th>'+esc(L.qty)+'</th><th>'+esc(L.price)+'</th><th>'+esc(L.total)+'</th></tr></thead>'
     +'<tbody>'+rows+'</tbody></table>'
     +'<div class="stmt-totals">'
-    +'<span>'+esc(L.total)+': <b>'+fmt(total)+' '+esc(L.sar)+'</b></span>'
-    +'<span>'+esc(L.paid)+': <b>'+fmt(paid)+' '+esc(L.sar)+'</b></span>'
-    +'<span>'+esc(L.dueLeft)+': <b>'+fmt(due)+' '+esc(L.sar)+'</b></span></div></section>'
+    +'<span>'+esc(L.total)+': <b>'+fmt(total)+' '+sarHtml()+'</b></span>'
+    +'<span>'+esc(L.paid)+': <b>'+fmt(paid)+' '+sarHtml()+'</b></span>'
+    +'<span>'+esc(L.dueLeft)+': <b>'+fmt(due)+' '+sarHtml()+'</b></span></div></section>'
     +'<div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">'
     +'<button class="btn primary" id="inv-print">'+ic("print",19)+esc(L.printBtn)+'</button>'
     +'<button class="btn" id="inv-share">'+ic("share",19)+esc(L.shareStatement)+'</button>'
@@ -4136,9 +4138,9 @@ function settingsView(){
     +'<button class="set-row" id="set-profile"><span class="set-ic">'+ic("basket",26)+'</span>'
     +'<span class="grow"><span class="s-name">'+esc(L.businessProfile)+'</span>'
     +'<span class="s-sub">'+esc(bizName())+'</span></span><span class="chev">›</span></button>'
-    +'<button class="set-row" id="set-currency"><span class="set-ic">'+esc(L.sar)+'</span>'
+    +'<button class="set-row" id="set-currency"><span class="set-ic">'+sarHtml()+'</span>'
     +'<span class="grow"><span class="s-name">'+esc(L.currencyReceipt)+'</span>'
-    +'<span class="s-sub">'+esc(L.sar)+'</span></span><span class="chev">›</span></button>'
+    +'<span class="s-sub">'+sarHtml()+'</span></span><span class="chev">›</span></button>'
     +'<div class="set-row"><span class="set-ic">'+ic("bell",26)+'</span>'
     +'<span class="grow"><span class="s-name">'+esc(L.notifications)+'</span>'
     +'<span class="s-sub">'+esc(L.notifSub)+'</span></span>'
@@ -4182,7 +4184,7 @@ function settingsView(){
     +'<div style="height:14px"></div><button class="btn primary block" id="set-limit-save">'+esc(L.save)+'</button></section>';
   html+='<section class="card set-card" style="padding:8px"><button class="set-row" id="set-about" style="margin:0">'
     +'<span class="set-ic">ⓘ</span><span class="grow"><span class="s-name">'+esc(L.about)+'</span>'
-    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.2 · '+esc(L.privacyTitle)+'</span></span>'
+    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.3 · '+esc(L.privacyTitle)+'</span></span>'
     +'<span class="chev">›</span></button></section>';
   html+='<p class="set-footer">'+esc(L.appName)+' · '+esc(bizName())+'</p>';
   html+='<p class="set-footer" style="margin-top:-8px">'+esc(L.copyright)+'</p>';
@@ -4391,14 +4393,14 @@ function entryForm(customer,kind,existing){
     var paid=paidEl?(parseAmt(paidEl.value)||0):0;
     if(isDue&&!existing){
       var due=r2(sale-paid);
-      box.innerHTML='<div class="r"><span>'+esc(L.dueSell)+'</span><b>'+fmt(sale)+' '+esc(L.sar)+'</b></div>'
-        +'<div class="r"><span>− '+esc(L.paidNowLbl.replace(/ \(.*\)$/,""))+'</span><b style="color:var(--green)">'+fmt(paid)+' '+esc(L.sar)+'</b></div>'
-        +'<div class="r total"><span>'+esc(L.dueAuto)+'</span><b>'+fmt(Math.max(0,due))+' '+esc(L.sar)+'</b></div>'
+      box.innerHTML='<div class="r"><span>'+esc(L.dueSell)+'</span><b>'+fmt(sale)+' '+sarHtml()+'</b></div>'
+        +'<div class="r"><span>− '+esc(L.paidNowLbl.replace(/ \(.*\)$/,""))+'</span><b style="color:var(--green)">'+fmt(paid)+' '+sarHtml()+'</b></div>'
+        +'<div class="r total"><span>'+esc(L.dueAuto)+'</span><b>'+fmt(Math.max(0,due))+' '+sarHtml()+'</b></div>'
         +(sale>0&&due===0?'<div class="r"><span>'+esc(L.fullyPaid)+'</span></div>':"")
-        +'<div class="r"><span style="color:var(--dim)">'+esc(L.balanceAfterSale)+'</span><b>'+fmt(r2(balNow+Math.max(0,due)))+' '+esc(L.sar)+'</b></div>';
+        +'<div class="r"><span style="color:var(--dim)">'+esc(L.balanceAfterSale)+'</span><b>'+fmt(r2(balNow+Math.max(0,due)))+' '+sarHtml()+'</b></div>';
     }else{
       var nb=r2(balNow+(isDue?sale:-sale)-(existing?(existing.type==="due"?Number(existing.amount):-Number(existing.amount)):0));
-      box.innerHTML='<div class="r total"><span>'+esc(L.newBalance)+'</span><b>'+fmt(nb)+' '+esc(L.sar)+'</b></div>';
+      box.innerHTML='<div class="r total"><span>'+esc(L.newBalance)+'</span><b>'+fmt(nb)+' '+sarHtml()+'</b></div>';
     }
   }
   ["ef-amount","ef-paid"].forEach(function(id){
@@ -4563,7 +4565,7 @@ function customerPhotoSheet(c){
 }
 function entryMenu(entry,customer){
   var L=t();
-  openSheet('<h3>'+esc(entry.type==="due"?L.dueSell:L.receive)+' · '+fmt(entry.amount)+' '+esc(L.sar)+'</h3>'
+  openSheet('<h3>'+esc(entry.type==="due"?L.dueSell:L.receive)+' · '+fmt(entry.amount)+' '+sarHtml()+'</h3>'
     +'<p class="sub">'+esc(fmtDate(entry.ts))+(itemLabel(entry)?" · "+esc(itemLabel(entry)):"")+'</p>'
     +(entry.bill?'<button class="menu-item" id="em-bill"><span class="mic">'+ic("receipt",20)+'</span>'+esc(L.viewBill)+(entry.billName?" · "+esc(entry.billName):"")+'</button>':"")
     +'<button class="menu-item" id="em-edit"><span class="mic">'+ic("edit",20)+'</span>'+esc(L.editEntry)+'</button>'
@@ -4817,7 +4819,7 @@ function shareText(text){
 function notificationsSheet(){
   var L=t(), all=allTotals(), low=lowStockItems();
   var body="";
-  if(all.withDues>0)body+='<button class="menu-item" id="nt-customers"><span class="mic">'+ic("users",20)+'</span>'+esc(L.customersDueAlert(all.withDues))+' · '+fmt(Math.max(0,all.balance))+' '+esc(L.sar)+'</button>';
+  if(all.withDues>0)body+='<button class="menu-item" id="nt-customers"><span class="mic">'+ic("users",20)+'</span>'+esc(L.customersDueAlert(all.withDues))+' · '+fmt(Math.max(0,all.balance))+' '+sarHtml()+'</button>';
   if(low.length)body+='<button class="menu-item" id="nt-stock"><span class="mic">'+ic("box",20)+'</span>'+esc(L.lowStockAlert(low.length))+': '+esc(low.map(function(p){return p.name;}).join(", "))+'</button>';
   if(!body)body='<p class="sub">'+esc(L.noAlerts)+'</p>';
   openSheet('<h3>'+esc(L.notifications)+'</h3>'+body
@@ -4876,9 +4878,9 @@ function productForm(existing){
         price=parseAmt(val("pf-price"))||0, pieces=piecesVal();
     var unitCost=buy>0?buy:pieces*price;
     var box=document.getElementById("pf-calc");
-    box.innerHTML='<div class="r"><span>'+esc(L.totalPieces(qty*pieces))+'</span><b>'+fmt(price)+' '+esc(L.sar)+' '+esc(L.perPiece)+'</b></div>'
-      +(buy>0?'<div class="r"><span>'+esc(L.costPerPiece)+'</span><b>'+fmt(buy/pieces)+' '+esc(L.sar)+'</b></div>':"")
-      +'<div class="r total"><span>'+esc(L.stockValue)+'</span><b>'+fmt(qty*unitCost)+' '+esc(L.sar)+'</b></div>';
+    box.innerHTML='<div class="r"><span>'+esc(L.totalPieces(qty*pieces))+'</span><b>'+fmt(price)+' '+sarHtml()+' '+esc(L.perPiece)+'</b></div>'
+      +(buy>0?'<div class="r"><span>'+esc(L.costPerPiece)+'</span><b>'+fmt(buy/pieces)+' '+sarHtml()+'</b></div>':"")
+      +'<div class="r total"><span>'+esc(L.stockValue)+'</span><b>'+fmt(qty*unitCost)+' '+sarHtml()+'</b></div>';
   }
   ["pf-qty","pf-purchase","pf-price","pf-pieces"].forEach(function(id){
     document.getElementById(id).addEventListener("input",updateCalc);
@@ -4940,9 +4942,9 @@ function invoiceForm(prefill){
     var total=r2(rows.reduce(function(s,r){return s+(parseFloat(r.qty)||0)*(parseFloat(r.price)||0);},0));
     var paid=parseAmt(val("inv-paid"))||0;
     document.getElementById("inv-calc").innerHTML=
-      '<div class="r"><span>'+esc(L.total)+'</span><b>'+fmt(total)+' '+esc(L.sar)+'</b></div>'
-      +'<div class="r"><span>− '+esc(L.paid)+'</span><b>'+fmt(paid)+' '+esc(L.sar)+'</b></div>'
-      +'<div class="r total"><span>'+esc(L.dueLeft)+'</span><b>'+fmt(r2(total-paid))+' '+esc(L.sar)+'</b></div>';
+      '<div class="r"><span>'+esc(L.total)+'</span><b>'+fmt(total)+' '+sarHtml()+'</b></div>'
+      +'<div class="r"><span>− '+esc(L.paid)+'</span><b>'+fmt(paid)+' '+sarHtml()+'</b></div>'
+      +'<div class="r total"><span>'+esc(L.dueLeft)+'</span><b>'+fmt(r2(total-paid))+' '+sarHtml()+'</b></div>';
   }
   function bindRows(){
     document.querySelectorAll("[data-ir]").forEach(function(inp){inp.addEventListener("input",updateCalc);});
@@ -4979,7 +4981,7 @@ function invoiceMenu(inv){
   (inv.items||[]).forEach(function(i){lines.push(i.name+" × "+i.qty+" = "+fmt(i.qty*i.price)+" "+L.sar);});
   lines.push(L.total+": "+fmt(total)+" "+L.sar,L.paid+": "+fmt(inv.paid||0)+" "+L.sar,L.dueLeft+": "+fmt(due)+" "+L.sar);
   var text=lines.join("\n");
-  openSheet('<h3>'+esc(L.invoiceNo)+' #'+esc(inv.no)+'</h3><p class="sub">'+esc(L.total)+': '+fmt(total)+' '+esc(L.sar)+'</p>'
+  openSheet('<h3>'+esc(L.invoiceNo)+' #'+esc(inv.no)+'</h3><p class="sub">'+esc(L.total)+': '+fmt(total)+' '+sarHtml()+'</p>'
     +(inv.mobile?'<a class="menu-item" href="tel:'+esc(String(inv.mobile).replace(/\s/g,""))+'"><span class="mic">'+ic("phone",20)+'</span>'+esc(L.call)+'</a>':"")
     +(wa?'<a class="menu-item" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(text)+'"><span class="mic">'+ic("wa",20)+'</span>'+esc(L.whatsapp)+'</a>':"")
     +'<button class="menu-item" id="im-share"><span class="mic">'+ic("share",20)+'</span>'+esc(L.shareStatement)+'</button>'
@@ -6580,7 +6582,7 @@ function bindView(){
       +'<button class="sheet-x" id="about-close" aria-label="'+esc(L.close)+'">✕</button></div>'
       +'<div class="about-hero"><div class="a-badge">'+ic("basket",38)+'</div>'
       +'<h2>'+esc(L.appName)+'</h2><div class="a-tag">'+esc(L.aboutTagline)+'</div>'
-      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.2 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
+      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.3 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
       +'<div class="about-sec"><p>'+esc(L.aboutIntro)+'</p></div>'
       +'<div class="about-sec"><h4>'+esc(L.aboutFeaturesTitle)+'</h4><ul class="about-list">'+feats+'</ul></div>'
       +'<div class="about-sec"><h4>🔒 '+esc(L.privacyTitle)+'</h4><ul class="about-list priv">'+priv+'</ul></div>'
