@@ -44,10 +44,10 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){
     if(window.caches&&caches.open){
       caches.keys().then(function(keys){
         return Promise.all(keys.map(function(k){
-          return k==="due-account-v43"?null:caches.delete(k);
+          return k==="due-account-v44"?null:caches.delete(k);
         }));
       }).catch(function(){});
-      caches.open("due-account-v43").then(function(cache){
+      caches.open("due-account-v44").then(function(cache){
         ["./index.html","./","./manifest.json","./icon-192.png","./icon-512.png",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
          "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -400,7 +400,7 @@ button.week-col.sel .week-bar{outline:2.5px solid var(--ink);outline-offset:2px}
 .topdue-amt{color:var(--red);font-weight:700;font-size:18px;white-space:nowrap}
 .topdue-amt small{font-size:12.5px}
 .topdue-track{height:11px;border-radius:99px;background:var(--gold-soft);margin-top:8px;overflow:hidden}
-.topdue-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#d9a514,#d96a1e 55%,#c22e1f)}
+.topdue-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#1d8a5f 0%,#2e9e5b 45%,#7fb069 60%,#e0c81c 78%,#e08a1c 90%,#d95f1e 97%,#c22e1f 100%)}
 .days-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 .days-row:first-of-type{border-top:0}
 .days-row .grow{flex:1;min-width:0}
@@ -1985,7 +1985,7 @@ function donutHtml(pct,size){
   return '<div class="donut-wrap"><svg width="'+size+'" height="'+size+'" viewBox="0 0 132 132" aria-hidden="true">'
     +'<circle cx="66" cy="66" r="'+r+'" fill="none" stroke="var(--gold-soft)" stroke-width="15"/>'
     +'<circle cx="66" cy="66" r="'+r+'" fill="none" stroke="url(#'+uid2+')" stroke-width="15" stroke-linecap="'+(pct>0?"round":"butt")+'" stroke-dasharray="'+filled.toFixed(1)+' '+circ.toFixed(1)+'" transform="rotate(-90 66 66)"/>'
-    +'<defs><linearGradient id="'+uid2+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1d6b4f"/><stop offset="1" stop-color="#c3a34a"/></linearGradient></defs></svg>'
+    +'<defs><linearGradient id="'+uid2+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1d6b4f"/><stop offset="1" stop-color="#2e9e5b"/></linearGradient></defs></svg>'
     +'<div class="donut-center"><span class="pct-big">'+pct+'%</span><span class="pct-lbl">'+esc(L.collected)+'</span></div></div>';
 }
 function todaysReportHtml(){
@@ -3332,7 +3332,7 @@ function gaugeHtml(pct){
   return '<div class="gauge"><svg width="132" height="76" viewBox="0 0 132 76" aria-hidden="true">'
     +'<path d="M 14 70 A 52 52 0 0 1 118 70" fill="none" stroke="var(--gold-soft)" stroke-width="11" stroke-linecap="round"/>'
     +'<path d="M 14 70 A 52 52 0 0 1 118 70" fill="none" stroke="url(#gg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+filled.toFixed(1)+' '+circ.toFixed(1)+'"/>'
-    +'<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#1d6b4f"/><stop offset="1" stop-color="#c3a34a"/></linearGradient></defs></svg>'
+    +'<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#1d6b4f"/><stop offset="1" stop-color="#2e9e5b"/></linearGradient></defs></svg>'
     +'<div class="pct">'+pct+'% '+esc(t().collected)+'</div></div>';
 }
 function customerRow(c){
@@ -3964,10 +3964,13 @@ function summaryView(){
   if(debtors.length){
     var topMax=debtors[0].bal;
     html+=debtors.map(function(x){
+      var lim=Number(x.c.limit)>0?Number(x.c.limit):(S.settings.defaultLimit==null?500:Number(S.settings.defaultLimit)||0);
+      var pct=lim>0?Math.max(0,Math.min(100,x.bal/lim*100)):100;
+      var over=lim>0&&x.bal>=lim;
       return '<button class="topdue-row" data-customer="'+esc(x.c.id)+'" style="display:block;width:100%;text-align:start">'
         +'<span class="topdue-top"><span class="topdue-name">'+esc(custName(x.c))+'</span>'
         +'<span class="topdue-amt">'+fmt(x.bal)+' <small>'+sarHtml()+'</small></span></span>'
-        +'<span class="topdue-track" style="display:block"><span class="topdue-fill" style="display:block;width:'+Math.max(4,Math.round(x.bal/topMax*100))+'%"></span></span></button>';
+        +'<span class="topdue-track" style="display:block"><span class="topdue-fill" style="display:block;width:'+Math.max(4,Math.round(pct))+'%;'+(over?'background:#a80f0f':'background-size:'+(pct>0?Math.round(10000/pct):100)+'% 100%')+'"></span></span></button>';
     }).join("");
   }else{
     html+='<p class="hint" style="margin:8px 0 2px">'+esc(L.noAlerts)+'</p>';
@@ -4184,7 +4187,7 @@ function settingsView(){
     +'<div style="height:14px"></div><button class="btn primary block" id="set-limit-save">'+esc(L.save)+'</button></section>';
   html+='<section class="card set-card" style="padding:8px"><button class="set-row" id="set-about" style="margin:0">'
     +'<span class="set-ic">ⓘ</span><span class="grow"><span class="s-name">'+esc(L.about)+'</span>'
-    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.5 · '+esc(L.privacyTitle)+'</span></span>'
+    +'<span class="s-sub">'+esc(L.versionLbl)+' 2.6 · '+esc(L.privacyTitle)+'</span></span>'
     +'<span class="chev">›</span></button></section>';
   html+='<p class="set-footer">'+esc(L.appName)+' · '+esc(bizName())+'</p>';
   html+='<p class="set-footer" style="margin-top:-8px">'+esc(L.copyright)+'</p>';
@@ -6582,7 +6585,7 @@ function bindView(){
       +'<button class="sheet-x" id="about-close" aria-label="'+esc(L.close)+'">✕</button></div>'
       +'<div class="about-hero"><div class="a-badge">'+ic("basket",38)+'</div>'
       +'<h2>'+esc(L.appName)+'</h2><div class="a-tag">'+esc(L.aboutTagline)+'</div>'
-      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.5 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
+      +'<div class="a-ver">'+esc(L.versionLbl)+' 2.6 · '+esc(L.counts(S.customers.length,S.entries.length))+' · '+esc(L.stockCount(S.stock.length))+'</div></div>'
       +'<div class="about-sec"><p>'+esc(L.aboutIntro)+'</p></div>'
       +'<div class="about-sec"><h4>'+esc(L.aboutFeaturesTitle)+'</h4><ul class="about-list">'+feats+'</ul></div>'
       +'<div class="about-sec"><h4>🔒 '+esc(L.privacyTitle)+'</h4><ul class="about-list priv">'+priv+'</ul></div>'
